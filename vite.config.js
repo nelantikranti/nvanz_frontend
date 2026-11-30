@@ -14,7 +14,10 @@ export default defineConfig({
         "/",
         "/contact-us",
        "/about-us",
-       "/contact-us"
+       "/contact-us",
+       "/products/signature-traction-1101",
+       "/products/prestige-mrl-rope-elevator-1110",
+       "/products/prestige-mrl-flat-belt-elevator-1110"
       ],
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {

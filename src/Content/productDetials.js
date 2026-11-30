@@ -1071,7 +1071,72 @@ export const products = {
     id: 4,
     slug: "prestige-mrl-grooved-belt-elevator-1110",
     name: "Prestige Mrl Grooved Belt",
+       seo: {
+      title: "Prestige MRL Flat Belt Elevator 1110 for Morden Villas | NVANZ",
 
+      description:
+        "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
+
+      canonical:
+        "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110",
+
+      robots: "index, follow, max-image-preview:large",
+
+      focusKeyword: "Prestige MRL Grooved Belt Elevator",
+
+      secondaryKeywords: [
+        "MRL grooved belt elevator",
+        "Grooved belt home elevator",
+        "Machine room less elevator",
+        "MRL belt lift",
+        "Belt-driven home elevator",
+        "Residential MRL elevator",
+        "Prestige MRL elevator 1110"
+      ],
+
+      openGraph: {
+        type: "website",
+
+        title:
+          "Prestige MRL Grooved Belt Elevator 1110 | NVANZ",
+
+        description:
+          "Discover the Prestige MRL Grooved Belt Elevator 1110 by NVANZ. Explore its space-efficient design, belt-driven technology and features for modern homes.",
+
+        image:
+          "https://nvanzelevators.com/assets/prestige-mrl-rope-home-elevator-1110.webp",
+
+        imageAlt:
+          "Prestige MRL Grooved Belt Elevator 1110 by NVANZ"
+      },
+
+      twitter: {
+        card: "summary_large_image",
+
+        title:
+          "Prestige MRL Grooved Belt Elevator 1110 | NVANZ",
+
+        description:
+          "Explore the Prestige MRL Grooved Belt Elevator 1110 by NVANZ, featuring machine-room-less technology and a grooved belt drive system.",
+
+        image:
+          "https://nvanzelevators.com/assets/prestige-mrl-rope-home-elevator-1110.webp",
+
+        imageAlt:
+          "Prestige MRL Grooved Belt Elevator 1110"
+      },
+
+      schema: {
+        productName: "Prestige MRL Grooved Belt Elevator 1110",
+
+        description:
+          "Prestige MRL Grooved Belt Elevator 1110 by NVANZ, featuring machine-room-less elevator technology and a grooved belt drive system.",
+        category: "Machine Room Less Home Elevator",
+         model: "1110",
+
+        brand: "NVANZ Elevators"
+      }
+    },
     hero: {
       title: "Prestige MRL Grooved Belt Elevator (1110) for Homes",
       subtitle: "MRL · 1110",
