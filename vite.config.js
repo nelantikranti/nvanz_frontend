@@ -19,7 +19,7 @@ export default defineConfig({
        "/products/prestige-mrl-rope-elevator-1110",
        "/products/prestige-mrl-flat-belt-elevator-1110",
        "/products/prestige-mrl-grooved-belt-elevator-1110",
-       "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506"
+       "/products/ground-hydraulic-elevator-1506"
       ],
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {
