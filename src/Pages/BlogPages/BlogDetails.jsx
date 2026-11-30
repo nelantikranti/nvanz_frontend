@@ -39,9 +39,12 @@ const BlogDetails = () => {
 
     const navigate=useNavigate()
 
+
+    console.log(blog)
+
     return (
         <main>
-            <DetailedBlogHero article={articleSections[0]} category={category} />
+            <DetailedBlogHero article={blog?.heroSection} category={category} />
 
             <div className="bg-[linear-gradient(135deg,#F8F4EA_0%,#EBDDBB_55%,#F8F4EA_100%)]">
                 <div className="mx-auto grid w-[90%] max-w-7xl gap-10 py-12 lg:grid-cols-[minmax(220px,0.7fr)_minmax(0,1.5fr)] lg:gap-16 lg:py-16">

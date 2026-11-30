@@ -159,6 +159,21 @@ import CompactFinishandFlooring from './Compact Finish and Flooring.webp'
 import CompactFullCabin from './Compact Full Cabin.webp'
 
 
+import blogImg1 from './blog-Img1.webp'
+import blogImg2 from './blog-Img2.webp'
+import blogImg3 from './blog-Img3.webp'
+import blogImg4 from './blog-Img4.webp'
+
+import blog1HeroImg from './blog1HeroImg.webp'
+
+import blog2Img1 from './blog2Img1.webp'
+import blog2Img2 from './blog2Img2.webp'
+import blog2Img3 from './blog2Img3.webp'
+
+import blog3Img1 from './blog3Img1.webp'
+import blog3Img2 from './blog3Img2.webp'
+
+import blog3HeroImg from './blog3HeroImg.webp'
 
 
 
@@ -310,6 +325,25 @@ CompactControlPanel,
  CompactFinishandFlooring,
  CompactFullCabin,
 
+
+
+ blogImg1,
+ blogImg2,
+ blogImg3,
+ blogImg4,
+
+ blog1HeroImg,
+
+ blog2Img1,
+ blog2Img2,
+ blog2Img3,
+
+
+ blog3Img1,
+ blog3Img2,
+
+
+ blog3HeroImg,
 
 
 

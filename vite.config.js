@@ -19,7 +19,8 @@ export default defineConfig({
        "/products/prestige-mrl-rope-elevator-1110",
        "/products/prestige-mrl-flat-belt-elevator-1110",
        "/products/prestige-mrl-grooved-belt-elevator-1110",
-       "/products/ground-hydraulic-elevator-1506"
+       "/products/ground-hydraulic-elevator-1506",
+       "/products/panorama-circular-elevator-1805"
       ],
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {

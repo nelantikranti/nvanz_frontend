@@ -1753,6 +1753,75 @@ export const products = {
     slug: "panorama-circular-elevator-1805",
     name: "Nvanz Panorama-1805",
 
+     seo: {
+      title: "Panorama 1805 Circular Panoramic Elevator | NVANZ ",
+
+      description:
+        "Explore the NVANZ Panorama 1805 circular panoramic elevator, designed for elegant interiors and wheelchair accessibility. Discover its features and design. ",
+
+      canonical:
+        "https://nvanzelevators.com/products/panorama-circular-elevator-1805",
+
+      robots: "index, follow, max-image-preview:large",
+
+      focusKeyword: "circular panoramic elevator",
+
+      secondaryKeywords: [
+        "Panoramic home elevator",
+        "Wheelchair accessible elevator",
+        "Circular home lift",
+        "Glass panoramic elevator",
+        "Panoramic residential elevator",
+        "Luxury panoramic elevator",
+        "Circular panoramic elevator for homes",
+        "Wheelchair accessible panoramic home elevator",
+        "Glass circular elevator for villas"
+      ],
+
+      openGraph: {
+        type: "website",
+
+        title:
+          "Panorama 1805 Circular Panoramic Elevator | NVANZ",
+
+        description:
+          "Explore the NVANZ Panorama 1805 circular panoramic elevator, designed for elegant interiors and wheelchair accessibility.",
+
+        image:
+          "https://nvanzelevators.com/assets/nvanz-panorama-1805-circular-panoramic-elevator.webp",
+
+        imageAlt:
+          "NVANZ Panorama 1805 circular panoramic home elevator"
+      },
+
+      twitter: {
+        card: "summary_large_image",
+
+        title:
+          "Panorama 1805 Circular Panoramic Elevator | NVANZ",
+
+        description:
+          "Discover the NVANZ Panorama 1805 circular panoramic elevator, combining elegant design with wheelchair accessibility.",
+
+        image:
+          "https://nvanzelevators.com/assets/nvanz-panorama-1805-circular-panoramic-elevator.webp",
+
+        imageAlt:
+          "NVANZ Panorama 1805 circular panoramic elevator"
+      },
+
+      schema: {
+        productName: "NVANZ Panorama 1805 Circular Panoramic Elevator",
+
+        description:
+          "A circular panoramic residential elevator designed to combine architectural aesthetics with wheelchair accessibility.",
+        category: "Circular Panoramic Home Elevator",
+         model: "Panorama 1805",
+
+        brand: "NVANZ Elevators"
+      }
+    },
+
     hero: {
         
       title: "Panorama 1805",

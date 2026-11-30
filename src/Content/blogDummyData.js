@@ -1,8 +1,5 @@
-import blogImg1 from '../assets/Images/blog-img-1.png'
-import blogImg2 from '../assets/Images/blog-img-1.png'
-import blogImg3 from '../assets/Images/blog-img-1.png'
-import blogImg4 from '../assets/Images/blog-img-1.png'
-import blogImg5 from '../assets/Images/blog-img-1.png'
+import images from '../assets/Images'
+
 
 
 
@@ -10,13 +7,18 @@ export const blogDetails=[
 
     { 
           category:"non-it",
+          heroSection:{
+heading:"Wheelchair Accessible Elevator: A Simple Buying Guide",
+desc:"Imagine moving between floors without worrying about steps, narrow spaces, or mobility barriers. A wheelchair accessible elevator makes everyday movement easier, safer, and more independent. Whether you’re planning a new home or upgrading an existing one, explore how a wheelchair elevator or wheelchair accessible lift can create a more comfortable, accessible living space.",
+heroImg:images?.blog1HeroImg
+          },
         data:[
  {
-        heading:"Wheelchair Accessible Elevator: A Simple Buying Guide",
+        heading:"What Is a Wheelchair Accessible Elevator?",
         description:"Have you ever wondered how someone using a wheelchair can move comfortably between floors without depending on others? A wheelchair accessible lift is designed to make that possible. An accessible elevator provides easier floor-to-floor movement, while a wheelchair lift helps reduce everyday mobility barriers.",
-        img:blogImg1,
+        img:images?.blogImg1,
         points:[
-            "A wheelchair lift helps reduce everyday mobility barriers.",
+            "Designed to accommodate wheelchair users.",
             "Supports safer and more convenient movement between floors."
         ],
         note:"The right solution can make a home more comfortable and accessible for everyone.",
@@ -60,7 +62,7 @@ export const blogDetails=[
     {
         heading:"Types of Wheelchair Accessible Lifts",
         description:"Not every home has the same layout or accessibility requirements. Understanding the available options helps you choose a suitable wheelchair platform lift for your property. A vertical platform lift or residential wheelchair lift may offer different advantages depending on available space and floor height.",
-        img:blogImg2,
+        img:images?.blogImg2,
         points:[
             "Platform lifts for specific floor-height requirements.",
             "Residential solutions for multi-storey accessibility."
@@ -94,7 +96,7 @@ export const blogDetails=[
     {
         heading:"Important Features to Consider Before Buying",
         description:"Buying an elevator involves more than checking its appearance or price. Pay attention to the safety features in wheelchair elevators and other essential wheelchair elevator features before making a decision. Proper accessibility, comfortable operation and reliable protection should all be part of your evaluation.",
-        img:blogImg3,
+        img:images?.blogImg3,
         points:[
             "Easy-to-reach operating controls.",
             "Suitable cabin space and door access.",
@@ -112,6 +114,7 @@ export const blogDetails=[
         ],
          note:"Correct measurements help avoid accessibility problems after installation.",
             },
+
              {
                  heading:"Safety and Emergency Features",
         description:"Would you feel comfortable using an elevator if an unexpected power interruption occurred? Checking wheelchair elevator safety features is essential for everyday confidence. Important emergency features in elevators and a dependable wheelchair lift safety system help users respond to unexpected situations.",
@@ -130,7 +133,7 @@ export const blogDetails=[
     {
         heading:"How Much Does a Wheelchair Elevator Cost in India?",
         description:"Planning your budget before purchasing helps avoid unexpected expenses. The wheelchair lift price in India depends on factors such as lift type, travel height, cabin specifications and installation complexity. Understanding the overall wheelchair elevator cost also means considering the wheelchair lift installation cost.",
-        img:blogImg4,
+        img:'',
         points:[
             "Type of lifting mechanism and capacity.",
             "Customisation and installation requirements.",
@@ -155,7 +158,7 @@ export const blogDetails=[
      {
         heading:"Installation Requirements and Space Considerations",
         description:"Before selecting a lift, evaluate your home's layout and available installation area. A professional wheelchair lift installation assessment helps determine suitable positioning, structural requirements and access points. Understanding wheelchair elevator space requirements and wheelchair lift installation requirements early can prevent costly changes later.",
-        img:blogImg5,
+        img:images?.blogImg4,
         points:[
             "Check available floor space and entry access.",
             "Assess electrical and structural requirements.",
@@ -239,8 +242,277 @@ export const blogDetails=[
                     ans:"A wheelchair elevator for home depends on your building layout, available space and number of floors. Hydraulic and platform lift systems are options worth comparing based on your requirements."
                 },
                  {
-                    question:"4. How much space is required to install a wheelchair lift?",
+                    question:"How much space is required to install a wheelchair lift?",
                     ans:"The space required depends on the lift design, platform or cabin dimensions, door width and travel height. A professional site assessment helps determine suitable wheelchair accessible elevator dimensions."
+                },
+                
+            ]
+        }
+
+    },
+
+
+     { 
+          category:"non-it",
+          heroSection:{
+heading:"Elevator Maintenance Tips Every Homeowner Should Know",
+desc:"Your home elevator makes everyday movement easier, but how often do you think about keeping it in good condition? A little attention today can help prevent unexpected breakdowns tomorrow. With the right elevator maintenance tips, simple home elevator maintenance practices and timely professional home lift maintenance, you can enjoy a safer, smoother and more reliable ride for years to come.",
+heroImg:images?.blog1HeroImg
+          },
+        data:[
+ {
+        heading:"Why Is Regular Home Elevator Maintenance Important?",
+        description:"Your home elevator may work perfectly every day, but that doesn’t mean every component is in good condition. Regular elevator maintenance helps identify small issues before they become costly repairs. It also plays an important role in residential elevator maintenance and maintaining home elevator safety.",
+        img:images?.blog2Img1,
+        points:[
+            "Reduces unexpected breakdowns.",
+            "Keeps elevator components working smoothly.",
+            "Helps maintain passenger safety."
+        ],
+        note:"A little preventive care today can save homeowners from bigger problems tomorrow.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+   
+        ]
+
+    },
+     {
+        heading:"10 Essential Elevator Maintenance Tips for Homeowners",
+        description:"Keeping your elevator in good condition doesn’t always require complicated steps. Following basic elevator maintenance practices and useful home lift maintenance tips can make a difference in its everyday performance. However, technical checks should always be handled by trained professionals through scheduled elevator preventive maintenance.",
+        img:'',
+        points:[
+            "Keep the elevator cabin clean and dry.",
+            "Avoid exceeding the recommended weight limit.",
+            "Pay attention to unusual sounds or movements."
+        ],
+        note:"These simple habits, combined with professional servicing, help keep your home elevator reliable.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+
+    },
+    {
+        heading:"Home Elevator Maintenance Checklist",
+        description:"Not sure what needs attention between service visits? A practical elevator",
+        img:images?.blog2Img2,
+        points:[
+            "Check cabin cleanliness and lighting.",
+            "Observe door opening and closing.",
+            "Notice unusual sounds or vibrations.",
+            "Keep service records updated."
+        ],
+        note:"Remember, visual checks are helpful, but technical inspections require qualified elevator technicians.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            "",
+            ""
+        ],
+         note:"",
+            },
+           
+
+        ]
+        
+    },
+    {
+        heading:"Common Signs Your Home Elevator Needs Maintenance",
+        description:"Does your elevator suddenly make unusual noises or take longer to reach another floor? These could be early elevator maintenance signs worth noticing. Understanding common home elevator problems helps you respond promptly and arrange professional elevator repair and maintenance before a minor issue becomes a major inconvenience.",
+        img:images?.blogImg3,
+        points:[
+            "Doors open or close unevenly.",
+            "Unusual noises during operation.",
+            "Sudden jerking or inconsistent movement.",
+            "Frequent stopping or delayed responses."
+        ],
+        note:"Never ignore these warning signs or attempt to repair elevator mechanisms yourself. Contact a qualified technician.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            "",
+            
+        ],
+         note:"",
+            },
+
+            
+
+
+        ]
+        
+    },
+    {
+        heading:"How Often Should a Home Elevator Be Serviced?",
+        description:"One common question homeowners ask is, how often should a home elevator be serviced? The right home elevator servicing frequency depends on its type, usage and manufacturer recommendations. Following a suitable elevator maintenance schedule helps maintain performance and identify wear before it affects everyday operation.",
+        img:images?.blog2Img3,
+        points:[
+            "Follow the manufacturer’s servicing recommendations.",
+            "Arrange periodic professional inspections.",
+            "Maintain a record of every service visit."
+        ],
+        note:"Consistent servicing helps your elevator remain dependable for everyday family use.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+
+     {
+        heading:"Hydraulic vs. Other Home Elevator Maintenance Requirements ",
+        description:"Not all home elevators require the same level of care. Understanding hydraulic elevator maintenance alongside other lift systems helps homeowners plan the right servicing schedule. While hydraulic lift maintenance focuses on fluid levels and cylinder condition, other systems have different inspection needs.",
+        img:"",
+        points:[
+            "Check available floor space and entry access.",
+            "Assess electrical and structural requirements.",
+            "Plan the installation location carefully."
+        ],
+        note:"A proper site assessment helps ensure the selected solution fits your home and accessibility needs.",
+
+        subData:[
+            {
+                 heading:"What Should Homeowners Keep in Mind?",
+        description:"",
+        points:[
+            "Follow the manufacturer’s recommended maintenance schedule.",
+            "Never attempt to inspect or repair internal mechanical components yourself.",
+            "Choose technicians familiar with your elevator’s specific technology.",
+            "Keep a record of inspections, repairs and servicing visits."
+        ],
+         note:"Understanding your elevator type and its home elevator maintenance requirements makes it easier to plan timely servicing and maintain reliable performance over the years.",
+            }
+
+        ]
+        
+    },
+     {
+        heading:"Home Elevator Maintenance Cost in India",
+        description:"Your home elevator maintenance cost depends on the lift type, usage, number of floors and service requirements. Before comparing elevator servicing charges or the lift maintenance cost in India, understand what each maintenance plan covers.",
+        img:"",
+        points:[
+            "Elevator type and usage frequency",
+            "Spare parts and labour charges",
+            "AMC coverage and service visits"
+        ],
+        note:"A clear cost breakdown helps you plan regular maintenance without compromising elevator safety.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+     {
+        heading:"When Should You Contact a Professional Elevator Maintenance Company?",
+        description:"Not every unusual sound or slow movement means a major fault, but repeated changes should never be ignored. A trusted elevator maintenance company can inspect the issue, recommend suitable home elevator repair services and arrange safe professional lift servicing.",
+        img:"",
+        points:[
+            ""
+        ],
+        note:"",
+
+        subData:[
+            {
+                 heading:"Watch out for these warning signs:",
+        description:"",
+        points:[
+            "Unusual noises or vibrations",
+            "Doors opening or closing improperly",
+            "Frequent stops or uneven floor alignment"
+        ],
+         note:"Timely professional attention can prevent minor issues from becoming costly repairs.",
+            }
+ 
+        ]
+        
+    },
+     {
+        heading:"Keep Your Home Elevator Running",
+        description:"A home elevator is more than a convenience; it becomes part of your family’s everyday routine. A little attention to regular inspections, timely servicing and early problem detection can make a real difference in its long-term performance.",
+        img:images?.blog2Img3,
+        points:[
+            ""
+        ],
+        note:"",
+
+        subData:[
+            {
+                 heading:"",
+        description:"Whether you own a hydraulic, traction or pneumatic lift, following the right maintenance practices helps you avoid unexpected interruptions and keep your elevator operating safely. When something doesn’t feel right, don’t wait for a small issue to become a bigger repair.",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+        ],
+        faq:{
+            heading:"FAQ’S",
+            questions:[
+                {
+                    question:"How often should a home elevator be serviced?",
+                    ans:"Most home elevators should receive professional servicing every 3–6 months, depending on the manufacturer’s recommendations, usage and elevator type. Regular inspections help identify wear and potential issues before they affect daily operation."
+                },
+                 {
+                    question:"What are the basic elevator maintenance tips every homeowner should follow?",
+                    ans:"Keep the elevator interior and door area clean, avoid overloading, observe unusual noisesand check for changes in door operation. Following simple elevator maintenance tips and scheduling professional inspections helps maintain reliable performance."
+                },
+                 {
+                    question:"What is included in home elevator maintenance?",
+                    ans:"Home elevator maintenance generally includes checking the motor, braking system, doors, safety sensors, electrical connections and other essential components. Hydraulic elevators also require checks for oil leakage and hydraulic system performance."
+                },
+                 {
+                    question:"What are the common signs that a home elevator needs maintenance?",
+                    ans:"Unusual noises, sudden jerking, slow movement, doors not closing properly or uneven floor alignment may indicate a problem. Contact a qualified technician instead of continuing to operate a lift that shows unusual behaviour."
+                },
+                {
+                    question:"How much does home elevator maintenance cost in India?",
+                    ans:"The home elevator maintenance cost depends on the elevator type, number of floors, servicing frequency, spare parts and AMC coverage. Request a detailed service quotation to understand the charges and inclusions."
+                },
+                {
+                    question:"Is an Annual Maintenance Contract (AMC) necessary for a home elevator?",
+                    ans:"An AMC helps homeowners plan regular inspections and professional servicing without arranging each visit separately. Before choosing one, check the number of visits, emergency support, spare-parts coverage and repair exclusions."
                 },
                 
             ]
@@ -251,12 +523,18 @@ export const blogDetails=[
     
     {   
         category:"it",
+
+         heroSection:{
+heading:"How a Hydraulic Home Elevator Works & Who Needs It",
+desc:"What if moving between floors in your home felt as effortless as walking from one room to another? A hydraulic home elevator can make that possible, offering a practical way to improve everyday comfort and accessibility. But how does it actually work, and is a hydraulic home lift the right choice for your family? Let’s explore its working mechanism, benefits and suitability for different homes." ,
+heroImg:images?.blog3HeroImg
+          },
         data:[
 
      {
         heading:"What Is a Hydraulic Home Elevator?",
         description:"Ever wondered what makes an elevator move smoothly between floors without relying on traditional traction technology? A hydraulic lift for home uses pressurised oil to raise the cabin, making it a practical hydraulic elevator system for suitable residential spaces.",
-        img:"",
+        img:images?.blog3Img1,
         points:[
             "Uses hydraulic pressure for upward movement.",
             "Designed for residential accessibility and convenience."
@@ -323,7 +601,7 @@ export const blogDetails=[
      {
         heading:"Who Needs a Hydraulic Home Elevator?",
         description:"A home elevator isn't just about convenience; it can make everyday movement easier for people with different mobility needs. Understanding who needs a hydraulic home elevator helps homeowners decide whether this home elevator for residential use suits their lifestyle.",
-        img:"",
+        img:images?.blog3Img2,
         points:[
             "Families living in multi-storey homes.",
             "People looking for practical residential mobility solutions."
@@ -369,7 +647,261 @@ export const blogDetails=[
      {
         heading:"Advantages of Hydraulic Home Elevators",
         description:"Why do homeowners consider hydraulic elevators for residential spaces? Their lifting mechanism, smooth operation and practical design make them worth exploring. Understanding the hydraulic lift advantages and benefits of hydraulic home elevator systems can help you decide whether their residential elevator features match your home's requirements.",
+        img:images?.blog3Img2,
+        points:[
+            "Smooth and controlled lifting movement.",
+            "Suitable configurations for different residential layouts.",
+            "Convenient access between multiple floors."
+        ],
+        note:"The best choice depends on your available space, usage and installation requirements.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+
+     {
+        heading:"Things to Consider Before Installing One",
+        description:"Planning an elevator involves more than choosing a design. Before proceeding with hydraulic lift installation, evaluate your home's layout, hydraulic home elevator space requirements and essential hydraulic elevator safety features to understand whether the system suits your property.",
         img:"",
+        points:[
+            "Available installation space and floor layout.",
+            "Pit, overhead and structural requirements.",
+            "Emergency operation and safety mechanisms.",
+            "Maintenance and long-term operating needs."
+         
+        ],
+        note:"Discussing these factors with an experienced elevator manufacturer helps you make a more informed decision.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+
+     {
+        heading:"Is a Hydraulic Home Elevator Right for Your Home?",
+        desc:[
+           "Before making a decision, consider your home's layout, available installation space, usage requirements and long-term maintenance. Understanding how the system works will help you choose an elevator that suits your family's needs."
+        ],
+        description:"Choosing a home elevator is not just about moving between floors; it's about making everyday living more comfortable, accessible and convenient for your family. A hydraulic home elevator can be a practical option for multi-storey homes, elderly family members and homeowners looking for easier mobility.",
+        img:"",
+        points:[
+            "",
+           
+         
+        ],
+        note:"",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+    
+  
+
+    
+        ],
+        faq:{
+            heading:"",
+            questions:[
+                {
+                    question:"1. How does a hydraulic home elevator work?",
+                    ans:"A hydraulic home elevator uses a pump to push hydraulic oil into a cylinder, moving a piston upward to lift the cabin. When descending, the system releases the oil in a controlled manner, allowing the cabin to move down smoothly."
+                },
+                {
+                    question:"2. Who needs a hydraulic home elevator?",
+                    ans:"A hydraulic home lift can be useful for elderly people, individuals with mobility difficulties and families living in multi-storey houses. It also offers convenient floor-to-floor access for homeowners who want to make everyday movement easier."
+                },
+                  {
+                    question:"3. What is the price of a hydraulic home elevator in India?",
+                    ans:"The hydraulic home elevator price in India depends on the number of floors, cabin size, design, load capacity, installation requirements and safety features. Requesting a property-specific quotation is the best way to understand the overall cost."
+                },
+                  {
+                    question:"4. How much electricity does a hydraulic home elevator consume?",
+                    ans:"Hydraulic home elevator power consumption depends on motor capacity, travel height, passenger load and frequency of use. Electricity is mainly required during upward movement, while descent generally uses controlled hydraulic fluid release."
+                },
+                 {
+                    question:"5. How often does a hydraulic home elevator need maintenance?",
+                    ans:"Hydraulic home elevator maintenance should follow the manufacturer's recommended service schedule. Regular inspections of hydraulic oil, pumps, seals, safety systems and electrical components help maintain reliable operation."
+                },
+                 {
+                    question:"6. Is a hydraulic home elevator suitable for existing houses?",
+                    ans:"Yes, a residential hydraulic elevator can be considered for existing homes, depending on available space, structural conditions and installation requirements. A technical site assessment helps determine whether modifications are needed."
+                },
+                 {
+                    question:"7. Are hydraulic home elevators safe for elderly people?",
+                    ans:"Yes, when properly designed, installed and maintained, they can support comfortable movement for elderly family members. Look for essential hydraulic elevator safety features such as emergency alarms, door interlocks and emergency lowering provisions"
+                },
+                 {
+                    question:"8. What is the difference between hydraulic and traction home elevators?",
+                    ans:"A hydraulic elevator uses pressurised fluid to raise the cabin, whereas a traction elevator uses a motor-driven rope and sheave system. The right choice depends on your home's layout, travel height, space and usage requirements."
+                },
+                
+
+                 
+                
+            ]
+        }
+
+    },
+
+
+
+
+    {   
+        category:"it",
+
+         heroSection:{
+heading:"Flat Belt vs Steel Rope Elevators: What Is the Difference?",
+desc:"Choosing the right elevator for your home is more than just about smooth movement – it’s about long-term comfort, reliability and maintenance. But when comparing flat belt vs steel rope elevators, which technology makes the better choice? Let’s explore this belt vs rope elevator comparison to understand how each system works, what sets them apart and which elevator drive system comparison matters most before investing in a home elevator." ,
+heroImg:images?.blog3HeroImg
+          },
+        data:[
+
+     {
+        heading:"What Is a Hydraulic Home Elevator?",
+        description:"Ever wondered what makes an elevator move smoothly between floors without relying on traditional traction technology? A hydraulic lift for home uses pressurised oil to raise the cabin, making it a practical hydraulic elevator system for suitable residential spaces.",
+        img:images?.blog3Img1,
+        points:[
+            "Uses hydraulic pressure for upward movement.",
+            "Designed for residential accessibility and convenience."
+        ],
+        note:"A residential home lift can make everyday movement easier for families.",
+
+        subData:[
+            {
+                 heading:"",
+        description:"",
+        points:[
+            ""
+        ],
+         note:"",
+            }
+
+        ]
+        
+    },
+
+     {
+        heading:"How Does a Hydraulic Home Elevator Work?",
+        description:"Ever wondered how an elevator lifts people and brings them down safely? Understanding how does a hydraulic home elevator work starts with a simple concept: controlled oil pressure moves the cabin upwards, while a regulated release allows it to descend.",
+        img:"",
+        points:[
+            "A hydraulic pump creates the required pressure.",
+            "A controlled mechanism manages upward and downward movement."
+        ],
+        note:"This hydraulic lift working principle makes the hydraulic elevator working process easier to understand.",
+
+        subData:[
+            {
+                 heading:"Hydraulic Pump and Oil Reservoir",
+        description:"The lifting process begins with the hydraulic lift mechanism, where the pump draws oil from a storage tank and sends it under pressure into the lifting system.",
+        points:[
+            "The hydraulic pump system generates the required pressure.",
+            "The hydraulic oil reservoir stores the fluid used during operation."
+        ],
+         note:"Together, these components help the elevator lift its cabin smoothly when needed.",
+            },
+            {
+                 heading:" Piston and Cylinder Movement",
+        description:"Once pressurised oil enters the cylinder, it pushes the piston upwards, creating the movement needed to raise the elevator cabin. These hydraulic elevator components work together to support controlled lifting.",
+        points:[
+            "The hydraulic piston and cylinder convert fluid pressure into movement.",
+            "The hydraulic lifting system raises the cabin between floors."
+        ],
+         note:"This mechanism provides the lifting force behind the elevator's upward journey.",
+            },
+            {
+                 heading:"How Does the Elevator Move Down?",
+        description:"Unlike upward movement, the downward journey usually happens through controlled oil release rather than continuous pumping. The hydraulic elevator working process uses a regulated valve to manage the hydraulic descent mechanism.",
+        points:[
+            "The control valve allows oil to return to the reservoir.",
+            "Controlled hydraulic oil flow helps regulate the cabin's descent."
+        ],
+         note:"This allows the elevator to move down smoothly under its own weight.",
+            },
+
+        ]
+        
+    },
+
+     {
+        heading:"Who Needs a Hydraulic Home Elevator?",
+        description:"A home elevator isn't just about convenience; it can make everyday movement easier for people with different mobility needs. Understanding who needs a hydraulic home elevator helps homeowners decide whether this home elevator for residential use suits their lifestyle.",
+        img:images?.blog3Img2,
+        points:[
+            "Families living in multi-storey homes.",
+            "People looking for practical residential mobility solutions."
+        ],
+        note:"The right elevator can support greater independence and comfort at home.",
+
+        subData:[
+            {
+                 heading:"Elderly People and Mobility Support",
+        description:"Climbing stairs can become challenging with age, especially when balance, strength or mobility changes. A hydraulic elevator for elderly people offers a convenient alternative to repeated stair climbing and supports easier movement between floors.",
+        points:[
+            "A home lift for senior citizens reduces dependence on stairs.",
+            "Provides practical mobility assistance at home."
+        ],
+         note:"It can help older family members enjoy greater comfort and independence in their daily routines.",
+            },
+            {
+                 heading:"Multi-Storey Homes and Duplex Houses",
+        description:"Living in a duplex or multi-floor home? Climbing stairs several times a day can become tiring, especially when carrying groceries or moving between floors. A hydraulic lift for duplex house or home elevator for multi-storey house can make everyday access more comfortable.",
+        points:[
+            "Connects different floors conveniently.",
+            "Reduces repeated stair climbing.",
+            "Can be considered during residential elevator installation."
+        ],
+         note:"The right elevator can make your multi-storey home easier to navigate every day.",
+            },
+             {
+                 heading:"Families Looking for Comfortable Home Access",
+        description:"A home should feel comfortable for everyone, regardless of age or mobility. A hydraulic lift for home can support easier movement between floors, while a home accessibility elevator offers a practical solution for families looking for convenient home mobility.",
+        points:[
+            "Helps elderly family members move between floors.",
+            "Makes daily movement more convenient.",
+            "Supports changing family accessibility needs."
+        ],
+         note:"A thoughtfully selected home elevator can make everyday living simpler for the entire family.",
+            }
+
+
+        ]
+        
+    },
+
+     {
+        heading:"Advantages of Hydraulic Home Elevators",
+        description:"Why do homeowners consider hydraulic elevators for residential spaces? Their lifting mechanism, smooth operation and practical design make them worth exploring. Understanding the hydraulic lift advantages and benefits of hydraulic home elevator systems can help you decide whether their residential elevator features match your home's requirements.",
+        img:images?.blog3Img2,
         points:[
             "Smooth and controlled lifting movement.",
             "Suitable configurations for different residential layouts.",
