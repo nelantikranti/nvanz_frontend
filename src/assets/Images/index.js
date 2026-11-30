@@ -176,6 +176,12 @@ import blog3Img2 from './blog3Img2.webp'
 import blog3HeroImg from './blog3HeroImg.webp'
 
 
+import blog4Img1 from './blog4Img1.webp'
+
+import blog4Img2 from './blog4Img2.webp'
+import blog4Img3 from './blog4Img3.webp'
+
+
 
 const images = {
     logo,
@@ -345,6 +351,10 @@ CompactControlPanel,
 
  blog3HeroImg,
 
+
+ blog4Img1,
+ blog4Img2,
+ blog4Img3
 
 
    

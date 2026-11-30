@@ -2123,7 +2123,71 @@ export const products = {
     id: 7,
     slug: "compact-360-panoramic-circular-elevator-1805",
     name: "Compact 360 Panoramic",
+        seo: {
+      title: "Compact 360° Panoramic Home Elevator 1805 | NVANZ",
 
+      description:
+        "Explore the Compact 360° Panoramic Circular Elevator 1805 by NVANZ. Discover its space-conscious design, panoramic views and features for modern homes.",
+
+      canonical:
+        "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805",
+
+      robots: "index, follow, max-image-preview:large",
+
+      focusKeyword: "Compact panoramic home elevator",
+
+      secondaryKeywords: [
+        "360 degree panoramic elevator",
+        "Circular home elevator",
+        "Compact circular elevator",
+        "Panoramic home lift",
+        "Space-saving home elevator",
+        "Glass panoramic elevator",
+      ],
+
+      openGraph: {
+        type: "website",
+
+        title:
+          "Compact 360° Panoramic Home Elevator 1805 | NVANZ",
+
+        description:
+          "Explore the NVANZ Compact 360° Panoramic Circular Elevator 1805, featuring a compact design and panoramic views for modern homes.",
+
+        image:
+          "https://nvanzelevators.com/assets/compact-360-circular-elevator-exterior-view.webp",
+
+        imageAlt:
+          "NVANZ Compact 360° Panoramic Circular Home Elevator 1805"
+      },
+
+      twitter: {
+        card: "summary_large_image",
+
+        title:
+          "Compact 360° Panoramic Home Elevator 1805 | NVANZ",
+
+        description:
+          "Discover the NVANZ Compact 360° Panoramic Circular Elevator 1805, designed for modern homes with a focus on compact design and panoramic views.",
+
+        image:
+          "https://nvanzelevators.com/assets/compact-360-circular-elevator-exterior-view.webp",
+
+        imageAlt:
+          "NVANZ Compact 360° Panoramic Circular Elevator 1805"
+      },
+
+      schema: {
+        productName: "Compact 360° Panoramic Circular Elevator 1805",
+
+        description:
+          "The NVANZ Compact 360° Panoramic Circular Elevator 1805 is a compact residential elevator designed for modern homes, with a focus on panoramic views and space-conscious design.",
+        category: "Residential Home Elevator",
+         model: "Compact 360°",
+
+        brand: "NVANZ Elevators"
+      }
+    },
     hero: {
       title: "Compact 360° Panoramic Circular Home Elevator ",
       subtitle: "PANORAMIC · 1805",
