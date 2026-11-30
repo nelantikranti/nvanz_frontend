@@ -1409,7 +1409,72 @@ export const products = {
     id: 5,
     slug: "ground-hydraulic-elevator-1506",
     name: "Ground Hydraulic Home",
+ seo: {
+      title: "Ground Hydraulic Home Elevator 1506 | NVANZ",
 
+      description:
+        "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift designed for convenient movement between floors. Discover its features.",
+
+      canonical:
+        "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506",
+
+      robots: "index, follow, max-image-preview:large",
+
+      focusKeyword: "Ground Hydraulic Elevator 1506",
+
+      secondaryKeywords: [
+        "Hydraulic Home Elevator",
+        "Hydraulic Home Lift",
+        "Wheelchair Accessible Home Elevator",
+        "Residential Hydraulic Elevator",
+        "Hydraulic Lift for Homes",
+        "Home Elevator for Wheelchair Users",
+        "Ground-Level Home Elevator"
+      ],
+
+      openGraph: {
+        type: "website",
+
+        title:
+          "Ground Hydraulic Home Elevator 1506 | NVANZ",
+
+        description:
+          "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift designed for convenient movement between floors.",
+
+        image:
+          "https://nvanzelevators.com/assets/ground-hydraulic-home-elevator-1506.webp",
+
+        imageAlt:
+          "NVANZ Ground Hydraulic Elevator 1506"
+      },
+
+      twitter: {
+        card: "summary_large_image",
+
+        title:
+          "Ground Hydraulic Home Elevator 1506 | NVANZ",
+
+        description:
+          "Explore NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home elevator designed for convenient movement between floors.",
+
+        image:
+          "https://nvanzelevators.com/assets/ground-hydraulic-home-elevator-1506.webp",
+
+        imageAlt:
+          "NVANZ Ground Hydraulic Elevator 1506"
+      },
+
+      schema: {
+        productName: "Ground Hydraulic Elevator 1506",
+
+        description:
+          "Ground Hydraulic Elevator 1506 by NVANZ Elevators, a residential hydraulic elevator designed for convenient movement between floors and wheelchair accessibility.",
+        category: "Residential Hydraulic Home Elevator",
+         model: "1506",
+
+        brand: "NVANZ Elevators"
+      }
+    },
     hero: {
       title: "Ground Hydraulic Home Elevator for Villas and Duplex Homes",
       subtitle: "HYDRAULIC · 1506",
