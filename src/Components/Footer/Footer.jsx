@@ -47,7 +47,7 @@ const socials = [
 const headingClass =
     "font-inter text-[13px] font-bold uppercase leading-none tracking-[0.12em] text-[#E9A60F]"
 const linkClass =
-    "font-babes text-[15px] leading-snug text-[#FFFFFF] transition-colors duration-200 hover:text-[#E9A60F]"
+    "font-babes font-bold text-[15px] leading-snug text-[#FFFFFF] transition-colors duration-200 hover:text-[#E9A60F]"
 const labelClass =
     "mb-1 block font-inter text-[12px] font-semibold uppercase tracking-wider text-[#E9A60F]"
 
@@ -91,8 +91,8 @@ const Footer = () => {
                         <p className="mt-5 font-inter text-[18px] font-bold text-[#E9A60F]">
                             A Modern Vantage
                         </p>
-                        <p className="mt-1 text-white font-inter text-[14px] text-[#C9C2B4] font-babes uppercase">
-  designs and installs modern, premium, and safe elevators for homes and buildings. With Italian-inspired design and ISO 9001:2015 certified quality, we offer reliable service from planning to after-sales support.
+                        <p className="mt-1 text-white font-inter font-bold text-[15px] text-[#C9C2B4] font-babes uppercase">
+  designs and installs modern, premium, and safe elevators for homes and buildings. With <span className="text-[#E9A60F]">Italian-inspired design</span>  and <span className="text-[#E9A60F]">ISO 9001:2015 certified</span>  quality, we offer reliable service from planning to after-sales support.
 </p>
                     </div>
 
@@ -126,7 +126,7 @@ const Footer = () => {
                     <div>
                         <h2 className={headingClass}>Contact Us</h2>
                         <ul className="mt-6 space-y-4 font-inter text-[15px] leading-relaxed text-[#E6E0D4]">
-                            <li className="text-white font-babes">
+                            <li className="text-white font-bold font-babes">
                                 <span className={labelClass}>Address</span>
                                 Appejay Business Center, Raj Bhavan Rd, Somajiguda, Hyderabad 500082
                             </li>
@@ -134,7 +134,7 @@ const Footer = () => {
                                 <span className={labelClass}>Phone / WhatsApp</span>
                                 <a
                                     href="tel:+918978039911"
-                                    className="transition-colors duration-200 hover:text-[#E9A60F]"
+                                    className="transition-colors font-bold duration-200 hover:text-[#E9A60F]"
                                 >
                                     +91 89780 39911
                                 </a>
@@ -143,18 +143,29 @@ const Footer = () => {
                                 <span className={labelClass}>Email</span>
                                 <a
                                     href="mailto:info@nvanzelevators.com"
-                                    className="break-all transition-colors duration-200 hover:text-[#E9A60F]"
+                                    className="break-all font-bold transition-colors duration-200 hover:text-[#E9A60F]"
                                 >
                                     info@nvanzelevators.com
                                 </a>
                             </li>
-                            <li className="text-white font-babes">
+                            <li className="text-white font-bold font-babes">
                                 <span className={labelClass}>Open</span>
                                 Monday to Sunday, 24 hours
                             </li>
                         </ul>
                     </div>
                 </div>
+
+
+            <div className="flex flex-col gap-[10px] items-center">
+                <button className="text-[26px] bg-[#FBA651] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
+               
+               <div className="flex gap-[20px]">
+                 <p className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</p>
+                 <p className="text-[15px] font-inter text-[#E6E0D4]">Privacy & Policy</p>
+
+                </div>
+            </div>
 
                 {/* Bottom bar */}
                 <div className="mt-14 flex flex-col items-center justify-between gap-6 border-t border-[#E9A60F]/20 py-8 sm:flex-row">
