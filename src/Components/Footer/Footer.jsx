@@ -108,7 +108,7 @@ const Footer = () => {
                             A Modern Vantage
                         </p>
                         <p className="mt-1 text-[#E6E0D4] font-inter  text-[15px]  font-babes ">
-  Designs and installs modern, premium, and safe elevators for homes and buildings. With <span className="text-[#E9A60F]">Italian-inspired design</span>  and <span className="text-[#E9A60F]">ISO 9001:2015 certified</span>  quality, we offer reliable service from planning to after-sales support.
+  Designs and installs modern, premium, and safe elevators for homes and buildings. With <span className="text-[#E9A60F]">Italian-inspired design</span>  and <span className="text-[#E9A60F]">ISO 9001:2015 certified</span>  quality, we offer reliable service from planning to after-Installations support.
 </p>
                     </div>
 
