@@ -181,6 +181,8 @@ import blog4Img1 from './blog4Img1.webp'
 import blog4Img2 from './blog4Img2.webp'
 import blog4Img3 from './blog4Img3.webp'
 
+import Wheelchairaccessiblehomeelevator from  '../../../public/assets/wheelchair-accessible-home-elevator.webp'
+import Wheelchairaccessibleresidentialelevatorinstallation from  '../../../public/assets/wheelchair-accessible-residential-elevator-installation.webp'
 
 
 const images = {
@@ -354,7 +356,11 @@ CompactControlPanel,
 
  blog4Img1,
  blog4Img2,
- blog4Img3
+ blog4Img3,
+
+
+ Wheelchairaccessiblehomeelevator,
+ Wheelchairaccessibleresidentialelevatorinstallation,
 
 
    

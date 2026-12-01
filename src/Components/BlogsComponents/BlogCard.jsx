@@ -3,7 +3,7 @@ import { Link } from "react-router-dom"
 
 const BlogCard=({data})=>{
 
-    console.log(data)
+    
     return(
         <Link
             to={`/blog/${data.slug}`}

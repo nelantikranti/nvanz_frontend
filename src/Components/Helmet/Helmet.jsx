@@ -48,42 +48,92 @@ const websiteSchema = {
 const safeJsonLd = (data) =>
   JSON.stringify(data).replace(/</g, "\\u003c");
 
-const SEO = ({ product }) => {
+const SEO = ({ product, type = "product" }) => {
   const seo = product?.seo;
-
-//   console.log(seo)
 
   if (!seo) return null;
 
+  const isBlog = type === "blog";
+
   const pageUrl = seo.canonical;
-  const productName = seo.schema.productName;
-  const productDescription = seo.schema.description;
-  const productImage = seo.openGraph.image;
 
-  // Product Schema
-  const productSchema = {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    "@id": `${pageUrl}#product`,
-    name: productName,
-    description: productDescription,
+  const pageImage = isBlog
+    ? seo.schema?.image || seo.openGraph?.image
+    : seo.openGraph?.image;
 
-    brand: {
-  "@type": "Brand",
-  name: seo.schema.brand || "NVANZ Elevators"
-},
+  // -----------------------------
+  // PRODUCT SCHEMA
+  // -----------------------------
 
-    manufacturer: {
-      "@id": `${BASE_URL}/#organization`
-    },
+  const productSchema = !isBlog
+    ? {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": `${pageUrl}#product`,
+        name: seo.schema.productName,
+        description: seo.schema.description,
 
-    category: seo.schema.category,
-    model: seo?.schema?.model,
-    url: pageUrl,
-    image: [productImage]
-  };
+        brand: {
+          "@type": "Brand",
+          name: seo.schema.brand || "NVANZ Elevators"
+        },
 
-  // Breadcrumb Schema
+        manufacturer: {
+          "@id": `${BASE_URL}/#organization`
+        },
+
+        category: seo.schema.category,
+        model: seo.schema.model,
+        url: pageUrl,
+        image: pageImage ? [pageImage] : []
+      }
+    : null;
+
+  // -----------------------------
+  // BLOG POSTING SCHEMA
+  // -----------------------------
+
+  const blogSchema = isBlog
+    ? {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+
+        "@id": `${pageUrl}#blogposting`,
+
+        mainEntityOfPage: {
+          "@type": "WebPage",
+          "@id": pageUrl
+        },
+
+        headline: seo.schema.headline || seo.title,
+
+        description: seo.schema.description,
+
+        image: pageImage ? [pageImage] : [],
+
+        author: {
+          "@type": "Organization",
+          name: seo.schema.author || "NVANZ Elevators",
+          url: `${BASE_URL}/`
+        },
+
+        publisher: {
+          "@id": `${BASE_URL}/#organization`
+        },
+
+        datePublished: seo.schema.datePublished,
+
+        dateModified:
+          seo.schema.dateModified || seo.schema.datePublished,
+
+        inLanguage: seo.schema.inLanguage || "en-IN"
+      }
+    : null;
+
+  // -----------------------------
+  // BREADCRUMB SCHEMA
+  // -----------------------------
+
   const breadcrumbSchema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -95,16 +145,20 @@ const SEO = ({ product }) => {
         name: "Home",
         item: `${BASE_URL}/`
       },
+
       {
         "@type": "ListItem",
         position: 2,
-        name: "Products",
-        item: `${BASE_URL}/products`
+        name: isBlog ? "Blogs" : "Products",
+        item: `${BASE_URL}/${isBlog ? "blogs" : "products"}`
       },
+
       {
         "@type": "ListItem",
         position: 3,
-        name: product.name,
+        name: isBlog
+          ? seo.schema.headline || seo.title
+          : product.name,
         item: pageUrl
       }
     ]
@@ -112,7 +166,8 @@ const SEO = ({ product }) => {
 
   return (
     <Helmet>
-      {/* Basic SEO */}
+      {/* BASIC SEO */}
+
       <html lang="en" />
 
       <title>{seo.title}</title>
@@ -121,13 +176,17 @@ const SEO = ({ product }) => {
         name="description"
         content={seo.description}
       />
-<meta
-  name="keywords"
-  content={[
-    seo.focusKeyword,
-    ...(seo.secondaryKeywords || [])
-  ].filter(Boolean).join(", ")}
-/>
+
+      <meta
+        name="keywords"
+        content={[
+          seo.focusKeyword,
+          ...(seo.secondaryKeywords || [])
+        ]
+          .filter(Boolean)
+          .join(", ")}
+      />
+
       <link rel="canonical" href={pageUrl} />
 
       <meta
@@ -135,29 +194,33 @@ const SEO = ({ product }) => {
         content={seo.robots || "index, follow"}
       />
 
-      {/* Open Graph */}
-      <meta property="og:type" content={seo.openGraph.type} />
+      {/* OPEN GRAPH */}
+
+      <meta
+        property="og:type"
+        content={seo.openGraph?.type || (isBlog ? "article" : "product")}
+      />
 
       <meta
         property="og:title"
-        content={seo.openGraph.title}
+        content={seo.openGraph?.title || seo.title}
       />
 
       <meta
         property="og:description"
-        content={seo.openGraph.description}
+        content={seo.openGraph?.description || seo.description}
       />
 
       <meta property="og:url" content={pageUrl} />
 
       <meta
         property="og:image"
-        content={productImage}
+        content={seo.openGraph?.image}
       />
 
       <meta
         property="og:image:alt"
-        content={seo.openGraph.imageAlt}
+        content={seo.openGraph?.imageAlt}
       />
 
       <meta property="og:image:width" content="1200" />
@@ -169,50 +232,64 @@ const SEO = ({ product }) => {
         content="NVANZ Elevators"
       />
 
-      <meta property="og:locale" content="en_IN" />
+      <meta
+        property="og:locale"
+        content={seo.openGraph?.locale || "en_IN"}
+      />
 
-      {/* Twitter Cards */}
+      {/* TWITTER CARDS */}
+
       <meta
         name="twitter:card"
-        content={seo.twitter.card}
+        content={seo.twitter?.card || "summary_large_image"}
       />
 
       <meta
         name="twitter:title"
-        content={seo.twitter.title}
+        content={seo.twitter?.title || seo.title}
       />
 
       <meta
         name="twitter:description"
-        content={seo.twitter.description}
+        content={seo.twitter?.description || seo.description}
       />
 
       <meta
         name="twitter:image"
-        content={seo.twitter.image}
+        content={seo.twitter?.image || pageImage}
       />
 
       <meta
         name="twitter:image:alt"
-        content={seo.twitter.imageAlt}
+        content={seo.twitter?.imageAlt || seo.openGraph?.imageAlt}
       />
 
-      {/* Organization Schema */}
+      {/* ORGANIZATION SCHEMA */}
+
       <script type="application/ld+json">
         {safeJsonLd(organizationSchema)}
       </script>
 
-      {/* Website Schema */}
+      {/* WEBSITE SCHEMA */}
+
       <script type="application/ld+json">
         {safeJsonLd(websiteSchema)}
       </script>
 
-      {/* Product Schema */}
-      <script type="application/ld+json">
-        {safeJsonLd(productSchema)}
-      </script>
+      {/* DYNAMIC PRODUCT / BLOG SCHEMA */}
 
-      {/* Breadcrumb Schema */}
+      {isBlog ? (
+        <script type="application/ld+json">
+          {safeJsonLd(blogSchema)}
+        </script>
+      ) : (
+        <script type="application/ld+json">
+          {safeJsonLd(productSchema)}
+        </script>
+      )}
+
+      {/* BREADCRUMB SCHEMA */}
+
       <script type="application/ld+json">
         {safeJsonLd(breadcrumbSchema)}
       </script>

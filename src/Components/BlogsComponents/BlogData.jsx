@@ -33,7 +33,7 @@ const BlogData=({data, index, sectionId})=>{
                 <div className="bg-[#000] rounded-[20px]">
  <img
                     src={data.img || images?.blogDataImg}
-                    alt=""
+                    alt={data?.alt || "Blog Section Image"}
                     className="mt-5 max-h-[360px] w-full rounded-[16px] object-cover"
                     loading="lazy"
                 />

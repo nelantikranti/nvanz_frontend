@@ -8,16 +8,98 @@ export const blogDetails=[
     { 
           category:"non-it",
           slug:"wheelchair-accessible-elevator-buying-guide",
+           
+seo: {
+  title: "Wheelchair Accessible Elevator: Buying Guide for Indian Homes",
+
+  description:
+    "Looking for a wheelchair accessible elevator? Compare lift types, cabin space, safety features and installation costs for your home with NVANZ Elevators.",
+
+  canonical:
+    "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide",
+
+  robots: "index, follow, max-image-preview:large",
+
+  focusKeyword: "commercial elevators",
+
+  secondaryKeywords: [
+    "commercial elevator manufacturers",
+    "commercial lifts",
+    "commercial passenger elevators",
+    "commercial elevator solutions"
+  ],
+
+  openGraph: {
+    type: "article",
+
+    title:
+      "Wheelchair Accessible Home Elevator: Buying Guide | NVANZ",
+
+    description:
+      "Explore how to choose a wheelchair accessible home elevator. Understand cabin space, door width, safety features and installation considerations with NVANZ Elevators.",
+
+    url:
+      "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide",
+
+    siteName: "NVANZ Elevators",
+
+    image:
+      "https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp",
+
+    imageAlt:
+      "Wheelchair accessible home elevator in a modern residential setting",
+
+    locale: "en_IN"
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "Wheelchair Accessible Home Elevator: Buying Guide | NVANZ",
+
+    description:
+      "Learn how to choose a wheelchair accessible home elevator. Explore cabin space, safety, door width and installation considerations with NVANZ.",
+
+    image:
+      "https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp",
+
+    imageAlt:
+      "Wheelchair accessible home elevator in a modern residential setting"
+  },
+
+  schema: {
+    type: "BlogPosting",
+
+    headline: "Wheelchair Accessible Elevator Buying Guide",
+
+    description:
+      "A practical guide to choosing a wheelchair accessible home elevator, covering cabin dimensions, door width, safety features and installation requirements.",
+
+    image:
+      "https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp",
+
+    author: "NVANZ Elevators",
+
+    datePublished: "2026-11-13",
+
+    dateModified: "2026-12-01",
+
+    inLanguage: "en-IN"
+  }
+},
           heroSection:{
 heading:"Wheelchair Accessible Elevator: A Simple Buying Guide",
 desc:"Imagine moving between floors without worrying about steps, narrow spaces, or mobility barriers. A wheelchair accessible elevator makes everyday movement easier, safer, and more independent. Whether you’re planning a new home or upgrading an existing one, explore how a wheelchair elevator or wheelchair accessible lift can create a more comfortable, accessible living space.",
-heroImg:images?.blog1HeroImg
+heroImg:images?.blog1HeroImg,
+alt:"Wheelchair Accessible Elevator"
           },
         data:[
  {
         heading:"What Is a Wheelchair Accessible Elevator?",
         description:"Have you ever wondered how someone using a wheelchair can move comfortably between floors without depending on others? A wheelchair accessible lift is designed to make that possible. An accessible elevator provides easier floor-to-floor movement, while a wheelchair lift helps reduce everyday mobility barriers.",
-        img:images?.blogImg1,
+        img:images?.Wheelchairaccessiblehomeelevator,
+        alt:"Wheelchair accessible home elevator designed for residential use",
         points:[
             "Designed to accommodate wheelchair users.",
             "Supports safer and more convenient movement between floors."
@@ -63,7 +145,7 @@ heroImg:images?.blog1HeroImg
     {
         heading:"Types of Wheelchair Accessible Lifts",
         description:"Not every home has the same layout or accessibility requirements. Understanding the available options helps you choose a suitable wheelchair platform lift for your property. A vertical platform lift or residential wheelchair lift may offer different advantages depending on available space and floor height.",
-        img:images?.blogImg2,
+        img:"",
         points:[
             "Platform lifts for specific floor-height requirements.",
             "Residential solutions for multi-storey accessibility."
@@ -97,7 +179,7 @@ heroImg:images?.blog1HeroImg
     {
         heading:"Important Features to Consider Before Buying",
         description:"Buying an elevator involves more than checking its appearance or price. Pay attention to the safety features in wheelchair elevators and other essential wheelchair elevator features before making a decision. Proper accessibility, comfortable operation and reliable protection should all be part of your evaluation.",
-        img:images?.blogImg3,
+        img:"",
         points:[
             "Easy-to-reach operating controls.",
             "Suitable cabin space and door access.",
@@ -159,7 +241,7 @@ heroImg:images?.blog1HeroImg
      {
         heading:"Installation Requirements and Space Considerations",
         description:"Before selecting a lift, evaluate your home's layout and available installation area. A professional wheelchair lift installation assessment helps determine suitable positioning, structural requirements and access points. Understanding wheelchair elevator space requirements and wheelchair lift installation requirements early can prevent costly changes later.",
-        img:images?.blogImg4,
+        img:'',
         points:[
             "Check available floor space and entry access.",
             "Assess electrical and structural requirements.",
@@ -183,7 +265,8 @@ heroImg:images?.blog1HeroImg
      {
         heading:"How to Choose the Right Wheelchair Elevator Manufacturer?",
         description:"Choosing among wheelchair accessible elevator manufacturers in India requires more than comparing prices. Look for a reliable wheelchair elevator manufacturer with relevant product experience, installation expertise and after-sales support. Ask about customisation, safety provisions and maintenance services before making your final decision.",
-        img:"",
+        img:images?.Wheelchairaccessibleresidentialelevatorinstallation,
+        alt:"Wheelchair accessible elevator installed inside a modern home",
         points:[
             "Check product quality and safety standards.",
             "Review installation experience and customer feedback.",
@@ -259,7 +342,8 @@ heroImg:images?.blog1HeroImg
           heroSection:{
 heading:"Elevator Maintenance Tips Every Homeowner Should Know",
 desc:"Your home elevator makes everyday movement easier, but how often do you think about keeping it in good condition? A little attention today can help prevent unexpected breakdowns tomorrow. With the right elevator maintenance tips, simple home elevator maintenance practices and timely professional home lift maintenance, you can enjoy a safer, smoother and more reliable ride for years to come.",
-heroImg:images?.blog1HeroImg
+heroImg:images?.blog1HeroImg,
+alt:"Elevator Maintenance Tips"
           },
         data:[
  {
@@ -529,7 +613,8 @@ heroImg:images?.blog1HeroImg
          heroSection:{
 heading:"How a Hydraulic Home Elevator Works & Who Needs It",
 desc:"What if moving between floors in your home felt as effortless as walking from one room to another? A hydraulic home elevator can make that possible, offering a practical way to improve everyday comfort and accessibility. But how does it actually work, and is a hydraulic home lift the right choice for your family? Let’s explore its working mechanism, benefits and suitability for different homes." ,
-heroImg:images?.blog3HeroImg
+heroImg:images?.blog3HeroImg,
+alt:"Hydraulic Home Elevator"
           },
         data:[
 
@@ -783,7 +868,8 @@ heroImg:images?.blog3HeroImg
          heroSection:{
 heading:"Flat Belt vs Steel Rope Elevators: What Is the Difference?",
 desc:"Choosing the right elevator for your home is more than just about smooth movement – it’s about long-term comfort, reliability and maintenance. But when comparing flat belt vs steel rope elevators, which technology makes the better choice? Let’s explore this belt vs rope elevator comparison to understand how each system works, what sets them apart and which elevator drive system comparison matters most before investing in a home elevator." ,
-heroImg:images?.blog3HeroImg
+heroImg:images?.blog3HeroImg,
+alt:"Flat Belt vs Steel Rope Elevators"
           },
         data:[
 

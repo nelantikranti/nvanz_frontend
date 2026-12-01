@@ -3,6 +3,7 @@ import BlogData from "../../Components/BlogsComponents/BlogData"
 import DetailedBlogHero from "../../Components/BlogsComponents/DetailedBlogHero"
 import ContactCTASection from "../../Components/ContactCTASection"
 import { blogDetails } from "../../Content/blogDummyData"
+import SEO from "../../Components/Helmet/Helmet"
 
 const hasContent = (value) => typeof value === "string" && value.trim().length > 0
 
@@ -55,10 +56,12 @@ const BlogDetails = () => {
     
 
 
-    console.log(blog)
+  
 
     return (
         <main>
+
+            <SEO product={blog} type="blog" />
             <DetailedBlogHero article={blog?.heroSection} category={category} />
 
             <div className="bg-[linear-gradient(135deg,#F8F4EA_0%,#EBDDBB_55%,#F8F4EA_100%)]">

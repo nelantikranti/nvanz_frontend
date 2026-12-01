@@ -2,7 +2,7 @@
 import images from "../../assets/Images"
 
 const DetailedBlogHero=({ article, category })=>{
-    console.log(article)
+    
     return(
         <header className="relative isolate flex min-h-[520px] items-center overflow-hidden bg-[#141210] py-8 sm:min-h-[620px] sm:py-12">
             <div
@@ -35,7 +35,7 @@ const DetailedBlogHero=({ article, category })=>{
                 <div className="flex min-w-0 justify-center lg:justify-end  h-[100%]">
                     <img
                         src={article?.heroImg}
-                        alt=""
+                        alt={article?.alt || "Blog Hero Image"}
                         aria-hidden="true"
                         className=" w-full max-w-[250px] rounded-[18px]   h-[600px]"
                     />

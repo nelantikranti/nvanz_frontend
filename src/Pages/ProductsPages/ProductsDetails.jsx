@@ -82,7 +82,7 @@ const ProductsDetails=()=>{
     )
   }
 
-  // console.log(data?.seo)
+
 
     return(
       <>
