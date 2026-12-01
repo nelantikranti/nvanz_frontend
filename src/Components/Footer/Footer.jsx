@@ -14,11 +14,27 @@ const quickLinks = [
 ]
 
 const elevators = [
-    "Signature Traction Elevator (1101)",
-    "Prestige MRL Elevator (1110)",
-    "Ground Hydraulic Elevator (1506)",
-    "Panorama 360° Circular Elevator (1805)",
-    "Compact Panoramic Elevator (1805)",
+    
+    {
+        name:"Signature Traction Elevator (1101)",
+        href:"/products/signature-traction-1101"
+    },
+    {
+        name:"Prestige MRL Elevator (1110)",
+        href:"/products/prestige-mrl-rope-elevator-1110"
+    },
+    {
+        name:"Ground Hydraulic Elevator (1506)",
+        href:"/products/ground-hydraulic-elevator-1506"
+    },
+    {
+        name:"Panorama 360° Circular Elevator (1805)",
+        href:"/products/panorama-circular-elevator-1805"
+    },
+    {
+        name:"Compact Panoramic Elevator (1805)",
+        href:"/products/compact-360-panoramic-circular-elevator-1805"
+    },
 ]
 
 const socials = [
@@ -114,9 +130,11 @@ const Footer = () => {
                     <div>
                         <h2 className={headingClass}>Our Elevators</h2>
                         <ul className="mt-6 space-y-3">
-                            {elevators.map((name) => (
-                                <li key={name} className={linkClass}>
-                                    {name}
+                            {elevators.map((data) => (
+                                <li key={data.name} className={linkClass}>
+                                    <a href={data.href}>
+                                        {data.name}
+                                    </a>
                                 </li>
                             ))}
                         </ul>
@@ -158,7 +176,7 @@ const Footer = () => {
 
 
             <div className="flex flex-col gap-[10px] items-center">
-                <button className="text-[26px] bg-[#FBA651] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
+                <button className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
                
                <div className="flex gap-[20px]">
                  <p className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</p>
