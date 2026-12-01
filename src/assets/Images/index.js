@@ -189,6 +189,10 @@ import homeElevatorMaintenanceTips from '../../../public/assets/home-elevator-ma
 import professionalHomeElevatorInspection from '../../../public/assets/professional-home-elevator-inspection.webp'
 
 
+import hydraulicHomeElevatorGuide from '../../../public/assets/hydraulic-home-elevator-guide.webp'
+import hydraulicHomeElevatorWorkingMechanism from '../../../public/assets/hydraulic-home-elevator-working-mechanism.webp'
+
+
 const images = {
     logo,
     logo2,
@@ -369,6 +373,10 @@ CompactControlPanel,
 
  homeElevatorMaintenanceTips,
  professionalHomeElevatorInspection,
+
+
+ hydraulicHomeElevatorGuide,
+ hydraulicHomeElevatorWorkingMechanism,
 
 
    
