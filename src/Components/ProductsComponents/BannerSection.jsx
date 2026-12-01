@@ -36,7 +36,7 @@ const BannerSection = ({ content, backgroundImage }) => {
                     {content?.capsuleText}
                 </span>
 
-                <p className="
+                <h1 className="
                     m-0
                     break-words
                     text-[clamp(3.5rem,11vw,10.625rem)]
@@ -50,7 +50,7 @@ const BannerSection = ({ content, backgroundImage }) => {
                     animate-text-flash
                 ">
                     {content?.heading}
-                </p>
+                </h1>
 
                 <p className="mt-4 max-w-3xl font-inter text-base leading-relaxed text-[#D8D2C6] sm:mt-5 sm:text-lg">
                     {content?.desc}
