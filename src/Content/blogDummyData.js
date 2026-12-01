@@ -339,6 +339,88 @@ alt:"Wheelchair Accessible Elevator"
      { 
           category:"non-it",
           slug:'elevator-maintenance-tips',
+
+          seo: {
+  title: "Home Elevator Maintenance Tips, Safety & Expert Advice | NVANZ",
+
+  description:
+    "Discover home elevator maintenance tips, warning signs and service schedules to keep your lift reliable. Get expert support from NVANZ Elevators today.",
+
+  canonical:
+    "https://nvanzelevators.com/blog/elevator-maintenance-tips",
+
+  robots: "index, follow, max-image-preview:large",
+
+  focusKeyword: "Home elevator maintenance",
+
+  secondaryKeywords: [
+    "Home lift maintenance",
+    "Residential elevator maintenance ",
+    "Elevator maintenance checklist ",
+    "Home elevator problems"
+  ],
+
+  openGraph: {
+    type: "article",
+
+    title:
+      "Elevator Maintenance Tips Every Homeowner Should Know | NVANZ",
+
+    description:
+      "Learn practical elevator maintenance tips, essential safety checks and servicing schedules to keep your home lift running smoothly.",
+
+    url:
+      "https://nvanzelevators.com/blog/elevator-maintenance-tips",
+
+    siteName: "NVANZ Elevators",
+
+    image:
+      "https://nvanzelevators.com/assets/home-elevator-maintenance-tips.webp",
+
+    imageAlt:
+      "Home elevator maintenance and safety inspection",
+
+    locale: "en_IN"
+  },
+
+  twitter: {
+    card: "summary_large_image",
+
+    title:
+      "Elevator Maintenance Tips Every Homeowner Should Know | NVANZ",
+
+    description:
+      "Explore practical home elevator maintenance tips, safety checks and professional servicing advice from NVANZ Elevators.",
+
+    image:
+      "https://nvanzelevators.com/assets/home-elevator-maintenance-tips.webp",
+
+    imageAlt:
+      "Home elevator maintenance and safety inspection"
+  },
+
+  schema: {
+    type: "BlogPosting",
+
+    headline: "Elevator Maintenance Tips Every Homeowner Should Know",
+
+    description:
+      "Discover practical elevator maintenance tips, safety checks and servicing schedules to keep your home lift running smoothly. Explore expert guidance from NVANZ Elevators.",
+
+    image:
+      "https://nvanzelevators.com/assets/home-elevator-maintenance-tips.webp",
+
+    author: "NVANZ Elevators",
+
+    datePublished: "2026-11-13",
+
+    dateModified: "2026-12-01",
+
+    inLanguage: "en-IN"
+  }
+},
+
+
           heroSection:{
 heading:"Elevator Maintenance Tips Every Homeowner Should Know",
 desc:"Your home elevator makes everyday movement easier, but how often do you think about keeping it in good condition? A little attention today can help prevent unexpected breakdowns tomorrow. With the right elevator maintenance tips, simple home elevator maintenance practices and timely professional home lift maintenance, you can enjoy a safer, smoother and more reliable ride for years to come.",
@@ -349,7 +431,7 @@ alt:"Elevator Maintenance Tips"
  {
         heading:"Why Is Regular Home Elevator Maintenance Important?",
         description:"Your home elevator may work perfectly every day, but that doesn’t mean every component is in good condition. Regular elevator maintenance helps identify small issues before they become costly repairs. It also plays an important role in residential elevator maintenance and maintaining home elevator safety.",
-        img:images?.blog2Img1,
+        img:images?.homeElevatorMaintenanceTips,
         points:[
             "Reduces unexpected breakdowns.",
             "Keeps elevator components working smoothly.",
@@ -397,7 +479,7 @@ alt:"Elevator Maintenance Tips"
     {
         heading:"Home Elevator Maintenance Checklist",
         description:"Not sure what needs attention between service visits? A practical elevator",
-        img:images?.blog2Img2,
+        img:'',
         points:[
             "Check cabin cleanliness and lighting.",
             "Observe door opening and closing.",
@@ -424,7 +506,7 @@ alt:"Elevator Maintenance Tips"
     {
         heading:"Common Signs Your Home Elevator Needs Maintenance",
         description:"Does your elevator suddenly make unusual noises or take longer to reach another floor? These could be early elevator maintenance signs worth noticing. Understanding common home elevator problems helps you respond promptly and arrange professional elevator repair and maintenance before a minor issue becomes a major inconvenience.",
-        img:images?.blogImg3,
+        img:"",
         points:[
             "Doors open or close unevenly.",
             "Unusual noises during operation.",
@@ -453,7 +535,7 @@ alt:"Elevator Maintenance Tips"
     {
         heading:"How Often Should a Home Elevator Be Serviced?",
         description:"One common question homeowners ask is, how often should a home elevator be serviced? The right home elevator servicing frequency depends on its type, usage and manufacturer recommendations. Following a suitable elevator maintenance schedule helps maintain performance and identify wear before it affects everyday operation.",
-        img:images?.blog2Img3,
+        img:"",
         points:[
             "Follow the manufacturer’s servicing recommendations.",
             "Arrange periodic professional inspections.",
@@ -553,7 +635,7 @@ alt:"Elevator Maintenance Tips"
      {
         heading:"Keep Your Home Elevator Running",
         description:"A home elevator is more than a convenience; it becomes part of your family’s everyday routine. A little attention to regular inspections, timely servicing and early problem detection can make a real difference in its long-term performance.",
-        img:images?.blog2Img3,
+        img:images?.professionalHomeElevatorInspection,
         points:[
             ""
         ],

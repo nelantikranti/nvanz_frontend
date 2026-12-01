@@ -164,6 +164,9 @@ const SEO = ({ product, type = "product" }) => {
     ]
   };
 
+
+  // console.log("SEO DATA->", seo?.description);
+
   return (
     <Helmet>
       {/* BASIC SEO */}

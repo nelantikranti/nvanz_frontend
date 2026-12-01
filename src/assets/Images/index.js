@@ -185,6 +185,10 @@ import Wheelchairaccessiblehomeelevator from  '../../../public/assets/wheelchair
 import Wheelchairaccessibleresidentialelevatorinstallation from  '../../../public/assets/wheelchair-accessible-residential-elevator-installation.webp'
 
 
+import homeElevatorMaintenanceTips from '../../../public/assets/home-elevator-maintenance-tips.webp'
+import professionalHomeElevatorInspection from '../../../public/assets/professional-home-elevator-inspection.webp'
+
+
 const images = {
     logo,
     logo2,
@@ -361,6 +365,10 @@ CompactControlPanel,
 
  Wheelchairaccessiblehomeelevator,
  Wheelchairaccessibleresidentialelevatorinstallation,
+
+
+ homeElevatorMaintenanceTips,
+ professionalHomeElevatorInspection,
 
 
    
