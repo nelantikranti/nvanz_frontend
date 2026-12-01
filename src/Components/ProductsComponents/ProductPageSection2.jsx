@@ -74,7 +74,7 @@ function ProductPageSection2() {
       group-hover:[-webkit-background-clip:text]
       group-hover:bg-clip-text
     ">
-      06
+      01
     </p>
 
     <p className="mt-5 font-inter text-[10px] font-bold uppercase tracking-[0.12em] text-[#E9A60F]">
@@ -153,7 +153,7 @@ function ProductPageSection2() {
         group-hover:bg-clip-text
       "
     >
-      07
+      02
     </p>
 
     <p className="mt-5 font-inter text-[10px] font-bold uppercase tracking-[0.12em] text-[#E9A60F]">
