@@ -2,9 +2,11 @@ import images from "../../assets/Images"
 import { Link } from "react-router-dom"
 
 const BlogCard=({data})=>{
+
+    console.log(data)
     return(
         <Link
-            to={`/blogs-details/${data.id}`}
+            to={`/blog/${data.slug}`}
             aria-label={`Read article: ${data?.title}`}
             className="block h-full rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F]"
         >

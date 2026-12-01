@@ -81,7 +81,7 @@ import NonTechnical from './Non-Technical.png'
 import RIGHTDOOR4K from './RIGHT-DOOR-4K.png'
 import LEFTDOOR4K from './LEFT-DOOR-4K.png'
 
-import blogLeftImg  from './blog-left-img.png'
+import blogLeftImg  from './blog-left-img.webp'
 
 import blogHeroImg from './blog-hero-img.png'
 

@@ -7,9 +7,15 @@ import { blogDetails } from "../../Content/blogDummyData"
 const hasContent = (value) => typeof value === "string" && value.trim().length > 0
 
 const BlogDetails = () => {
-    const { id } = useParams()
-    const articleIndex = Number(id) - 1
-    const blog = Number.isInteger(Number(id)) ? blogDetails[articleIndex] : null
+      const { slug } = useParams();
+
+    const navigate = useNavigate();
+
+    // Find blog using URL slug
+    const blog = blogDetails.find(
+        (item) => item.slug === slug
+    );
+
     const articleSections = blog?.data?.filter((section) =>
         hasContent(section?.heading) ||
         hasContent(section?.description) ||
@@ -21,14 +27,23 @@ const BlogDetails = () => {
             subSection?.points?.some(hasContent) ||
             hasContent(subSection?.note)
         )
-    ) ?? []
+    ) ?? [];
+
     const faqQuestions = blog?.faq?.questions?.filter((item) =>
         hasContent(item?.question) && hasContent(item?.ans)
-    ) ?? []
-    const category = blog?.category === "it" ? "TECHNICAL" : "NON-TECHNICAL"
-    const categoryPath = blog?.category === "it" ? "/blogs/technical" : "/blogs/non-technical"
+    ) ?? [];
 
-    if (!blog) return <Navigate to="/blogs" replace />
+    const category = blog?.category === "it"
+        ? "TECHNICAL"
+        : "NON-TECHNICAL";
+
+    const categoryPath = blog?.category === "it"
+        ? "/blogs/technical"
+        : "/blogs/non-technical";
+
+    if (!blog) {
+        return <Navigate to="/blogs" replace />;
+    }
 
     const contactDetails = {
         heading: "PLANNING A MORE ACCESSIBLE HOME?",
@@ -37,7 +52,7 @@ const BlogDetails = () => {
         btnText1: "Explore Home Elevator Solutions",
     }
 
-    const navigate=useNavigate()
+    
 
 
     console.log(blog)

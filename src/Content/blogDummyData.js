@@ -7,6 +7,7 @@ export const blogDetails=[
 
     { 
           category:"non-it",
+          slug:"wheelchair-accessible-elevator-buying-guide",
           heroSection:{
 heading:"Wheelchair Accessible Elevator: A Simple Buying Guide",
 desc:"Imagine moving between floors without worrying about steps, narrow spaces, or mobility barriers. A wheelchair accessible elevator makes everyday movement easier, safer, and more independent. Whether you’re planning a new home or upgrading an existing one, explore how a wheelchair elevator or wheelchair accessible lift can create a more comfortable, accessible living space.",
@@ -254,6 +255,7 @@ heroImg:images?.blog1HeroImg
 
      { 
           category:"non-it",
+          slug:'elevator-maintenance-tips',
           heroSection:{
 heading:"Elevator Maintenance Tips Every Homeowner Should Know",
 desc:"Your home elevator makes everyday movement easier, but how often do you think about keeping it in good condition? A little attention today can help prevent unexpected breakdowns tomorrow. With the right elevator maintenance tips, simple home elevator maintenance practices and timely professional home lift maintenance, you can enjoy a safer, smoother and more reliable ride for years to come.",
@@ -523,7 +525,7 @@ heroImg:images?.blog1HeroImg
     
     {   
         category:"it",
-
+     slug:"hydraulic-home-elevator-works",
          heroSection:{
 heading:"How a Hydraulic Home Elevator Works & Who Needs It",
 desc:"What if moving between floors in your home felt as effortless as walking from one room to another? A hydraulic home elevator can make that possible, offering a practical way to improve everyday comfort and accessibility. But how does it actually work, and is a hydraulic home lift the right choice for your family? Let’s explore its working mechanism, benefits and suitability for different homes." ,
@@ -777,7 +779,7 @@ heroImg:images?.blog3HeroImg
 
     {   
         category:"it",
-
+   slug:'flat-belt-vs-steel-rope-elevators-difference',
          heroSection:{
 heading:"Flat Belt vs Steel Rope Elevators: What Is the Difference?",
 desc:"Choosing the right elevator for your home is more than just about smooth movement – it’s about long-term comfort, reliability and maintenance. But when comparing flat belt vs steel rope elevators, which technology makes the better choice? Let’s explore this belt vs rope elevator comparison to understand how each system works, what sets them apart and which elevator drive system comparison matters most before investing in a home elevator." ,
@@ -1122,6 +1124,7 @@ export const blogArticles = blogDetails.map((blog, index) => {
 
     return {
         id: index + 1,
+        slug: blog.slug,
         type: isTechnical ? "technical" : "non-technical",
         category: isTechnical ? "TECHNICAL" : "NON-TECHNICAL",
         title: firstSection?.heading || "Elevator insights",

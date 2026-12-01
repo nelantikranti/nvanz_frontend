@@ -4,6 +4,8 @@ import { FiYoutube } from "react-icons/fi"
 import { FaFacebook, FaInstagram } from "react-icons/fa"
 import { CiLinkedin } from "react-icons/ci"
 
+import { useNavigate } from "react-router-dom"
+
 const quickLinks = [
     { name: "Home", href: "/" },
     { name: "About Us", href: "/about-us" },
@@ -70,6 +72,8 @@ const labelClass =
 const Footer = () => {
     const footerRef = useRef(null)
     const [watermarkSize, setWatermarkSize] = useState(80)
+
+    const navigate=useNavigate()
 
     useEffect(() => {
         const footer = footerRef.current
@@ -176,7 +180,7 @@ const Footer = () => {
 
 
             <div className="flex flex-col gap-[10px] items-center">
-                <button className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
+                <button onClick={()=>navigate("/contact-us")} className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
                
                <div className="flex gap-[20px]">
                  <p className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</p>

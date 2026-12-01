@@ -57,8 +57,8 @@ function App() {
 
  <Route path='/blogs/non-technical' element={<NonTechnicalBlogs/>} />
 
- <Route path='/blogs-details/:id' element={<BlogDetails/>}/>
- <Route path='/blog-details' element={<Navigate to='/blogs-details/1' replace/>}/>
+ <Route path='/blog/:slug' element={<BlogDetails/>}/>
+ <Route path='/blog-details' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
 
  <Route path='/contact-us' element={<ContactUs/>}/>
       </Routes>
