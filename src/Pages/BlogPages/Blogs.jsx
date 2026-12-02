@@ -8,7 +8,7 @@ import { blogArticles } from "../../Content/blogDummyData"
 const Blogs=()=>{
     return(
        <div>
-        <BlogHeroSection backgroundImage={images?.BlogHeroBg}  title = "BLOGS"
+        <BlogHeroSection backgroundImage={images?.BlogImgMain}  title = "BLOGS"
     badge = "BLOGS"  />
 
    <BlogMainSection2/>

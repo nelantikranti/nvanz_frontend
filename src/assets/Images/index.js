@@ -192,6 +192,13 @@ import professionalHomeElevatorInspection from '../../../public/assets/professio
 import hydraulicHomeElevatorGuide from '../../../public/assets/hydraulic-home-elevator-guide.webp'
 import hydraulicHomeElevatorWorkingMechanism from '../../../public/assets/hydraulic-home-elevator-working-mechanism.webp'
 
+import flatBeltVsSteelRopeElevatorsComparison from '../../../public/assets/flat-belt-vs-steel-rope-elevators-comparison.webp'
+import flatBeltElevatorTechnology from '../../../public/assets/flat-belt-elevator-technology.webp'
+
+import BlogImgMain from './BlogMainImg.webp'
+import BlogImg1 from './BlogImg1.webp'
+import BlogImg2 from './BlogImg2.webp'
+
 
 const images = {
     logo,
@@ -377,6 +384,14 @@ CompactControlPanel,
 
  hydraulicHomeElevatorGuide,
  hydraulicHomeElevatorWorkingMechanism,
+
+flatBeltVsSteelRopeElevatorsComparison,
+ flatBeltElevatorTechnology,
+
+
+ BlogImgMain,
+ BlogImg1,
+ BlogImg2   
 
 
    

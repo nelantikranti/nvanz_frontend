@@ -9,7 +9,7 @@ const NonTechnicalBlogs=()=>{
     return(
         <main>
             <BlogHeroSection
-                backgroundImage={images?.BlogHeroBg}
+                backgroundImage={images?.BlogImg2}
                 title="NON-TECHNICAL"
                 badge="BLOGS · NON-TECHNICAL"
                 titleSize="text-[48px] sm:text-[82px]"

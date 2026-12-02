@@ -1039,7 +1039,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
      {
         heading:"What Is a Flat Belt Elevator?",
         description:"Have you ever wondered what makes some modern home elevators operate smoothly and quietly? A flat belt elevator uses specially designed flat belts instead of conventional steel ropes to move the elevator car. This flat belt elevator technology is designed for modern residential applications.",
-        img:'',
+        img:images?.flatBeltVsSteelRopeElevatorsComparison,
         points:[
             "Uses flexible, reinforced flat belts.",
             "Works with a compatible traction drive system.",
@@ -1107,7 +1107,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
      {
         heading:"Construction and Materials",
         description:"The biggest difference starts with the materials used in each system. An elevator belt system typically uses reinforced flat belts, while steel wire rope construction involves multiple metal strands twisted together for strength and flexibility.",
-        img:images?.blog4Img1,
+        img:'',
         points:[
             "Flat belts may contain high-strength steel cords with protective coatings.",
             "Steel ropes consist of multiple twisted steel wires.",
@@ -1162,7 +1162,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
            ""
         ],
         description:"Regular servicing helps keep an elevator operating safely and reliably. Flat belt elevator maintenance and steel rope elevator maintenance involve different inspection procedures, depending on the manufacturer’s specifications and operating conditions.",
-        img:images?.blog4Img2,
+        img:'',
         points:[
             "Flat belts require checks for wear, damage and tension.",
             "Steel ropes need inspection for corrosion, broken wires and wear.",
@@ -1283,7 +1283,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
            ""
         ],
         description:"Choosing the best home elevator drive system depends on your house layout, budget, usage and comfort expectations. A residential belt drive elevator may suit certain modern homes, while rope-based systems remain suitable for many applications.",
-        img:"",
+        img:images?.flatBeltElevatorTechnology,
         points:[
             "Compare space and installation requirements.",
             "Evaluate maintenance and long-term operating costs.",
