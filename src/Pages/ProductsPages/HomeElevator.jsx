@@ -23,7 +23,7 @@ const HomeElevator=()=>{
 
   <link
     rel="canonical"
-    href="https://nvanzelevators.com/product"
+    href="https://nvanzelevators.com/home-elevator-products"
   />
 
   <meta
@@ -46,7 +46,7 @@ const HomeElevator=()=>{
     content="Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs."
   />
 
-  <meta property="og:url" content="https://nvanzelevators.com/products" />
+  <meta property="og:url" content="https://nvanzelevators.com/home-elevator-products" />
 
   <meta
     property="og:image"
@@ -64,7 +64,7 @@ const HomeElevator=()=>{
 
   <meta
     name="twitter:description"
-    content="Explore premium home elevator solutions from NVANZ, including hydraulic, traction, MRL and panoramic elevators."
+    content="Explore NVANZ home elevators featuring premium residential lift models and elegant designs."
   />
 
   <meta
@@ -87,7 +87,7 @@ const HomeElevator=()=>{
   "@context": "https://schema.org",
   "@type": "CollectionPage",
   "@id": "https://nvanzelevators.com/products#webpage",
-  "url": "https://nvanzelevators.com/products",
+  "url": "https://nvanzelevators.com/home-elevator-products",
   "name": "Home Elevator Models & Types in India | NVANZ",
   "description": "Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs.",
   "isPartOf": {
