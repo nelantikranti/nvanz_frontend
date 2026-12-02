@@ -57,8 +57,10 @@ const SEO = ({ product, type = "product" }) => {
 
   const pageUrl = seo.canonical;
 
+  const schema = seo.schema || {};
+
   const pageImage = isBlog
-    ? seo.schema?.image || seo.openGraph?.image
+    ? schema.image || seo.openGraph?.image
     : seo.openGraph?.image;
 
   // -----------------------------
@@ -70,20 +72,21 @@ const SEO = ({ product, type = "product" }) => {
         "@context": "https://schema.org",
         "@type": "Product",
         "@id": `${pageUrl}#product`,
-        name: seo.schema.productName,
-        description: seo.schema.description,
+        name: schema.productName,
+        description: schema.description,
 
         brand: {
           "@type": "Brand",
-          name: seo.schema.brand || "NVANZ Elevators"
+          name: schema.brand || "NVANZ Elevators"
         },
 
         manufacturer: {
-          "@id": `${BASE_URL}/#organization`
+          "@type": "Organization",
+          name: schema.brand || "NVANZ Elevators"
         },
 
-        category: seo.schema.category,
-        model: seo.schema.model,
+        category: schema.category,
+        ...(schema.model ? { model: schema.model } : {}),
         url: pageUrl,
         image: pageImage ? [pageImage] : []
       }
@@ -105,15 +108,15 @@ const SEO = ({ product, type = "product" }) => {
           "@id": pageUrl
         },
 
-        headline: seo.schema.headline || seo.title,
+        headline: schema.headline || seo.title,
 
-        description: seo.schema.description,
+        description: schema.description || seo.description,
 
         image: pageImage ? [pageImage] : [],
 
         author: {
           "@type": "Organization",
-          name: seo.schema.author || "NVANZ Elevators",
+          name: schema.author || "NVANZ Elevators",
           url: `${BASE_URL}/`
         },
 
@@ -121,12 +124,15 @@ const SEO = ({ product, type = "product" }) => {
           "@id": `${BASE_URL}/#organization`
         },
 
-        datePublished: seo.schema.datePublished,
+        ...(schema.datePublished
+          ? { datePublished: schema.datePublished }
+          : {}),
 
-        dateModified:
-          seo.schema.dateModified || seo.schema.datePublished,
+        ...(schema.dateModified
+          ? { dateModified: schema.dateModified }
+          : {}),
 
-        inLanguage: seo.schema.inLanguage || "en-IN"
+        inLanguage: schema.inLanguage || "en-IN"
       }
     : null;
 
@@ -145,27 +151,22 @@ const SEO = ({ product, type = "product" }) => {
         name: "Home",
         item: `${BASE_URL}/`
       },
-
       {
         "@type": "ListItem",
         position: 2,
         name: isBlog ? "Blogs" : "Products",
         item: `${BASE_URL}/${isBlog ? "blogs" : "products"}`
       },
-
       {
         "@type": "ListItem",
         position: 3,
         name: isBlog
-          ? seo.schema.headline || seo.title
-          : product.name,
+          ? schema.headline || seo.title
+          : schema.productName || product.name,
         item: pageUrl
       }
     ]
   };
-
-
-  // console.log("SEO DATA->", seo?.description);
 
   return (
     <Helmet>
@@ -216,15 +217,19 @@ const SEO = ({ product, type = "product" }) => {
 
       <meta property="og:url" content={pageUrl} />
 
-      <meta
-        property="og:image"
-        content={seo.openGraph?.image}
-      />
+      {pageImage && (
+        <meta
+          property="og:image"
+          content={pageImage}
+        />
+      )}
 
-      <meta
-        property="og:image:alt"
-        content={seo.openGraph?.imageAlt}
-      />
+      {seo.openGraph?.imageAlt && (
+        <meta
+          property="og:image:alt"
+          content={seo.openGraph.imageAlt}
+        />
+      )}
 
       <meta property="og:image:width" content="1200" />
 
@@ -267,17 +272,21 @@ const SEO = ({ product, type = "product" }) => {
         content={seo.twitter?.imageAlt || seo.openGraph?.imageAlt}
       />
 
-      {/* ORGANIZATION SCHEMA */}
+      {/* BLOG ONLY: ORGANIZATION SCHEMA */}
 
-      <script type="application/ld+json">
-        {safeJsonLd(organizationSchema)}
-      </script>
+      {isBlog && (
+        <script type="application/ld+json">
+          {safeJsonLd(organizationSchema)}
+        </script>
+      )}
 
-      {/* WEBSITE SCHEMA */}
+      {/* BLOG ONLY: WEBSITE SCHEMA */}
 
-      <script type="application/ld+json">
-        {safeJsonLd(websiteSchema)}
-      </script>
+      {isBlog && (
+        <script type="application/ld+json">
+          {safeJsonLd(websiteSchema)}
+        </script>
+      )}
 
       {/* DYNAMIC PRODUCT / BLOG SCHEMA */}
 
@@ -291,7 +300,7 @@ const SEO = ({ product, type = "product" }) => {
         </script>
       )}
 
-      {/* BREADCRUMB SCHEMA */}
+      {/* BREADCRUMB SCHEMA: BOTH */}
 
       <script type="application/ld+json">
         {safeJsonLd(breadcrumbSchema)}

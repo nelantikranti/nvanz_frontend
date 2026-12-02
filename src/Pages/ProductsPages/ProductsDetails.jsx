@@ -87,7 +87,7 @@ const ProductsDetails=()=>{
     return(
       <>
 
-      <SEO product={data}/>
+      <SEO product={data} type="product"/>
 
         <div ref={pageRef} data-product-scroll-reveal="true">
              <ProductDetailsHeroSection key={slug} hero={data.hero} />

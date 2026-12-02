@@ -1341,7 +1341,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
            ""
         ],
         description:"Planning an elevator installation involves more than comparing the initial price. The belt drive elevator price depends on equipment specifications, capacity, travel height and installation requirements.",
-        img:images?.blog4Img3,
+        img:"",
         points:[
             "Compare equipment and installation costs.",
             "Check available shaft space and structural requirements.",

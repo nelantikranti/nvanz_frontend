@@ -11,23 +11,23 @@ export const products = {
       title: "Signature 1101 Home Elevator for Villas | NVANZ Elevators",
 
       description:
-        "Discover the NVANZ Signature 1101 home elevator, designed for villas and duplexes with smooth operation, flexible cabin options and residential safety features.",
+        "Explore premium home elevators by NVANZ, featuring hydraulic, traction, MRL and panoramic lifts designed for comfort, safety and modern residential living.",
 
       canonical:
         "https://nvanzelevators.com/products/signature-traction-1101",
 
       robots: "index, follow, max-image-preview:large",
 
-      focusKeyword: "Signature 1101 home elevator",
+      focusKeyword: "Signature 1101 traction elevator",
 
       secondaryKeywords: [
-        "Residential home elevator",
-        "Home elevator for villas",
-        "Home elevator for duplexes",
-        "Hydraulic home elevator",
-        "Modern home elevator",
-        "Residential lift system",
-        "Luxury home elevators"
+        "Traction elevator",
+        "Traction lift system",
+        "Residential traction elevator",
+        "Gearless traction elevator (only if this model uses gearless technology)",
+        "Home traction lift",
+        "Modern traction elevator",
+        "Traction elevator features"
       ],
 
       openGraph: {
