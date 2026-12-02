@@ -1,7 +1,7 @@
 import Button from "../../Components/Buttons/Button"
 import BannerSection from "../../Components/ProductsComponents/BannerSection"
 import CommercialElevatorSection2 from "../../Components/ProductsComponents/CommercialElevatorSection2"
-
+import { Helmet } from "react-helmet-async"
 const CommercialPage=()=>{
     const data={
         heading:"COMMERCIAL ELEVATORS",
