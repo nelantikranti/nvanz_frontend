@@ -432,6 +432,7 @@ alt:"Elevator Maintenance Tips"
         heading:"Why Is Regular Home Elevator Maintenance Important?",
         description:"Your home elevator may work perfectly every day, but that doesn’t mean every component is in good condition. Regular elevator maintenance helps identify small issues before they become costly repairs. It also plays an important role in residential elevator maintenance and maintaining home elevator safety.",
         img:images?.homeElevatorMaintenanceTips,
+        alt:"Home elevator maintenance and inspection by a professional technician",
         points:[
             "Reduces unexpected breakdowns.",
             "Keeps elevator components working smoothly.",
@@ -636,6 +637,7 @@ alt:"Elevator Maintenance Tips"
         heading:"Keep Your Home Elevator Running",
         description:"A home elevator is more than a convenience; it becomes part of your family’s everyday routine. A little attention to regular inspections, timely servicing and early problem detection can make a real difference in its long-term performance.",
         img:images?.professionalHomeElevatorInspection,
+        alr:"Professional home elevator inspection and maintenance by a certified technician",
         points:[
             ""
         ],
@@ -785,6 +787,7 @@ alt:"Hydraulic Home Elevator"
         heading:"What Is a Hydraulic Home Elevator?",
         description:"Ever wondered what makes an elevator move smoothly between floors without relying on traditional traction technology? A hydraulic lift for home uses pressurised oil to raise the cabin, making it a practical hydraulic elevator system for suitable residential spaces.",
         img:images?.hydraulicHomeElevatorGuide,
+        alt:"Hydraulic home elevator showing its lifting mechanism",
         points:[
             "Uses hydraulic pressure for upward movement.",
             "Designed for residential accessibility and convenience."
@@ -953,6 +956,7 @@ alt:"Hydraulic Home Elevator"
         ],
         description:"Choosing a home elevator is not just about moving between floors; it's about making everyday living more comfortable, accessible and convenient for your family. A hydraulic home elevator can be a practical option for multi-storey homes, elderly family members and homeowners looking for easier mobility.",
         img:images?.hydraulicHomeElevatorWorkingMechanism,
+        alt:"Hydraulic home elevator showing its lifting mechanism and working principle",
         points:[
             "",
            

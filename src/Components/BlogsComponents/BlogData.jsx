@@ -25,7 +25,7 @@ const BlogData=({data, index, sectionId})=>{
 
             {hasContent(data?.description) && (
                 <p className="mt-5 font-inter text-[16px] leading-7 text-[#3A352D] sm:text-[17px]">
-                    {data.description}
+                    {data.description} 
                 </p>
             )}
 
