@@ -207,7 +207,10 @@ function BlogMenu() {
   const menuRef = useRef(null)
   const triggerRef = useRef(null)
   const { pathname } = useLocation()
-  const isBlogsActive = pathname === "/blogs" || pathname.startsWith("/blogs/")
+  const isBlogsActive =
+    pathname === "/blogs" ||
+    pathname.startsWith("/blogs/") ||
+    pathname.startsWith("/blog/")
 
   const closeMenu = () => {
     setIsOpen(false)

@@ -31,12 +31,12 @@ const ContentShowcaseCard = ({
       
 
         {/* CONTENT + VISUAL */}
-        <div className=" flex flex-1 items-center  gap-4">
+        <div className="flex flex-1 flex-col items-center gap-5 sm:flex-row sm:gap-4">
 
              
 
           {/* LEFT CONTENT */}
-          <div className={`min-w-0 flex-1 ${contentClassName}`}>
+          <div className={`min-w-0 w-full flex-1 sm:w-auto ${contentClassName}`}>
 
              <p
           className="

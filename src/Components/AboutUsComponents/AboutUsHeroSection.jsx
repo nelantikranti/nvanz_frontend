@@ -9,7 +9,7 @@ const AboutUsHeroSection = () => {
     const navigate = useNavigate();
 
     return(
-        <div className="relative h-[calc(100svh-5rem)] w-full overflow-hidden bg-black ">
+        <div className="relative min-h-[calc(100svh-5rem)] w-full overflow-hidden bg-black md:h-[calc(100svh-5rem)]">
             <div
                 className="absolute inset-0"
                 style={{
@@ -77,7 +77,7 @@ const AboutUsHeroSection = () => {
   width="380px"
   height="100%" /> */}
 
-  <div>
+  <div className="mx-auto w-full max-w-[380px] md:mx-0 md:h-full md:max-w-[380px]">
      <video
         src={images?.aboutUsHeroSectionVideo}
         autoPlay
@@ -85,10 +85,10 @@ const AboutUsHeroSection = () => {
         loop
         playsInline
         preload="auto"
-        className="w-[380px] h-full object-cover rounded-[20px] border-[#E9A60F] border-[2px]  transition-transform
+        className="aspect-[4/3] h-auto w-full object-cover rounded-[20px] border-[#E9A60F] border-[2px]  transition-transform
         duration-700
         ease-in-out
-        hover:-translate-y-3 "
+        hover:-translate-y-3 md:h-full md:w-[380px]"
         aria-label="NVANZ luxury elevator showcase video"
     />
 

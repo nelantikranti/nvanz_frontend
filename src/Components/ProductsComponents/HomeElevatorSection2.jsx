@@ -33,7 +33,7 @@ const resetCardTilt = () => {
   {homeElevatroContent?.map((data, index) => (
 
 
-<TiltCard key={data?.no ?? index}
+<TiltCard key={`${data?.title ?? "elevator"}-${data?.no ?? index}`}
     data={data}
     index={index}/>
   ))}

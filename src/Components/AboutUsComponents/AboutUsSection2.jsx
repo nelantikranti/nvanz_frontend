@@ -31,7 +31,7 @@ const AboutUsSection2 = () => {
     <div className="relative w-full max-w-[650px] aspect-[0.87]">
 
         {/* Left Image - Background */}
-        <div className="absolute left-0 top-0 w-[56%] h-[420px] z-10">
+        <div className="absolute left-0 top-0 z-10 h-[300px] w-[56%] sm:h-[360px] lg:h-[420px]">
             <AnimatedImageCard
                 src={images?.ElderMan}
                 alt="NVANZ elevator interior with a customer"
@@ -43,7 +43,7 @@ const AboutUsSection2 = () => {
         </div>
 
         {/* Right Image - Foreground */}
-        <div className="absolute right-0 bottom-0 w-[56%] h-[420px] z-20">
+        <div className="absolute bottom-0 right-0 z-20 h-[300px] w-[56%] sm:h-[360px] lg:h-[420px]">
             <AnimatedImageCard
                 src={images?.LuxuryNvanzGlass}
                 alt="NVANZ luxury panoramic elevator"

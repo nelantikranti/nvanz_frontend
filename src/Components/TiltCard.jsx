@@ -80,10 +80,10 @@ const TiltCard = ({ data, index }) => {
           </span>
 }
 
-<div className="flex gap-[20px]">
+<div className="flex flex-wrap gap-2 sm:gap-[20px]">
   {
   data?.options && data?.options?.map((data,index)=>(
-     <button onClick={() => navigate(data?.link)} className="cursor-pointer inline-block px-[10px] py-[5px] font-bold font-inter text-[14px] mt-[10px] text-[#E9A60F] border border-[#E9A60F] rounded-full">
+     <button key={`${data?.option}-${index}`} onClick={() => navigate(data?.link)} className="cursor-pointer inline-block px-[10px] py-[5px] font-bold font-inter text-[14px] mt-[10px] text-[#E9A60F] border border-[#E9A60F] rounded-full">
             {data?.option}
           </button>
   ))

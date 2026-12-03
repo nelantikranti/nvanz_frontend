@@ -48,7 +48,7 @@ function ProductPageSection2() {
 
 <div
   className="
-    group relative flex min-h-[390px] overflow-hidden
+    group relative flex min-h-[390px] flex-col overflow-hidden sm:flex-row
     rounded-[24px] border border-[#E9A60F80]
     bg-[#1E1B17] p-6 sm:min-h-[396px] sm:p-7
     transition-all duration-500 ease-out
@@ -60,7 +60,7 @@ function ProductPageSection2() {
 >
 
   {/* LEFT SECTION - 60% */}
-  <div className="flex-[0.6] min-w-0 flex flex-col">
+  <div className="flex min-w-0 flex-col sm:flex-[0.6]">
 
     <p className="
       font-bebas
@@ -108,7 +108,7 @@ function ProductPageSection2() {
   </div>
 
   {/* RIGHT SECTION - 40% */}
-  <div className="flex-[0.4] flex items-end justify-center py-[20px] min-w-0">
+  <div className="flex min-w-0 items-end justify-center py-[20px] sm:flex-[0.4]">
 
     <AnimatedImageCard
       src={images?.HomeElevatorLeftImg1}
@@ -126,7 +126,7 @@ function ProductPageSection2() {
 
 <div
   className="
-    group relative flex min-h-[390px] overflow-hidden
+    group relative flex min-h-[390px] flex-col overflow-hidden sm:flex-row
     rounded-[24px] border border-[#E9A60F80]
     bg-[#1E1B17] p-6 sm:min-h-[396px] sm:p-7
     transition-all duration-500 ease-out
@@ -137,7 +137,7 @@ function ProductPageSection2() {
   "
 >
   {/* LEFT SECTION - 60% */}
-  <div className="flex-[0.6] min-w-0 flex flex-col">
+  <div className="flex min-w-0 flex-col sm:flex-[0.6]">
 
     <p
       className="
@@ -187,7 +187,7 @@ function ProductPageSection2() {
   </div>
 
   {/* RIGHT SECTION - 40% */}
-  <div className="flex-[0.4] flex items-end justify-center py-[20px] min-w-0">
+  <div className="flex min-w-0 items-end justify-center py-[20px] sm:flex-[0.4]">
 
     <AnimatedImageCard
       src={images?.CommercialElevatorLeftImg2}

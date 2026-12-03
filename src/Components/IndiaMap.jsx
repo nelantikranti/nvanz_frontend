@@ -239,7 +239,7 @@ export default function IndiaDotMap({ className = "" }) {
 
   return (
     <div
-      className={`relative shrink-0 w-[363px] h-[345px] overflow-hidden rounded-2xl   ${className}`}
+      className={`relative w-full max-w-[363px] aspect-[363/345] overflow-hidden rounded-2xl ${className}`}
     >
       <style>{`
         .map-dot { animation: dotFade 0.8s ease-out both; }
@@ -269,8 +269,8 @@ export default function IndiaDotMap({ className = "" }) {
 
       <svg
         viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
-        width={BOX_W}
-        height={BOX_H}
+        width="100%"
+        height="100%"
         preserveAspectRatio="xMidYMid meet"
         role="img"
         aria-label="Map of India with our locations highlighted"
