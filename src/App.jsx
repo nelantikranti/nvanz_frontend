@@ -17,6 +17,10 @@ import BlogDetails from './Pages/BlogPages/BlogDetails.jsx'
 import ContactUsHeroSection from './Components/ContactUsComponents/ContactUsHeroSection.jsx'
 import ContactUs from './Pages/ContactUs.jsx'
 
+import PrivacyPolicy from './Pages/PrivacyPolicy.jsx'
+
+import TermsAndConditions from './Pages/TermsAndConditions.jsx'
+
 
 
 function ScrollToLocation() {
@@ -61,6 +65,10 @@ function App() {
  <Route path='/blog-details' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
 
  <Route path='/contact-us' element={<ContactUs/>}/>
+
+ <Route path='/privacy-policy' element={<PrivacyPolicy/>}/>
+
+ <Route path='/terms-and-conditions' element={<TermsAndConditions/>}/>
       </Routes>
 
       <Footer/>
