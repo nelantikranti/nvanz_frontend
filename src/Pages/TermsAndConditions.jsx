@@ -1,10 +1,28 @@
+import { Helmet } from 'react-helmet-async'
 import {termsAndConditions} from '../Content/termsAndConditions.js'
 
 const TermsAndConditions = ()=>{
 
     return(
-        <div>
-               <div className="relative flex min-h-[calc(100svh-5rem)] w-full flex-col justify-center overflow-hidden bg-cover bg-no-repeat bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">    
+
+        <>
+
+            <Helmet>
+      <title>Terms & Conditions | NVANZ Elevators</title>
+    
+      <meta
+        name="description"
+        content="Read the terms and conditions for using the NVANZ Elevators website and our elevator products, installation and service offerings."
+      />
+    
+      
+    
+    
+    </Helmet>
+
+
+         <div>
+               <div className="relative flex min-h-[calc(60svh-5rem)] w-full flex-col justify-center overflow-hidden bg-cover bg-no-repeat bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">    
 <h1 className='mx-auto text-center 
     break-words
     text-[60px]
@@ -74,6 +92,10 @@ const TermsAndConditions = ()=>{
         </div>
 
         </div>
+        
+        
+        </>
+       
     )
 }
 
