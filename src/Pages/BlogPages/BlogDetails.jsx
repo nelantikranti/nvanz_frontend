@@ -74,7 +74,10 @@ const BlogDetails = () => {
                             <span aria-hidden="true">←</span> Back to {category.toLowerCase()} blogs
                         </Link>
                         {articleSections.length > 0 && (
-                            <nav aria-label="Article contents" className="mt-8 border-l border-[#B8860B55] pl-4">
+                            <nav
+                                aria-label="Article contents"
+                                className="mt-8 max-h-[42svh] overscroll-contain overflow-y-auto border-l border-[#B8860B55] pl-4 pr-2 lg:max-h-none lg:overflow-visible lg:overscroll-auto lg:pr-0"
+                            >
                                 <p className="mb-4 font-inter text-[11px] font-bold uppercase tracking-[0.16em] text-[#8F6809]">
                                     In this article
                                 </p>

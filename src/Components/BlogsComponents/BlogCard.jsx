@@ -11,7 +11,7 @@ const BlogCard=({data})=>{
             className="block h-full rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F]"
         >
             <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[#E9A60F33] bg-[#1E1B17] p-[12px] transition-all duration-500 hover:-translate-y-2 hover:border-[#E9A60F] hover:shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
-                <div className="h-[220px] overflow-hidden rounded-[10px]">
+                <div className="h-[clamp(160px,58vw,220px)] overflow-hidden rounded-[10px] sm:h-[220px]">
                     <img
                         src={data?.image || images?.BlogHeroBg}
                         alt=""

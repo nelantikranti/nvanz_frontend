@@ -37,7 +37,7 @@ const DetailedBlogHero=({ article, category })=>{
                         src={article?.heroImg}
                         alt={article?.alt || "Blog Hero Image"}
                         aria-hidden="true"
-                        className=" w-full max-w-[250px] rounded-[18px]   h-[600px]"
+                        className="h-auto w-full max-w-[200px] rounded-[18px] object-cover sm:max-w-[220px] lg:h-[600px] lg:max-w-[250px]"
                     />
                 </div>
             </div>
