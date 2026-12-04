@@ -1,0 +1,405 @@
+import { useState } from "react";
+import images from "../../assets/Images"
+
+const Studio = () => {
+  const colors = [
+    {
+      name: "Amethyst Copper",
+      color: "#5B2A4A"
+    },
+    {
+      name: "Champagne Classic",
+      color: "#C9A46A"
+    },
+    {
+      name: "Midnight Gold",
+      color: "#16130F"
+    },
+    {
+      name: "Walnut Lounge",
+      color: "#5A3A24"
+    },
+    {
+      name: "Frost Pearl",
+      color: "#CFD9DC"
+    }
+  ];
+
+
+
+  const walls=[
+    {   option:"A",
+        wallSide:"Left wall",
+        color:"#C9A46A",
+    },
+     {
+        option:"B",
+        wallSide:"Back wall",
+        color:"#3A3836",
+    },
+    {
+        option:"C",
+        wallSide:"Right wall",
+        color:"#C9A46A",
+    },{
+        option:"D",
+        wallSide:"Top panel",
+        color:"#ECE3D0",
+    },{
+        option:"E",
+        wallSide:"Lower panel",
+        color:"#16130F",
+    },
+  ]
+
+  const [activeWall, setActiveWall] = useState("A");
+
+  const colorTypes=[
+
+    "All",
+    "White",
+    "Beige",
+    "Grey",
+    "Black",
+    "Brown",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Pink"
+
+  ]
+
+  const types=[
+
+    {
+        type:"Color",
+        colors:[
+            "#C9A46A",
+            "#ECE3D0",
+            "#B9B5AC",
+            "#3A3836",
+            "#16130F",
+            "#8D9A82",
+            "#2F6F73",
+            "#B66A4D",
+            "#5B2A4A",
+            "#B87A5D",
+            "#1F2A44",
+            "#D6C19A"
+        ]
+
+    },
+
+    {
+        type:"Texture",
+
+    },
+     {
+        type:"Wood glass",
+
+    },
+
+
+     {
+        type:"Blur glass",
+
+    },
+     {
+        type:"Texture",
+
+    },
+    
+  
+  ]
+
+  const finishTypes=[
+    "Matte",
+    "Glossy",
+    "Metallic",
+    "Rustic" 
+  ]
+
+
+  const material=[
+    "HPL laminate",
+    "Acrylic",
+    "Stone veneer",
+    "Solid wood",
+    "Metal sheet"
+  ]
+  const [activeType, setActiveType] = useState("Color");
+
+const [colorType,SetColorType]=useState("All")
+
+const [finish,SetFinish]=useState("Matte")
+
+const [materialType,SetMaterial]=useState("HPL laminate")
+
+
+const sidesButton=[
+    "Front",
+    "Left wall",
+    "Right wall",
+    "Ceiling",
+    "Lower panel",
+    "Doors",
+    "Auto-sway"
+]
+ 
+
+const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
+
+  return (
+    <div className="w-full h-full mt-[20px]">
+      <div className="flex items-center gap-[10px] flex-wrap">
+
+        {colors.map((color, index) => (
+          <div
+            key={index}
+            className="bg-[#00000059] border-[2px] border-[#E9A60F80] rounded-full flex items-center gap-[5px] p-[5px] w-[250px]"
+          >
+            <div
+              style={{ backgroundColor: color.color }}
+              className="w-[40px] h-[40px] shrink-0 border-[2px] border-[#E9A60F] rounded-full"
+            />
+
+            <p className="text-[#FFFFFF] font-inter font-[700] text-[13px] text-center">
+              {color.name}
+            </p>
+          </div>
+        ))}
+
+      </div>
+
+
+      <div className=" flex items-center gap-[10px] mt-[20px]">
+
+        <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px]  gap-[5px] p-[20px] w-[390px]">
+  <p className="text-[#E9A60F] font-inter  text-[28px] ">
+    CABIN PANELS
+  </p>
+
+  <div className="flex flex-col gap-[12px]">
+    {walls.map((wall) => {
+        const isActive = activeWall === wall.option;
+
+        return (
+          <button
+            key={wall.option}
+            onClick={() => setActiveWall(wall.option)}
+            className={`w-full flex justify-between items-center gap-[10px] 
+              border-[1px] cursor-pointer rounded-[20px] py-[10px] px-[20px]
+              transition-all duration-300 ease-in-out
+              ${
+                isActive
+                  ? "bg-[#E9A60F] border-[#E9A60F] "
+                  : "bg-[#0000004D] border-[#E9A60F40] translate-x-0"
+              }
+              
+              `}
+          >
+
+            <div className="flex items-center gap-[30px]">
+
+              <p
+                className={`font-bebas text-[30px] font-[700] transition-colors duration-300
+                  ${isActive ? "text-[#141210]" : "text-white"}`}
+              >
+                {wall.option}
+              </p>
+
+              <div className="text-left">
+
+                <p
+                  className={`font-inter text-[13px] font-[700] transition-colors duration-300
+                    ${isActive ? "text-[#141210]" : "text-white"}`}
+                >
+                  {wall.wallSide}
+                </p>
+
+                <p
+                  className={`font-inter text-[10px] transition-colors duration-300
+                    ${isActive ? "text-[#141210]" : "text-white"}`}
+                >
+                  {wall.description}
+                </p>
+
+              </div>
+
+            </div>
+
+            <div
+              style={{ backgroundColor: wall.color }}
+              className="w-[40px] h-[40px] shrink-0 rounded-[10px] border-[1px] border-white"
+            />
+
+          </button>
+        );
+      })}
+
+    </div>
+
+
+    <p className="mt-[10px] text-[#E9A60F] font-inter text-[11px] font-bold " >REFERENCE RENDER</p>
+
+    <img className="w-[100%] h-[160px] rounded-[10px] mt-[10px]" src={images?.BlogHeroBg}/>
+  </div>
+
+<div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-[700px] px-[20px] py-[20px] h-[600px]">
+
+   <div className="border-[2px] border-[#D9A526] rounded-[10px] h-[100%] relative">
+  <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 flex items-center justify-between w-[90%] bg-[#0000008C] border-[1px] border-[#E9A60F66] px-[10px] py-[5px] rounded-full">
+    {sidesButton?.map((btn, index) => {
+      const isActive = activeSide === btn;
+
+      return (
+        <button
+          key={index}
+          onClick={() => setActiveSide(btn)}
+          className={`text-[11px] font-inter font-[700] cursor-pointer transition-colors duration-300 ${
+            isActive ? "text-[#E9A60F]" : "text-white"
+          }`}
+        >
+          {btn}
+        </button>
+      );
+    })}
+  </div>
+</div>
+
+    
+
+</div>
+
+       <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px]  gap-[5px] p-[20px] w-[390px]">
+  <p className="text-[#E9A60F] font-inter font-[600]  text-[20px] ">
+    SPECIFICATION OPTIONS
+  </p>
+
+  <div className="flex gap-[20px] items-center">
+    <p className="text-[#D8D2C6] font-inter text-[13px] ">Editing</p>
+    <p className="text-[#E9A60F] font-inter font-700 text-[13px] ">Panel A Left Wall </p>
+  </div>
+
+  <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
+   {types.map((type) => {
+    const isActive = activeType === type?.type;
+
+    return (
+      <button
+        key={type.type}
+        onClick={() => setActiveType(type.type)}
+        className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
+          ${
+            isActive
+              ? "bg-[#E9A60F] text-[#141210]"
+              : "bg-[#00000059] text-white"
+          }`}
+      >
+        {type?.type}
+      </button>
+    );
+  })}
+  </div>
+
+   <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
+   {colorTypes.map((type) => {
+    const isActive = colorType === type;
+
+    return (
+      <button
+        key={type}
+        onClick={() => SetColorType(type)}
+        className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
+          ${
+            isActive
+              ? "bg-[#E9A60F] text-[#141210]"
+              : "bg-[#00000059] text-white"
+          }`}
+      >
+        {type}
+      </button>
+    );
+  })}
+  </div>
+  <div className="mt-[20px] flex gap-[10px] flex-wrap">
+
+    {
+        types[0]?.colors?.map((col,index)=>(
+            <div key={index} style={{ backgroundColor: col }} className="border-[1px] border-[#FFFFFF] rounded-[10px] w-[40px] h-[40px] "> 
+                </div>
+        ))
+    }
+  </div>
+
+  <p className="text-[#D8D2C6] font-inter text-[12px]">Champagne · Brushed · Matte · HPL laminate</p>
+
+<p className="text-[#E9A60F] text-[10px] font-bold font-inter mt-[20px]">FINISH</p>
+ 
+
+<div className="flex items-center gap-[10px] flex-wrap mt-[5px]">
+   {finishTypes.map((type) => {
+    const isActive = finish === type;
+
+    return (
+      <button
+        key={type}
+        onClick={() => SetFinish(type)}
+        className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
+          ${
+            isActive
+              ? "bg-[#E9A60F] text-[#141210]"
+              : "bg-[#00000059] text-white"
+          }`}
+      >
+        {type}
+      </button>
+    );
+  })}
+  </div>
+
+
+
+  <p className="text-[#E9A60F] text-[10px] font-bold font-inter mt-[20px]">MATERIAL</p>
+ 
+
+<div className="flex items-center gap-[10px] flex-wrap mt-[5px]">
+   {material.map((type) => {
+    const isActive = materialType === type;
+
+    return (
+      <button
+        key={type}
+        onClick={() => SetMaterial(type)}
+        className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
+          ${
+            isActive
+              ? "bg-[#E9A60F] text-[#141210]"
+              : "bg-[#00000059] text-white"
+          }`}
+      >
+        {type}
+      </button>
+    );
+  })}
+  </div>
+
+
+  <span className="border-[2px] px-[20px] py-[10px] w-[100%] text-center mt-[10px]  rounded-full text-[15px] font-bold text-white text-white inline-block">
+Apply to walls A, B and C
+  </span>
+
+
+   
+  </div>
+
+
+        </div>
+
+       
+      </div>
+   
+  );
+};
+
+export default Studio;
