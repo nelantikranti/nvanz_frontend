@@ -1,5 +1,8 @@
 import { useState } from "react";
 import images from "../../assets/Images"
+import ElevatorViewer from "../Elevator";
+
+
 
 const Studio = () => {
   const colors = [
@@ -27,30 +30,85 @@ const Studio = () => {
 
 
 
-  const walls=[
-    {   option:"A",
-        wallSide:"Left wall",
-        color:"#C9A46A",
-    },
-     {
-        option:"B",
-        wallSide:"Back wall",
-        color:"#3A3836",
-    },
-    {
-        option:"C",
-        wallSide:"Right wall",
-        color:"#C9A46A",
-    },{
-        option:"D",
-        wallSide:"Top panel",
-        color:"#ECE3D0",
-    },{
-        option:"E",
-        wallSide:"Lower panel",
-        color:"#16130F",
-    },
-  ]
+//   const walls=[
+//     {   option:"A",
+//         wallSide:"Left wall",
+//         color:"#C9A46A",
+//     },
+//      {
+//         option:"B",
+//         wallSide:"Back wall",
+//         color:"#3A3836",
+//     },
+//     {
+//         option:"C",
+//         wallSide:"Right wall",
+//         color:"#C9A46A",
+//     },{
+//         option:"D",
+//         wallSide:"Top panel",
+//         color:"#ECE3D0",
+//     },{
+//         option:"E",
+//         wallSide:"Lower panel",
+//         color:"#16130F",
+//     },
+//   ]
+
+
+
+const ROWS = [
+  { key: "A", label: "Left wall" },
+  { key: "B", label: "Back wall" },
+  { key: "C", label: "Right wall" },
+];
+const EXTRA = [{ id: "CEIL", label: "Ceiling" }, { id: "FLOOR", label: "Floor" }];
+
+const base = { finish: "Matte", material: "HPL laminate" };
+const [panels, setPanels] = useState(() => {
+  const p = {};
+  ROWS.forEach(({ key }) =>
+    [1, 2, 3].forEach((n) => {
+      p[`${key}${n}`] =
+        n === 2
+          ? { ...base, type: "Blur glass", surface: "Frosted", color: "#ffffff" } // A2 B2 C2 = glass
+          : { ...base, type: "Color", surface: "", color: key === "B" ? "#3A3836" : "#C9A46A" };
+    })
+  );
+  p.CEIL = { ...base, type: "Color", surface: "", color: "#ECE3D0" };
+  p.FLOOR = { ...base, type: "Color", surface: "", color: "#16130F" };
+  return p;
+});
+
+const [activeSection, setActiveSection] = useState("A2");
+
+// edit only the selected section
+const updateActive = (patch) =>
+  setPanels((p) => ({ ...p, [activeSection]: { ...p[activeSection], ...patch } }));
+
+// clicking in 3D or in the list loads that section into the right-hand controls
+const selectSection = (id) => {
+  setActiveSection(id);
+  const p = panels[id];
+  setActiveType(p.type);
+  setSelectedColor(p.color);
+  if (p.type !== "Color") setSelectedSurface((s) => ({ ...s, [p.type]: p.surface }));
+  SetFinish(p.finish);
+  SetMaterial(p.material);
+};
+
+// "Apply to A2, B2, C2" – copies the active section to the same band on all walls
+const isWallSection = /^[ABC]\d$/.test(activeSection);
+const applyToRow = () => {
+  if (!isWallSection) return;
+  const n = activeSection.slice(1);
+  setPanels((p) => {
+    const next = { ...p };
+    ["A", "B", "C"].forEach((r) => (next[`${r}${n}`] = { ...p[activeSection] }));
+    return next;
+  });
+};
+
 
   const [activeWall, setActiveWall] = useState("A");
 
@@ -144,15 +202,15 @@ const [finish,SetFinish]=useState("Matte")
 const [materialType,SetMaterial]=useState("HPL laminate")
 
 
-const sidesButton=[
-    "Front",
-    "Left wall",
-    "Right wall",
-    "Ceiling",
-    "Lower panel",
-    "Doors",
-    "Auto-sway"
-]
+const sidesButton = [
+  "Front",
+  "Left wall",
+  "Back wall",
+  "Right wall",
+  "Ceiling",
+  "Floor",
+  "Auto-sway",
+];
  
 
 const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
@@ -187,7 +245,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     CABIN PANELS
   </p>
 
-  <div className="flex flex-col gap-[12px]">
+  {/* <div className="flex flex-col gap-[12px]">
     {walls.map((wall) => {
         const isActive = activeWall === wall.option;
 
@@ -245,7 +303,47 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
         );
       })}
 
+    </div> */}
+
+    <div className="flex flex-col gap-[12px] mt-[10px]">
+  {ROWS.map((row) => (
+    <div key={row.key}>
+      <p className="text-[#D8D2C6] font-inter text-[11px] mb-[5px]">{row.label}</p>
+      <div className="flex gap-[8px]">
+        {[1, 2, 3].map((n) => {
+          const id = `${row.key}${n}`;
+          const isActive = activeSection === id;
+          return (
+            <button
+              key={id}
+              onClick={() => selectSection(id)}
+              className={`flex-1 flex items-center justify-center gap-[8px] rounded-[12px] py-[10px] border-[1px] cursor-pointer transition-all duration-300 ${
+                isActive ? "bg-[#E9A60F] border-[#E9A60F] text-[#141210]" : "bg-[#0000004D] border-[#E9A60F40] text-white"
+              }`}
+            >
+              <span style={{ backgroundColor: panels[id].color }} className="w-[14px] h-[14px] rounded-[4px] border border-white" />
+              <span className="font-inter text-[13px] font-bold">{id}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
+  ))}
+
+  <div className="flex gap-[8px]">
+    {EXTRA.map(({ id, label }) => (
+      <button
+        key={id}
+        onClick={() => selectSection(id)}
+        className={`flex-1 rounded-[12px] py-[10px] border-[1px] text-[13px] font-bold cursor-pointer transition-all duration-300 ${
+          activeSection === id ? "bg-[#E9A60F] border-[#E9A60F] text-[#141210]" : "bg-[#0000004D] border-[#E9A60F40] text-white"
+        }`}
+      >
+        {label}
+      </button>
+    ))}
+  </div>
+</div>
 
 
     <p className="mt-[10px] text-[#E9A60F] font-inter text-[11px] font-bold " >REFERENCE RENDER</p>
@@ -256,6 +354,20 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
 <div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-[700px] px-[20px] py-[20px] h-[700px] shrink-0 self-center">
 
    <div className="border-[2px] border-[#D9A526] rounded-[10px] h-[100%] relative">
+       <div className="absolute inset-0 rounded-[8px] overflow-hidden">
+    {/* <ElevatorViewer
+      panels={panels}
+      selectedId={activeSection}
+      onSelect={selectSection}
+      view={activeSide}
+    /> */}
+    <ElevatorViewer  panels={panels}
+      selectedId={activeSection}
+      onSelect={selectSection}
+      view={activeSide}/>
+  </div>
+  
+  
   <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 flex items-center justify-between w-[90%] bg-[#0000008C] border-[1px] border-[#E9A60F66] px-[10px] py-[5px] rounded-full">
     {sidesButton?.map((btn, index) => {
       const isActive = activeSide === btn;
@@ -296,7 +408,8 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     return (
       <button
         key={type.type}
-        onClick={() => setActiveType(type.type)}
+        // onClick={() => setActiveType(type.type)}
+        onClick={() => { setActiveType(type.type); updateActive({ type: type.type, surface: selectedSurface[type.type] || "" }); }}
         className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
           ${
             isActive
@@ -342,7 +455,8 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
               type="button"
               aria-label={`Select color ${col}`}
               aria-pressed={selectedColor === col}
-              onClick={() => setSelectedColor(col)}
+            //   onClick={() => setSelectedColor(col)}
+            onClick={() => { setSelectedColor(col); updateActive({ color: col }); }}
               style={{ backgroundColor: col }}
               className={`border-[1px] border-[#FFFFFF] rounded-[10px] w-[40px] h-[40px] cursor-pointer ${
                 selectedColor === col ? "ring-2 ring-[#E9A60F] ring-offset-2 ring-offset-[#18130E]" : ""
@@ -363,9 +477,14 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
               : "bg-[#00000059] text-white"
           }`}
           aria-pressed={selectedSurface[activeType] === option}
-          onClick={() =>
-            setSelectedSurface((current) => ({ ...current, [activeType]: option }))
-          }
+        //   onClick={() =>
+        //     setSelectedSurface((current) => ({ ...current, [activeType]: option }))
+        //   }
+
+        onClick={() => {
+  setSelectedSurface((c) => ({ ...c, [activeType]: option }));
+  updateActive({ surface: option });
+}}
         >
           {option}
         </button>
@@ -387,7 +506,8 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     return (
       <button
         key={type}
-        onClick={() => SetFinish(type)}
+        // onClick={() => SetFinish(type)}
+        onClick={() => { SetFinish(type); updateActive({ finish: type }); }}
         className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
           ${
             isActive
@@ -413,7 +533,8 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     return (
       <button
         key={type}
-        onClick={() => SetMaterial(type)}
+        // onClick={() => SetMaterial(type)}
+        onClick={() => { SetMaterial(type); updateActive({ material: type }); }}
         className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
           ${
             isActive
@@ -428,9 +549,13 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
   </div>
 
 
-  <span className="border-[2px] px-[20px] py-[10px] w-[100%] text-center mt-[10px]  rounded-full text-[15px] font-bold text-white text-white inline-block">
-Apply to walls A, B and C
-  </span>
+ <button
+  onClick={applyToRow}
+  disabled={!isWallSection}
+  className="border-[2px] px-[20px] py-[10px] w-[100%] text-center mt-[10px] rounded-full text-[15px] font-bold text-white disabled:opacity-40 cursor-pointer"
+>
+  {isWallSection ? `Apply to ${["A","B","C"].map((r) => r + activeSection.slice(1)).join(", ")}` : "Select a wall section"}
+</button>
 
 
    
