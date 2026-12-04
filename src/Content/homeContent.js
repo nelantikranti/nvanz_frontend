@@ -134,7 +134,7 @@ export const installedLifts={
             customerName:"Anthony Marian"
         },
          {
-            customerReview:"KAS HOME ELEVATORS TEAM WAS GREAT SPECIAL THANKS TO AKHIL FOR MANAGING EVERYTHING CAREFULLY AND SMOOTHLY THE ELEVATOR OPERATES BEAUTIFULLY AND FEELS LUXURIOUS",
+            customerReview:"KAS Home Elevators team was great special thanks to Akhil for managing  carefully and smoothly the elevator operates beautifully and feels Luxurios",
             customerName:"Pavan Choudhury"
         },
     ]

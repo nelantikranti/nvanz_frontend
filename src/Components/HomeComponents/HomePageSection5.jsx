@@ -84,7 +84,9 @@ const HomePageSection5=()=>{
 
 <p className="mt-2 font-inter text-sm leading-relaxed text-[#E6E0D4] sm:text-base">{data?.customerReview}</p>
 
-<p className="mt-auto pt-4 font-inter text-xs leading-relaxed text-[#E9A60F] sm:text-sm">{data?.customerName}</p>
+<p className="mt-auto pt-4 font-inter text-xs leading-relaxed text-[#E9A60F] underline underline-offset-4 sm:text-sm">
+  {data?.customerName}
+</p>
     </article>
             
         ))

@@ -104,13 +104,13 @@ const Studio = () => {
         type:"Blur glass",
 
     },
-     {
-        type:"Texture",
-
-    },
-    
-  
   ]
+
+  const surfaceOptions = {
+     Texture: ["Brushed", "Stone", "Fabric", "Linear"],
+     "Wood glass": ["Oak", "Walnut", "Ash", "Teak"],
+     "Blur glass": ["Frosted", "Reeded", "Etched", "Gradient"],
+  };
 
   const finishTypes=[
     "Matte",
@@ -130,6 +130,14 @@ const Studio = () => {
   const [activeType, setActiveType] = useState("Color");
 
 const [colorType,SetColorType]=useState("All")
+
+  const [selectedColor, setSelectedColor] = useState("#C9A46A");
+
+  const [selectedSurface, setSelectedSurface] = useState({
+    Texture: "Brushed",
+    "Wood glass": "Oak",
+    "Blur glass": "Frosted",
+  });
 
 const [finish,SetFinish]=useState("Matte")
 
@@ -172,9 +180,9 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
       </div>
 
 
-      <div className=" flex items-center gap-[10px] mt-[20px]">
+      <div className="flex items-stretch gap-[10px] mt-[20px]">
 
-        <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px]  gap-[5px] p-[20px] w-[390px]">
+        <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px] gap-[5px] p-[20px] w-[390px]">
   <p className="text-[#E9A60F] font-inter  text-[28px] ">
     CABIN PANELS
   </p>
@@ -245,7 +253,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     <img className="w-[100%] h-[160px] rounded-[10px] mt-[10px]" src={images?.BlogHeroBg}/>
   </div>
 
-<div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-[700px] px-[20px] py-[20px] h-[600px]">
+<div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-[700px] px-[20px] py-[20px] h-[700px] shrink-0 self-center">
 
    <div className="border-[2px] border-[#D9A526] rounded-[10px] h-[100%] relative">
   <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 flex items-center justify-between w-[90%] bg-[#0000008C] border-[1px] border-[#E9A60F66] px-[10px] py-[5px] rounded-full">
@@ -271,7 +279,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
 
 </div>
 
-       <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px]  gap-[5px] p-[20px] w-[390px]">
+       <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px] gap-[5px] p-[20px] w-[390px]">
   <p className="text-[#E9A60F] font-inter font-[600]  text-[20px] ">
     SPECIFICATION OPTIONS
   </p>
@@ -281,7 +289,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     <p className="text-[#E9A60F] font-inter font-700 text-[13px] ">Panel A Left Wall </p>
   </div>
 
-  <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
+   <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
    {types.map((type) => {
     const isActive = activeType === type?.type;
 
@@ -302,6 +310,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
   })}
   </div>
 
+  {activeType === "Color" && (
    <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
    {colorTypes.map((type) => {
     const isActive = colorType === type;
@@ -322,17 +331,51 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     );
   })}
   </div>
-  <div className="mt-[20px] flex gap-[10px] flex-wrap">
+  )}
+  {activeType === "Color" ? (
+    <div className="mt-[20px] flex gap-[10px] flex-wrap">
 
     {
         types[0]?.colors?.map((col,index)=>(
-            <div key={index} style={{ backgroundColor: col }} className="border-[1px] border-[#FFFFFF] rounded-[10px] w-[40px] h-[40px] "> 
-                </div>
+            <button
+              key={index}
+              type="button"
+              aria-label={`Select color ${col}`}
+              aria-pressed={selectedColor === col}
+              onClick={() => setSelectedColor(col)}
+              style={{ backgroundColor: col }}
+              className={`border-[1px] border-[#FFFFFF] rounded-[10px] w-[40px] h-[40px] cursor-pointer ${
+                selectedColor === col ? "ring-2 ring-[#E9A60F] ring-offset-2 ring-offset-[#18130E]" : ""
+              }`}
+            />
         ))
     }
   </div>
+  ) : (
+    <div className="mt-[20px] flex gap-[10px] flex-wrap">
+      {surfaceOptions[activeType]?.map((option) => (
+        <button
+          key={option}
+          type="button"
+          className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300 ${
+            selectedSurface[activeType] === option
+              ? "bg-[#E9A60F] text-[#141210]"
+              : "bg-[#00000059] text-white"
+          }`}
+          aria-pressed={selectedSurface[activeType] === option}
+          onClick={() =>
+            setSelectedSurface((current) => ({ ...current, [activeType]: option }))
+          }
+        >
+          {option}
+        </button>
+      ))}
+    </div>
+  )}
 
-  <p className="text-[#D8D2C6] font-inter text-[12px]">Champagne · Brushed · Matte · HPL laminate</p>
+  <p className="text-[#D8D2C6] font-inter text-[12px] mt-[10px]">
+    {colors.find((color) => color.color === selectedColor)?.name} · {selectedSurface[activeType === "Color" ? "Texture" : activeType]} · {finish} · {materialType}
+  </p>
 
 <p className="text-[#E9A60F] text-[10px] font-bold font-inter mt-[20px]">FINISH</p>
  
