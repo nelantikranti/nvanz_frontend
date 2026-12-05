@@ -6,7 +6,7 @@ const ProductsDetailsSection3=({overview})=>{
             <div className="mx-auto flex w-[90%] flex-col items-stretch gap-6 sm:gap-8 lg:flex-row lg:items-center lg:gap-[20px]">
                 <div className="flex-1">
 
-                    <p className="w-full max-w-full font-bebas text-[clamp(2.5rem,5vw,64px)] leading-none text-[#141210] lg:w-[60%] lg:text-[64px]">{overview?.title}</p>
+                    <h2 className="w-full max-w-full font-bebas text-[clamp(2.5rem,5vw,64px)] leading-none text-[#141210] lg:w-[60%] lg:text-[64px]">{overview?.title}</h2>
 
                 </div>
                 <div className="flex-1">

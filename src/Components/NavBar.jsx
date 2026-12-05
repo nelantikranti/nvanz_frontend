@@ -297,12 +297,12 @@ function BlogMenu() {
         }`}
       >
         <section aria-labelledby="technical-blogs-heading" className="min-w-0">
-          <h2
+          <p1
             id="technical-blogs-heading"
             className="mb-3 font-bebas text-[20px] leading-none text-[#E9A60F]"
           >
             TECHNICAL
-          </h2>
+          </p1>
           <Link
             to="/blogs/technical"
             onClick={closeMenu}
@@ -314,12 +314,12 @@ function BlogMenu() {
         </section>
 
         <section aria-labelledby="non-technical-blogs-heading" className="min-w-0">
-          <h2
+          <p1
             id="non-technical-blogs-heading"
             className="mb-3 font-bebas text-[20px] leading-none text-[#E9A60F]"
           >
             NON-TECHNICAL
-          </h2>
+          </p1>
           <Link
             to="/blogs/non-technical"
             onClick={closeMenu}
