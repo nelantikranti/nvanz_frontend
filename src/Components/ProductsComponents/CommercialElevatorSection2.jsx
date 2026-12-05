@@ -18,7 +18,7 @@ const CommercialElevatorSection2=()=>{
         
           <link
             rel="canonical"
-            href="https://nvanzelevators.com/commercial-elevator-products"
+            href="https://nvanzelevators.com/commercial-elevator-products/"
           />
         
           <meta

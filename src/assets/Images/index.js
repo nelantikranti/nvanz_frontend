@@ -23,43 +23,43 @@ import productFeaturesImg4 from './productFeaturesImg-4.jpg'
 import productFeaturesImg5 from './productFeaturesImg-5.jpg'
 import productFeaturesImg6 from './productFeaturesImg-6.jpg'
 
-import passengesImg1 from './passenges-img1.jpg'
+import passengesImg1 from './passenges-img1.webp'
 import passengesImg2 from './passenges-img2.jpg'
 import passengesImg3 from './passenges-img3.jpg'
 
 
-import officeelevatorImg1 from './office-elevatorImg1.jpg'
+import officeelevatorImg1 from './office-elevatorImg1.webp'
 import officeelevatorImg2 from './office-elevatorImg2.jpg'
 import officeelevatorImg3 from './office-elevatorImg3.jpg'
 import officeelevatorImg4 from './office-elevatorImg4.jpg'
 
-import apartmentelevatorImg1 from './apartment-elevatorImg1.jpg'
+import apartmentelevatorImg1 from './apartment-elevatorImg1.webp'
 import apartmentelevatorImg2 from './apartment-elevatorImg2.jpg'
 import apartmentelevatorImg3 from './apartment-elevatorImg3.jpg'
 import apartmentelevatorImg4 from './apartment-elevatorImg4.jpg'
 
-import hotelelevatorImg1 from './hotel-elevatorImg1.jpg'
+import hotelelevatorImg1 from './hotel-elevatorImg1.webp'
 import hotelelevatorImg2 from './hotel-elevatorImg2.jpg'
 import hotelelevatorImg3 from './hotel-elevatorImg3.jpg'
 import hotelelevatorImg4 from './hotel-elevatorImg4.jpg'
 
-import hospitalelevatorImg1 from './hospital-elevatorImg1.jpg'
+import hospitalelevatorImg1 from './hospital-elevatorImg1.webp'
 import hospitalelevatorImg2 from './hospital-elevatorImg2.jpg'
 import hospitalelevatorImg3 from './hospital-elevatorImg3.jpg'
 import hospitalelevatorImg4 from './hospital-elevatorImg4.jpg'
 
-import goodselevatorImg1 from './goods-elevatorImg1.jpg'
+import goodselevatorImg1 from './goods-elevatorImg1.webp'
 import goodselevatorImg2 from './goods-elevatorImg2.jpg'
 import goodselevatorImg3 from './goods-elevatorImg3.jpg'
 import goodselevatorImg4 from './goods-elevatorImg4.jpg'
 
-import carelevatorImg1 from './car-elevatorImg1.jpg'
+import carelevatorImg1 from './car-elevatorImg1.webp'
 import carelevatorImg2 from './car-elevatorImg22.jpg'
 import carelevatorImg3 from './car-elevatorImg33.jpg'
 import carelevatorImg4 from './car-elevatorImg44.jpg'
 
 
-import signature1101 from './Signature1101.jpg'
+import signature1101 from './Signature1101.webp'
 import prestige1110 from './Prestige1110.png'
 import ground1506 from './Ground1506.png'
 import Panorama1805 from './Panorama1805.jpg'
@@ -70,7 +70,7 @@ import compact1805 from './Compact1805.png'
 
 
 
-import BlogHeroBg from './blog-hero-bg.png'
+import BlogHeroBg from './blog-hero-bg.webp'
 import leftDoor from './LEFT-DOOR.png'
 import rightDoor from './RIGHT-DOOR.png'
 
@@ -89,8 +89,8 @@ import blogDataImg from './blog-data-img.png'
 
 import person from './Person.png'
 
-import leftDoor2 from './elevator_left_door.png'
-import rightDoor2 from './elevator_right_door.png'
+import leftDoor2 from './elevator_left_door.webp'
+import rightDoor2 from './elevator_right_door.webp'
 
 import signatureImg from './signature-1101-gearless-traction-elevator.webp'
 import prestige from './prestige-1110-mrl-home-elevator.webp'
@@ -108,7 +108,7 @@ import LuxuryNvanzGlass from './Luxury-Nvanz-Glass.webp'
 import aboutUsHeroSectionVideo from './About-us-hero-section.mp4'
 
 
-import productBannerImg from './Product-Page-BannerImg.webp'
+import productBannerImg from './product-page-banner-img.webp'
 
 import HomeElevatorLeftImg1 from './Product-Home-Elevator-left-Img1.webp'
 import CommercialElevatorLeftImg2 from './Commercial-Elevator-left-Img2.webp'

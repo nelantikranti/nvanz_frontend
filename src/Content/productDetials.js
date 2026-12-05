@@ -1172,7 +1172,7 @@ export const products = {
     },
 
     features:{
-        title:"KEY FEATURES AND BENEFITS OF THE PRESTIGE MRL ELEVATOR",
+        title:"Machine-Room-Less (MRL) Layout",
         cardDetails:[
             {
                 img:"",

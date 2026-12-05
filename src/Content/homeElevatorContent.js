@@ -46,7 +46,7 @@ export const homeElevatroContent=[
         title:"Ground 1506",
         subText:"",
         no:"1506",
-        link:'/products/round-hydraulic-elevator-1506',
+        link:'/products/ground-hydraulic-elevator-1506',
         img:images?.groundImg,
         alt: "Ground 1506 hydraulic elevator for low-rise homes",
 
