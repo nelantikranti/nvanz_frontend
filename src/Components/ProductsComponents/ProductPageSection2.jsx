@@ -3,13 +3,13 @@ import images from "../../assets/Images";
 import AnimatedImageCard from "../AnimatedImageCard";
 
 const homeElevators = [
-  { label: "Signature 1101", slug: "signature-1101" },
-  { label: "Prestige 1110 · Rope", slug: "prestigeMrlRopeHome" },
-  { label: "Prestige 1110 · Flat Belt", slug: "prestigeMrlFlatBelt" },
-  { label: "Prestige 1110 · Grooved Belt", slug: "prestigeMrlGroovedBelt" },
-  { label: "Ground 1506", slug: "groundHydraulicHome" },
-  { label: "Panorama + Circular 1805", slug: "nvanzPanorama-1805" },
-  { label: "Compact 1805", slug: "compact360Panoramic" },
+  { label: "Signature 1101", slug: "signature-traction-1101" },
+  { label: "Prestige 1110 · Rope", slug: "prestige-mrl-rope-elevator-1110" },
+  { label: "Prestige 1110 · Flat Belt", slug: "prestige-mrl-flat-belt-elevator-1110" },
+  { label: "Prestige 1110 · Grooved Belt", slug: "prestige-mrl-grooved-belt-elevator-1110" },
+  { label: "Ground 1506", slug: "round-hydraulic-elevator-1506" },
+  { label: "Panorama + Circular 1805", slug: "panorama-circular-elevator-1805" },
+  { label: "Compact 1805", slug: "compact-360-panoramic-circular-elevator-1805" },
 ]
 
 const commercialCategories = [
