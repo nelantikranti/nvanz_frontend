@@ -107,7 +107,7 @@ export const products = {
     },
 
     features:{
-        title:"KEY FEATURES AND BENEFITS OF SIGNATURE 1101 HOME ELEVATOR",
+        title:"What the Signature 1101 Offers",
         cardDetails:[
             {
                 img:images?.productFeaturesImg1,

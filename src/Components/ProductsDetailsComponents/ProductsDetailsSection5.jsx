@@ -7,7 +7,7 @@ const ProductsDetailsSection5=({specifications})=>{
         <div className="bg-[linear-gradient(135deg,#FFBB11_0%,#EBDDBB_55%,#FFBD18_100%)] py-6 sm:py-[30px]">
             <div className="mx-auto w-[90%]">
 
-                <p className="font-bebas text-[clamp(2.5rem,5vw,60px)] text-[#141210]">{specifications?.title} </p>
+                <h2 className="font-bebas text-[clamp(2.5rem,5vw,60px)] text-[#141210]">{specifications?.title} </h2>
 
                 <p className="text-[14px] font-inter text-[#3A352D] mt-[10px]">{specifications?.desc}</p>
 

@@ -3,7 +3,7 @@ const ProductsDetailsSection4=({features})=>{
     return(
         <div className="bg-[linear-gradient(135deg,#1C150D_0%,#0C0A08_50%,#2F220B_100%)] py-8 sm:py-[40px]">
             <div className="w-[90%] mx-auto">
-                <p className="text-white font-bebas text-center text-[clamp(2.5rem,5vw,60px)]">{features?.heading}</p>
+                <h2 className="text-white font-bebas text-center text-[clamp(2.5rem,5vw,60px)] uppercase">{features?.title}</h2>
                
 
 

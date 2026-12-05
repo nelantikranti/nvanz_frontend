@@ -4,7 +4,7 @@ const ProductsDetailsSection6=({isRightForHome})=>{
     return(
         <div className="bg-[linear-gradient(135deg,#0D0B09_0%,#261B0A_100%)] py-[30px]">
             <div className="mx-auto w-[90%]">
- <p className="text-white font-bebas text-[clamp(2.5rem,8vw,60px)] leading-[0.95]">{isRightForHome?.heading}</p>
+ <h2 className="text-white font-bebas text-[clamp(2.5rem,8vw,60px)] leading-[0.95]">{isRightForHome?.heading}</h2>
 
 
 
