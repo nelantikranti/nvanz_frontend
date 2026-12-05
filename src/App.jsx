@@ -49,7 +49,7 @@ function App() {
       <Routes>
         <Route path='/' element={<><ElevatorIntro /><Home /></>} />
         <Route path='/about-us' element={<AboutPage/>}/>
-        <Route path='/digital-studio' element={<DigitalStudioPage/>}/>
+        <Route path='/design-studio' element={<DigitalStudioPage/>}/>
         <Route path="/commercial-elevator-products" element={<CommercialPage/>}/>
         <Route path='/products' element={<ProductPage/>}/>
  <Route path='/home-elevator-products' element={<HomeElevator/>}/>

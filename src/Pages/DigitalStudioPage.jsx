@@ -4,11 +4,28 @@ import Configurator from '../Components/Configurator/Configurator.jsx';
 import { useState } from 'react'
 
 import Studio from '../Components/Studio/Studio.jsx';
+import { Helmet } from 'react-helmet-async';
 
 
 function DigitalStudioPage() {
     const [activeTab, setActiveTab] = useState("studio");
   return (
+
+    <>
+     <Helmet>
+          <title>Design Studio | NVANZ Elevators</title>
+        
+          <meta
+            name="description"
+            content=" Read how NVANZ Elevators collects, uses and protects your personal information when you visit our website or enquire about our elevators."
+          />
+    
+           <link
+        rel="canonical"
+        href="https://nvanzelevators.com/design-studio"
+      />
+        </Helmet>
+  
      <div className="relative w-full overflow-hidden bg-black flex items-center bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_45%,#2A1D08_100%)]">
             {/* <div
                 className="absolute inset-0 "
@@ -91,6 +108,8 @@ function DigitalStudioPage() {
 
 
             </div>
+
+              </>
   )
 }
 

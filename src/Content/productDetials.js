@@ -367,7 +367,7 @@ export const products = {
         "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110",
+        "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110/",
 
       robots: "index, follow, max-image-preview:large",
 

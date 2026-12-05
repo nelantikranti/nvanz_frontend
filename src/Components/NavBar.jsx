@@ -7,7 +7,7 @@ import { products } from "../Content/productDetials"
 const navigationItems = [
   { label: "Home", link: "/" },
   { label: "About Us", link: "/about-us" },
-  { label: "Design Studio", link: "/digital-studio" },
+  { label: "Design Studio", link: "/design-studio" },
 
   { label: "Blogs", link: "/blogs" },
   { label: "Contact Us", link: "/contact-us" },
@@ -17,7 +17,7 @@ const mobileNavigationItems = [
   { label: "Home", link: "/" },
   { label: "About Us", link: "/about-us" },
   { label: "Products", link: "/products", submenu: "products" },
-  { label: "Design Studio", link: "/digital-studio" },
+  { label: "Design Studio", link: "/design-studio" },
   { label: "Services", link: "/#services" },
   { label: "Projects", link: "/#projects" },
   { label: "Blogs", link: "/blogs", submenu: "blogs" },

@@ -29,7 +29,10 @@ export default defineConfig({
        "/products/prestige-mrl-grooved-belt-elevator-1110",
        "/products/ground-hydraulic-elevator-1506",
        "/products/panorama-circular-elevator-1805",
-       "/products/compact-360-panoramic-circular-elevator-1805"
+       "/products/compact-360-panoramic-circular-elevator-1805",
+       "/terms-and-conditions",
+       "/privacy-policy",
+       "/design-studio"
       ],
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {
