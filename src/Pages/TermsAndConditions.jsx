@@ -16,7 +16,7 @@ const TermsAndConditions = ()=>{
       />
         <link
     rel="canonical"
-    href="https://nvanzelevators.com/terms-and-conditions"
+    href="https://nvanzelevators.com/terms-and-conditions/"
   />
     
       

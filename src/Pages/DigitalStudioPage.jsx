@@ -22,7 +22,7 @@ function DigitalStudioPage() {
     
            <link
         rel="canonical"
-        href="https://nvanzelevators.com/design-studio"
+        href="https://nvanzelevators.com/design-studio/"
       />
         </Helmet>
   

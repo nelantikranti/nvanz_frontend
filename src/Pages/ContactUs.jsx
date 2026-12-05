@@ -83,7 +83,7 @@ const ContactUs=()=>{
         
           <link
             rel="canonical"
-            href="https://nvanzelevators.com/contact-us"
+            href="https://nvanzelevators.com/contact-us/"
           />
         
           <meta

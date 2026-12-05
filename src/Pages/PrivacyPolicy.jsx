@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
 
        <link
     rel="canonical"
-    href="https://nvanzelevators.com/privacy-policy"
+    href="https://nvanzelevators.com/privacy-policy/"
   />
     </Helmet>
 

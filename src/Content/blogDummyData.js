@@ -16,7 +16,7 @@ seo: {
     "Looking for a wheelchair accessible elevator? Compare lift types, cabin space, safety features and installation costs for your home with NVANZ Elevators.",
 
   canonical:
-    "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide",
+    "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide/",
 
   robots: "index, follow, max-image-preview:large",
 
@@ -347,7 +347,7 @@ alt:"Wheelchair Accessible Elevator"
     "Discover home elevator maintenance tips, warning signs and service schedules to keep your lift reliable. Get expert support from NVANZ Elevators today.",
 
   canonical:
-    "https://nvanzelevators.com/blog/elevator-maintenance-tips",
+    "https://nvanzelevators.com/blog/elevator-maintenance-tips/",
 
   robots: "index, follow, max-image-preview:large",
 
@@ -702,7 +702,7 @@ alt:"Elevator Maintenance Tips"
     "Discover how a hydraulic home elevator works, who needs one and what to check before installation. Explore residential lift options with NVANZ Elevators.",
 
   canonical:
-    "https://nvanzelevators.com/blog/hydraulic-home-elevator-works",
+    "https://nvanzelevators.com/blog/hydraulic-home-elevator-works/",
 
   robots: "index, follow, max-image-preview:large",
 
@@ -1041,7 +1041,7 @@ alt:"Hydraulic Home Elevator"
     "Compare flat belt vs steel rope elevators, including comfort, maintenance, lifespan and cost. Explore the differences with NVANZ Elevators before choosing.",
 
   canonical:
-    "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference",
+    "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference/",
 
   robots: "index, follow, max-image-preview:large",
 

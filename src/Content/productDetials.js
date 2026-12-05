@@ -14,7 +14,7 @@ export const products = {
         "Explore premium home elevators by NVANZ, featuring hydraulic, traction, MRL and panoramic lifts designed for comfort, safety and modern residential living.",
 
       canonical:
-        "https://nvanzelevators.com/products/signature-traction-1101",
+        "https://nvanzelevators.com/products/signature-traction-1101/",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -737,7 +737,7 @@ export const products = {
         "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110",
+        "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110/",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1078,7 +1078,7 @@ export const products = {
         "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110",
+        "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110/",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1416,7 +1416,7 @@ export const products = {
         "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift designed for convenient movement between floors. Discover its features.",
 
       canonical:
-        "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506",
+        "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506/",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1760,7 +1760,7 @@ export const products = {
         "Explore the NVANZ Panorama 1805 circular panoramic elevator, designed for elegant interiors and wheelchair accessibility. Discover its features and design. ",
 
       canonical:
-        "https://nvanzelevators.com/products/panorama-circular-elevator-1805",
+        "https://nvanzelevators.com/products/panorama-circular-elevator-1805/",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -2130,7 +2130,7 @@ export const products = {
         "Explore the Compact 360° Panoramic Circular Elevator 1805 by NVANZ. Discover its space-conscious design, panoramic views and features for modern homes.",
 
       canonical:
-        "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805",
+        "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805/",
 
       robots: "index, follow, max-image-preview:large",
 
