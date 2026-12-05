@@ -55,7 +55,7 @@ function DigitalStudioPage() {
     DESIGN STUDIO
   </span>
 </div>
-    <p className="text-[64px] font-babas font-[700] text-center text-white leading-none">DESIGN YOUR <span className="text-[#E9A60F]">ELEVATOR</span> </p>
+    <h1 className="text-[64px] font-babas font-[700] text-center text-white leading-none">DESIGN YOUR <span className="text-[#E9A60F]">ELEVATOR</span> </h1>
 
 
 <p className="text-[15px] mt-[20px] font-inter font-[400] text-center text-[#D8D2C6] leading-relaxed">
