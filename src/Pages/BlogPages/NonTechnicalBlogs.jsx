@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async"
 import images from "../../assets/Images"
 import BlogCard from "../../Components/BlogsComponents/BlogCard"
 import BlogHeroSection from "../../Components/BlogsComponents/BlogsHeroSection"
@@ -7,7 +8,140 @@ const NonTechnicalBlogs=()=>{
     const nonTechnicalArticles = blogArticles.filter((article) => article.type === "non-technical")
 
     return(
-        <main>
+
+        <>
+
+
+
+           <Helmet>
+                  <title>Non-Technical Blogs on Home Elevators | NVANZ </title>
+                
+                  <meta
+                    name="description"
+                    content="Explore informative non-technical blogs by NVANZ Elevators covering home elevator benefits, safety, maintenance, design ideas and solutions for modern homes."
+                  />
+                
+                  <link
+                    rel="canonical"
+                    href="https://nvanzelevators.com/blogs/non-technical/"
+                  />
+                
+                  <meta
+                    name="robots"
+                    content="index, follow, max-image-preview:large"
+                  />
+                
+                
+                  <meta
+                  name="keywords"
+                  content="hydraulic home elevator ,hydraulic elevator working principle ,hydraulic lift mechanism ,hydraulic elevator components,hydraulic lift installation     "
+                /> 
+                
+                
+                  <meta property="og:type" content="website" />
+                  <meta property="og:title" content="Non-Technical Blogs on Home Elevators | NVANZ" />
+                
+                  <meta
+                    property="og:description"
+                    content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
+                  />
+                
+                  <meta property="og:url" content="https://nvanzelevators.com/blogs/non-technical/" />
+                
+                  <meta
+                    property="og:image"
+                    content="https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp"
+                  />
+                
+                  <meta property="og:image:width" content="1200" />
+                  <meta property="og:image:height" content="630" />
+                  <meta property="og:image:alt" content="Non-technical home elevator blogs by NVANZ Elevators" />
+                  <meta property="og:site_name" content="NVANZ Elevators" />
+                  <meta property="og:locale" content="en_IN" />
+                
+                  <meta name="twitter:card" content="summary_large_image" />
+                  <meta name="twitter:title" content="Non-Technical Blogs on Home Elevators | NVANZ" />
+                
+                  <meta
+                    name="twitter:description"
+                    content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
+                  />
+                
+                  <meta
+                    name="twitter:image"
+                    content="https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp"
+                  />
+                
+                <meta name="twitter:image:alt" content="Non-technical home elevator blogs by NVANZ Elevators" />
+                  <meta property="og:locale" content="en_IN" />
+                
+                  {/* Organization Schema */}
+                  <script type="application/ld+json">
+                    {JSON.stringify(
+                {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": "https://nvanzelevators.com/blogs/non-technical/#webpage",
+  "url": "https://nvanzelevators.com/blogs/non-technical/",
+  "name": "Non-Technical Blogs on Home Elevators | NVANZ",
+  "description": "Explore informative non-technical blogs by NVANZ Elevators covering home elevator benefits, safety, maintenance and design ideas.",
+  "isPartOf": {
+    "@type": "WebSite",
+    "@id": "https://nvanzelevators.com/#website",
+    "name": "NVANZ Elevators",
+    "url": "https://nvanzelevators.com/"
+  },
+  "about": {
+    "@type": "Thing",
+    "name": "Home Elevators and Residential Mobility"
+  },
+  "inLanguage": "en-IN",
+  "breadcrumb": {
+    "@id": "https://nvanzelevators.com/blogs/non-technical/#breadcrumb"
+  }
+}
+
+        
+                    )}
+                  </script>
+
+
+                    <script type="application/ld+json">
+                    {JSON.stringify(
+                      {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": "https://nvanzelevators.com/blogs/non-technical/#breadcrumb",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://nvanzelevators.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blogs",
+      "item": "https://nvanzelevators.com/blogs/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Non-Technical Blogs",
+      "item": "https://nvanzelevators.com/blogs/non-technical/"
+    }
+  ]
+}
+                    )}
+                  </script>
+                
+                  
+                
+                </Helmet>
+
+
+         <main>
             <BlogHeroSection
                 backgroundImage={images?.BlogImg2}
                 title="NON-TECHNICAL"
@@ -38,6 +172,10 @@ const NonTechnicalBlogs=()=>{
                 </div>
             </section>
         </main>
+        
+        
+        </>
+       
     )
 
 }

@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async"
 import images from "../../assets/Images"
 import BlogCard from "../../Components/BlogsComponents/BlogCard"
 import BlogHeroSection from "../../Components/BlogsComponents/BlogsHeroSection"
@@ -7,7 +8,150 @@ const TechnicalBlogs=()=>{
     const technicalArticles = blogArticles.filter((article) => article.type === "technical")
 
     return(
-        <main>
+
+        <>
+
+     
+           <Helmet>
+                          <title>Technical Elevator Blogs & Guides | NVANZ Elevators</title>
+                        
+                          <meta
+                            name="description"
+                            content="Explore technical elevator blogs by NVANZ Elevators. Learn about hydraulic lifts, flat belt technology, elevator systems, engineering and maintenance."
+                          />
+                        
+                          <link
+                            rel="canonical"
+                            href="https://nvanzelevators.com/blogs/technical/"
+                          />
+                        
+                          <meta
+                            name="robots"
+                            content="index, follow, max-image-preview:large"
+                          />
+                        
+                        
+                          <meta
+                          name="keywords"
+                          content=" Technical elevators, hydraulic elevator working principle, hydraulic lift mechanism, hydraulic elevator components , hydraulic lift installation ,"
+                        /> 
+                        
+                        
+                          <meta property="og:type" content="website" />
+                          <meta property="og:title" content="Technical Blogs on Home Elevators | NVANZ" />
+                        
+                          <meta
+                            property="og:description"
+                            content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
+                          />
+                        
+                          <meta property="og:url" content="https://nvanzelevators.com/blogs/non-technical/" />
+                        
+                          <meta
+                            property="og:image"
+                            content="https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp"
+                          />
+                        
+                          <meta property="og:image:width" content="1200" />
+                          <meta property="og:image:height" content="630" />
+                          <meta property="og:image:alt" content="Technical home elevator blogs by NVANZ Elevators" />
+                          <meta property="og:site_name" content="NVANZ Elevators" />
+                          <meta property="og:locale" content="en_IN" />
+                        
+                          <meta name="twitter:card" content="summary_large_image" />
+                          <meta name="twitter:title" content="Technical Blogs on Home Elevators | NVANZ" />
+                        
+                          <meta
+                            name="twitter:description"
+                            content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
+                          />
+                        
+                          <meta
+                            name="twitter:image"
+                            content="https://nvanzelevators.com/assets/wheelchair-accessible-home-elevator.webp"
+                          />
+                        
+                        <meta name="twitter:image:alt" content="Technical home elevator blogs by NVANZ Elevators" />
+                          <meta property="og:locale" content="en_IN" />
+                        
+                          {/* Organization Schema */}
+                          <script type="application/ld+json">
+                            {JSON.stringify(
+                      {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "https://nvanzelevators.com/blogs/technical/#webpage",
+      "url": "https://nvanzelevators.com/blogs/technical/",
+      "name": "Non-Technical Elevator Blogs & Guides | NVANZ Elevators",
+      "description": "Explore technical elevator blogs covering hydraulic lifts, flat belt technology, elevator engineering and residential elevator systems.",
+      "isPartOf": {
+        "@id": "https://nvanzelevators.com/#website"
+      },
+      "mainEntity": {
+        "@id": "https://nvanzelevators.com/blogs/technical/#articles"
+      },
+      "breadcrumb": {
+        "@id": "https://nvanzelevators.com/blogs/technical/#breadcrumb"
+      }
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://nvanzelevators.com/blogs/technical/#articles",
+      "name": "Non-Technical Elevator Articles",
+      "itemListOrder": "https://schema.org/ItemListOrderAscending",
+      "numberOfItems": 2,
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works",
+          "name": "What Is a Hydraulic Home Elevator?"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference",
+          "name": "What Is a Flat Belt Elevator?"
+        }
+      ]
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nvanzelevators.com/blogs/technical/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://nvanzelevators.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blogs",
+          "item": "https://nvanzelevators.com/blogs/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Technical Blogs",
+          "item": "https://nvanzelevators.com/blogs/technical/"
+        }
+      ]
+    }
+  ]
+}
+                            )}
+                          </script>
+        
+                        
+                          
+                        
+                        </Helmet>
+
+ <main>
             <BlogHeroSection
                 backgroundImage={images?.BlogImg1}
                 title="TECHNICAL"
@@ -38,6 +182,9 @@ const TechnicalBlogs=()=>{
                 </div>
             </section>
         </main>
+
+        </>
+       
     )
 }
 

@@ -1,5 +1,3 @@
-
-
 import { Suspense, useEffect, useRef } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { OrbitControls, Environment, Lightformer, ContactShadows } from "@react-three/drei";
@@ -117,8 +115,40 @@ function PanelMaterial({ cfg, selected }) {
   );
 }
 
+// ---------- NEW: thin gold border around the selected section ----------
+const FRAME_THICKNESS = 0.016; // make bigger for a bolder border
+
+function SelectionFrame({ size }) {
+  const t = FRAME_THICKNESS;
+  const [sx, sy, sz] = size.map((s) => s + 0.008); // sits just outside the panel
+  const hx = sx / 2, hy = sy / 2, hz = sz / 2;
+
+  // the 12 edges of the box
+  const bars = [];
+  [-1, 1].forEach((a) =>
+    [-1, 1].forEach((b) => {
+      bars.push({ p: [0, a * hy, b * hz], s: [sx, t, t] });
+      bars.push({ p: [a * hx, 0, b * hz], s: [t, sy, t] });
+      bars.push({ p: [a * hx, b * hy, 0], s: [t, t, sz] });
+    })
+  );
+
+  return (
+    <group>
+      {bars.map((b, i) => (
+        // raycast disabled so the border never blocks clicks
+        <mesh key={i} position={b.p} raycast={() => null}>
+          <boxGeometry args={b.s} />
+          <meshBasicMaterial color="#FFC83D" toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 // ---------- a single clickable section ----------
 function Section({ id, position, size, panels, selectedId, onSelect }) {
+  const selected = selectedId === id;
   return (
     <mesh
       position={position}
@@ -129,7 +159,8 @@ function Section({ id, position, size, panels, selectedId, onSelect }) {
       onPointerOut={() => { document.body.style.cursor = "auto"; }}
     >
       <boxGeometry args={size} />
-      <PanelMaterial cfg={panels[id]} selected={selectedId === id} />
+      <PanelMaterial cfg={panels[id]} selected={selected} />
+      {selected && <SelectionFrame size={size} />}
     </mesh>
   );
 }
@@ -182,17 +213,20 @@ function Cabin({ panels, selectedId, onSelect }) {
     </group>
   );
 }
+
 // ---------- camera presets (match your sidesButton names) ----------
+// CHANGED: the camera now stands further back (outside the open front)
+// so the zoom is smaller. Move "pos" further from "target" to zoom out more.
 const FRONT = { pos: [0, 1.5, 5.8], target: [0, 1.2, 0] };
 
 const VIEWS = {
   Front: FRONT,
   "Auto-sway": FRONT,
-  "Left wall": { pos: [0.6, 1.3, 1.0], target: [-1, 1.2, 0] },
-  "Back wall": { pos: [0, 1.3, 0.9], target: [0, 1.2, -1] },
-  "Right wall": { pos: [-0.6, 1.3, 1.0], target: [1, 1.2, 0] },
-  Ceiling: { pos: [0, 0.7, 0.9], target: [0, 2.4, -0.2] },
-  Floor: { pos: [0, 2.0, 1.0], target: [0, 0, -0.2] },
+  "Left wall": { pos: [0.65, 1.3, 2.5], target: [-1, 1.2, 0] },
+  "Back wall": { pos: [0, 1.3, 2.5], target: [0, 1.2, -1] },
+  "Right wall": { pos: [-0.65, 1.3, 2.5], target: [1, 1.2, 0] },
+  Ceiling: { pos: [0, 0.8, 2.5], target: [0, 2.4, -0.2] },
+  Floor: { pos: [0, 2.2, 2.5], target: [0, 0, -0.2] },
 };
 
 function CameraRig({ view }) {
