@@ -23,6 +23,7 @@ export default defineConfig({
        "/blog/elevator-maintenance-tips",
        "/blog/hydraulic-home-elevator-works",
        "/blog/flat-belt-vs-steel-rope-elevators-difference",
+       "/products",
        "/products/signature-traction-1101",
        "/products/prestige-mrl-rope-elevator-1110",
        "/products/prestige-mrl-flat-belt-elevator-1110",
