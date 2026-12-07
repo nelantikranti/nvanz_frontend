@@ -97,7 +97,7 @@ const HomePageHeroSectionNew=()=>{
     activeKey={activeStopIndex}
 />
              {/* Vertical side CTA - tablet & desktop only */}
-<div className="absolute right-0 top-1/2 z-30 hidden -translate-y-1/2 translate-x-[calc(50%-1.5rem)] md:block lg:translate-x-[calc(50%-1.75rem)]">
+<div className="fixed right-0 top-1/2 z-30 hidden -translate-y-1/2 translate-x-[calc(50%-1.5rem)] md:block lg:translate-x-[calc(50%-1.75rem)]">
   <div className="origin-center rotate-90 whitespace-nowrap md:scale-90 lg:scale-100">
     <Button
       borderColor="#141210"
@@ -137,14 +137,14 @@ const HomePageHeroSectionNew=()=>{
 
 <div className="absolute top-[60%] -translate-y-1/2  z-20">
   
-  <p className="flex w-fit items-center gap-2 border-b-[3px] border-[#E8A817] pb-1 font-inter text-[18px] font-bold text-[#111111] sm:gap-[10px] sm:text-[22px] xl:text-[27px]">
+  <p className="flex w-fit items-center gap-2 border-b-[3px] border-[#E8A817] pb-1 font-inter text-[18px] font-bold text-[#111111] sm:gap-[10px] sm:text-[20px] xl:text-[24px]">
     Book a Free Site Visit
     <IoMdAdd className="text-[#C28A0A] w-[30px] h-[30px] [stroke-width:2px]" />
   </p>
 
  <button
     onClick={() => navigate("/products")}
-    className="cursor-pointer font-inter text-[15px] text-[#333333] sm:text-[16px] xl:text-[18px]"
+    className="cursor-pointer font-inter text-[11px] text-[#333333] sm:text-[12px] xl:text-[15px]"
   >
     Explore Our Elevators →
   </button>
