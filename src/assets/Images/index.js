@@ -200,6 +200,9 @@ import BlogImg1 from './BlogImg1.webp'
 import BlogImg2 from './BlogImg2.webp'
 
 
+import mouseAndCatVideo from './cat-chasing-mouse.mp4'
+
+
 const images = {
     logo,
     logo2,
@@ -391,7 +394,9 @@ flatBeltVsSteelRopeElevatorsComparison,
 
  BlogImgMain,
  BlogImg1,
- BlogImg2   
+ BlogImg2,
+ 
+ mouseAndCatVideo,
 
 
    

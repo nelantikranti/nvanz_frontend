@@ -12,6 +12,7 @@ export default defineConfig({
      prerender({
       routes: [
         "/",
+        "/404",
         "/contact-us",
        "/about-us",
        "/home-elevator-products",

@@ -20,6 +20,7 @@ import ContactUs from './Pages/ContactUs.jsx'
 import PrivacyPolicy from './Pages/PrivacyPolicy.jsx'
 
 import TermsAndConditions from './Pages/TermsAndConditions.jsx'
+import ErrorPage from './Pages/ErrorPage.jsx'
 
 
 
@@ -69,6 +70,10 @@ function App() {
  <Route path='/privacy-policy' element={<PrivacyPolicy/>}/>
 
  <Route path='/terms-and-conditions' element={<TermsAndConditions/>}/>
+
+ <Route path='/404' element={<ErrorPage/>}/>
+ <Route path='/error-page' element={<Navigate to='/404' replace/>}/>
+ <Route path='*' element={<ErrorPage/>}/>
       </Routes>
 
       <Footer/>

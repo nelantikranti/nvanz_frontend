@@ -17,7 +17,7 @@ const DetailedBlogHero=({ article, category })=>{
             <div className="mx-auto grid w-[90%] max-w-7xl grid-cols-1 items-center gap-6 sm:gap-8 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10 ">
                 <div className="min-w-0">
                     <p className="font-inter text-[12px] font-bold uppercase tracking-[0.18em] text-[#E9A60F]">
-                        Blogs / {category}
+                        Blogs / {category} 
                     </p>
                     <h1 className="mt-4 max-w-4xl break-words font-bebas text-[clamp(2.75rem,8vw,76px)] leading-[0.98] text-white sm:mt-5">
                         {article?.heading || article?.title}
