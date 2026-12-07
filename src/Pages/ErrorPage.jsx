@@ -17,12 +17,12 @@ const ErrorPage = () => {
   {/* Background Video - Continuous Playback */}
   <video
     autoPlay
-    muted
+    // muted
     loop
     playsInline
     preload="auto"
     aria-hidden="true"
-    className="absolute inset-0 -z-20 h-full w-full object-cover pointer-events-none"
+    className="absolute inset-0 -z-20 h-full w-full object-cover object-bottom  pointer-events-none"
   >
     <source src={images?.mouseAndCatVideo} type="video/mp4" />
   </video>
@@ -40,7 +40,7 @@ const ErrorPage = () => {
     aria-hidden="true"
   />
 
-  <div className="mx-auto w-full max-w-3xl text-center absolute bottom-[50px]">
+  <div className="mx-auto w-full max-w-3xl text-center absolute bottom-[20px]">
     {/* <p className="font-inter text-sm font-semibold uppercase tracking-[0.3em] text-[#E9A60F]">
       Error 404
     </p> */}
@@ -49,11 +49,11 @@ const ErrorPage = () => {
       We couldn&apos;t find that page.
     </h1> */}
 
-    <p className="mx-auto mt-6 max-w-lg font-babes font-[600] text-base leading-7 text-[#FFFFFF] sm:text-[30px]">
+    <p className="mx-auto mt-6 max-w-lg font-babes font-[600] text-base leading-7 text-[#FFF] sm:text-[30px]">
      Oops! Looks like you've reached the Wrong floor.
     </p>
 
-    <div className="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+    <div className="mt-[10px] flex flex-col items-center justify-center gap-4 sm:flex-row">
       <Link
         to="/"
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#E9A60F] px-6 py-3 font-inter font-semibold text-[#141210] transition-colors  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F] motion-reduce:transition-none"
@@ -64,14 +64,14 @@ const ErrorPage = () => {
 
       <Link
         to="/products"
-        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full  bg-[#000000]  px-6 py-3 font-inter font-semibold text-white transition-colors  hover:text-[#E9A60F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F] motion-reduce:transition-none"
+        className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full  bg-[#000000]  px-6 py-3 font-inter font-semibold text-white transition-colors   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F] motion-reduce:transition-none"
       >
         Explore elevators
         <FiArrowUpRight aria-hidden="true" />
       </Link>
     </div>
 
-    <p className="mt-8 font-inter text-sm text-[#FFFFFF]">
+    <p className="mt-[10px] font-inter text-sm text-[#FFFFFF]">
       Still need help?{" "}
       <Link
         to="/contact-us"
