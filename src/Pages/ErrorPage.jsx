@@ -17,7 +17,7 @@ const ErrorPage = () => {
   {/* Background Video - Continuous Playback */}
   <video
     autoPlay
-    // muted
+     muted
     loop
     playsInline
     preload="auto"
