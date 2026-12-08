@@ -176,8 +176,8 @@ const ContactUs=()=>{
     },
     {
       "@type": "ContactPage",
-      "@id": "https://nvanzelevators.com/contact-us#webpage",
-      "url": "https://nvanzelevators.com/contact-us",
+      "@id": "https://nvanzelevators.com/contact-us/#webpage",
+      "url": "https://nvanzelevators.com/contact-us/",
       "name": "Contact NVANZ Elevators",
       "description": "Contact NVANZ Elevators for home elevator enquiries, product information and installation assistance.",
       "isPartOf": {
@@ -219,7 +219,7 @@ const ContactUs=()=>{
 
 
 <CommonFAQ bg="linear-gradient(135deg, #1C150D 0%, #0C0A08 50%, #2F220B 100%)" heading={faqQuestions?.heading} questionsAndAns={faqQuestions?.questionsAndAns} />
- <ContactCTASection onClick={() => navigate("/contact-us")} onClick2={() => {
+ <ContactCTASection onClick={() => navigate("/contact-us/")} onClick2={() => {
     window.open(
       "https://wa.me/918978039911?text=Hello%2C%20I%20am%20interested%20in%20your%20services.",
       "_blank",

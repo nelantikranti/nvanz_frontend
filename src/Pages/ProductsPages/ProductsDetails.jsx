@@ -73,7 +73,7 @@ const ProductsDetails=()=>{
           This elevator product is unavailable or the link may be incorrect.
         </p>
         <Link
-          to="/home-elevator-products"
+          to="/home-elevator-products/"
           className="mt-6 font-inter text-[#E9A60F] underline underline-offset-4"
         >
           Browse home elevators

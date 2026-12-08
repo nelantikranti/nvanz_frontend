@@ -114,7 +114,7 @@ const SEO = ({ product, type = "product" }) => {
         "@type": "ListItem",
         position: 2,
         name: isBlog ? "Blogs" : "Products",
-        item: `${BASE_URL}/${isBlog ? "blogs" : "products"}`
+        item: `${BASE_URL}/${isBlog ? "blogs" : "products"}/`
       },
       {
         "@type": "ListItem",

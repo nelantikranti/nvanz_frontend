@@ -23,7 +23,7 @@ const BlogMainSection2=()=>{
           title="TECHNICAL"
           items={technical}
           exploreText="Read Technical blogs"
-          exploreLink="/blogs/technical"
+          exploreLink="/blogs/technical/"
           visual={
             // <img
             //   src={images?.blogLeftImg}
@@ -51,7 +51,7 @@ const BlogMainSection2=()=>{
           title="Non-Technical"
           items={nonTechnical}
           exploreText="Read non-technical blogs →"
-          exploreLink="/blogs/non-technical"
+          exploreLink="/blogs/non-technical/"
           visual={<ElevatorAnimation/>}
           visualClassName="w-[150px] pb-0"
         />

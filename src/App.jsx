@@ -63,7 +63,7 @@ function App() {
  <Route path='/blogs/non-technical/' element={<NonTechnicalBlogs/>} />
 
  <Route path='/blog/:slug/' element={<BlogDetails/>}/>
- <Route path='/blog-details/' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
+ <Route path='/blog-details/' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide/' replace/>}/>
 
  <Route path='/contact-us/' element={<ContactUs/>}/>
 
@@ -71,8 +71,8 @@ function App() {
 
  <Route path='/terms-and-conditions/' element={<TermsAndConditions/>}/>
 
- <Route path='/404' element={<ErrorPage/>}/>
- <Route path='/error-page' element={<Navigate to='/404' replace/>}/>
+ <Route path='/404/' element={<ErrorPage/>}/>
+ <Route path='/error-page/' element={<Navigate to='/404/' replace/>}/>
  <Route path='*' element={<ErrorPage/>}/>
       </Routes>
 

@@ -19,23 +19,23 @@ const elevators = [
     
     {
         name:"Signature Traction Elevator (1101)",
-        href:"/products/signature-traction-1101"
+        href:"/products/signature-traction-1101/"
     },
     {
         name:"Prestige MRL Elevator (1110)",
-        href:"/products/prestige-mrl-rope-elevator-1110"
+        href:"/products/prestige-mrl-rope-elevator-1110/"
     },
     {
         name:"Ground Hydraulic Elevator (1506)",
-        href:"/products/ground-hydraulic-elevator-1506"
+        href:"/products/ground-hydraulic-elevator-1506/"
     },
     {
         name:"Panorama 360° Circular Elevator (1805)",
-        href:"/products/panorama-circular-elevator-1805"
+        href:"/products/panorama-circular-elevator-1805/"
     },
     {
         name:"Compact Panoramic Elevator (1805)",
-        href:"/products/compact-360-panoramic-circular-elevator-1805"
+        href:"/products/compact-360-panoramic-circular-elevator-1805/"
     },
 ]
 
@@ -183,7 +183,7 @@ const Footer = () => {
                 <button onClick={()=>navigate("/contact-us/")} className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
                
                <div className="flex gap-[20px]">
-                 <a href="/terms-and-conditions" className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</a>
+                 <a href="/terms-and-conditions/" className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</a>
                  <a href="/privacy-policy/" className="text-[15px] font-inter text-[#E6E0D4]">Privacy & Policy</a>
 
                 </div>

@@ -86,7 +86,7 @@ const ProductPage=()=>{
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "https://nvanzelevators.com/products#webpage",
+      "@id": "https://nvanzelevators.com/products/#webpage",
       "url": "https://nvanzelevators.com/products/",
       "name": "Home Elevators & Residential Lifts | NVANZ Elevators",
       "description": "Explore premium home elevators by NVANZ. Discover modern residential lifts with advanced safety, elegant designs and reliable solutions for your home.",
@@ -94,15 +94,15 @@ const ProductPage=()=>{
         "@id": "https://nvanzelevators.com/#website"
       },
       "mainEntity": {
-        "@id": "https://nvanzelevators.com/products#product-list"
+        "@id": "https://nvanzelevators.com/products/#product-list"
       },
       "breadcrumb": {
-        "@id": "https://nvanzelevators.com/products#breadcrumb"
+        "@id": "https://nvanzelevators.com/products/#breadcrumb"
       }
     },
     {
       "@type": "ItemList",
-      "@id": "https://nvanzelevators.com/products#product-list",
+      "@id": "https://nvanzelevators.com/products/#product-list",
       "name": "NVANZ Home Elevator Models",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "numberOfItems": 3,
@@ -110,26 +110,26 @@ const ProductPage=()=>{
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://nvanzelevators.com/products/signature-1101",
+          "url": "https://nvanzelevators.com/products/signature-traction-1101/",
           "name": "Signature 1101 Home Elevator"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110",
+          "url": "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110/",
           "name": "Prestige MRL Rope Home Elevator 1110"
         },
         {
           "@type": "ListItem",
           "position": 3,
-          "url": "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110",
+          "url": "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110/",
           "name": "Prestige MRL Flat Belt Home Elevator 1110"
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://nvanzelevators.com/products#breadcrumb",
+      "@id": "https://nvanzelevators.com/products/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -141,7 +141,7 @@ const ProductPage=()=>{
           "@type": "ListItem",
           "position": 2,
           "name": "Products",
-          "item": "https://nvanzelevators.com/products"
+          "item": "https://nvanzelevators.com/products/"
         }
       ]
     }

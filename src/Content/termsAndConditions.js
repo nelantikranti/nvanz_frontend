@@ -137,7 +137,7 @@ export const termsAndConditions = [
     },
     {
         heading:"12. Privacy",
-        desc:"Your use of the Website is also covered by our Privacy Policy (link to the /privacy-policy page). Please read it to understand how we handle your information.",
+        desc:"Your use of the Website is also covered by our Privacy Policy (link to the /privacy-policy/ page). Please read it to understand how we handle your information.",
         points:[
            
         ],

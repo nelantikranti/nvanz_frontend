@@ -82,8 +82,8 @@ const CommercialPage=()=>{
              {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://nvanzelevators.com/commercial-elevator-products#webpage",
-  "url": "https://nvanzelevators.com/commercial-elevator-products",
+  "@id": "https://nvanzelevators.com/commercial-elevator-products/#webpage",
+  "url": "https://nvanzelevators.com/commercial-elevator-products/",
   "name": "Commercial Elevators for Buildings | NVANZ Elevators",
   "description": "Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings.",
   "isPartOf": {

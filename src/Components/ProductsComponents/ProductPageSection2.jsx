@@ -89,7 +89,7 @@ function ProductPageSection2() {
       {homeElevators.map((elevator) => (
         <li key={elevator.slug}>
           <Link
-            to={`/products/${elevator.slug}`}
+            to={`/products/${elevator.slug}/`}
             className="inline-flex min-h-7 items-center rounded-full border border-[#E9A60F] px-3 py-1 font-inter text-[10px] text-white"
           >
             {elevator.label}
@@ -99,7 +99,7 @@ function ProductPageSection2() {
     </ul>
 
     <Link
-      to="/home-elevator-products"
+      to="/home-elevator-products/"
       className="mt-[10px] inline-flex min-h-[42px] w-fit items-center rounded-full border border-[#E9A60F] px-6 text-[12px] font-semibold text-[#E9A60F]"
     >
       Explore Home Elevators →

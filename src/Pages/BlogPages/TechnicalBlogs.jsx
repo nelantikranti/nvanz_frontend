@@ -106,13 +106,13 @@ const TechnicalBlogs=()=>{
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works",
+          "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works/",
           "name": "What Is a Hydraulic Home Elevator?"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference",
+          "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference/",
           "name": "What Is a Flat Belt Elevator?"
         }
       ]
