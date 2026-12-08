@@ -3,7 +3,7 @@ const AboutUsSection3 = () => {
     return(
         <section className="bg-[#141210] py-10 sm:py-14 lg:py-16">
             <h2 className="px-4 text-center font-bebas text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.9] text-white sm:px-0">
-                {aboutUsContent.section3.heading}
+                {aboutUsContent.section3.heading} 
             </h2>
             <div className="mx-auto mt-6 grid w-[90%] grid-cols-1 gap-4 sm:gap-5 lg:mt-8 lg:grid-cols-2 lg:gap-6">
 

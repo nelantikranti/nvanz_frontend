@@ -277,7 +277,7 @@ export const products = {
         ]
     },
     productGallery:{
-        heading:"Product Gallery",
+        heading:"See the Signature 1101 in Detail",
         images:[
             {
                 title:"Full cabin interior",
@@ -648,7 +648,7 @@ export const products = {
         ]
     },
      productGallery:{
-        heading:"Product Gallery",
+        heading:"Prestige 1110: Cabin, Doors and Details",
         images:[
             {
                 title:"Full cabin interior",
@@ -1669,7 +1669,7 @@ export const products = {
         ]
     },
     productGallery:{
-        heading:"Product Gallery",
+        heading:"See the Ground Hydraulic Elevator in Detail",
         subHeading:"See the Ground Hydraulic Elevator in Detail",
         images:[
             {
@@ -2037,7 +2037,7 @@ export const products = {
         ]
     },
     productGallery:{
-        heading:"Product Gallery",
+        heading:"See the Panorama 1805 in Detail",
         images:[
             {
                 title:"Cabin shape",
@@ -2410,7 +2410,7 @@ export const products = {
         ]
     },
     productGallery:{
-        heading:"Product Gallery",
+        heading:"The Panoramic Cabin in Detail",
         images:[
             {
                 title:"Cabin shape",

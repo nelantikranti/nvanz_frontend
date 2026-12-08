@@ -25,9 +25,9 @@ const ProductsDetailsSection4=({features})=>{
                 </p>
             </div>
 
-            <p className="mt-[10px] font-bebas text-[clamp(1.375rem,2.1vw,30px)] text-white">
+            <h3 className="mt-[10px] font-bebas text-[clamp(1.375rem,2.1vw,30px)] text-white">
                 {data?.heading}
-            </p>
+            </h3>
 
             <p className="mt-[10px] font-inter text-[14px] text-[#D8D2C6]">
                 {data?.description}
