@@ -165,9 +165,9 @@ const TechnicalBlogs=()=>{
                         <p className="font-inter text-[12px] font-bold uppercase tracking-[0.18em] text-[#E9A60F]">
                             Knowledge &amp; engineering
                         </p>
-                        <h1 className="mt-2 font-bebas text-[42px] leading-none text-white sm:text-[54px]">
+                        <h2 className="mt-2 font-bebas text-[42px] leading-none text-white sm:text-[54px]">
                             ALL TECHNICAL BLOGS
-                        </h1>
+                        </h2>
                     </div>
                     {technicalArticles.length > 0 ? (
                         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">

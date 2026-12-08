@@ -104,7 +104,7 @@ const ProductsDetails=()=>{
              
            
              <CommonFAQ heading={data?.faq?.heading} questionsAndAns={data?.faq?.questionsAndAns}   />
-             <ContactCTASection contact={data.contact} onClick={() => navigate("/contact-us")} showSecondButton={false} />
+             <ContactCTASection contact={data.contact} onClick={() => navigate("/contact-us/")} showSecondButton={false} />
         
         </div>
 

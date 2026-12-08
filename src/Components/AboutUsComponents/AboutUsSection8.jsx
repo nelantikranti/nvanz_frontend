@@ -30,7 +30,7 @@ const AboutUsSection8=()=>{
             hoverBgColor="#FFFFFF"
             hoverTextColor="#141210"
             text={aboutUsContent?.section8?.btnText1}
-            onClick={() => navigate('/contact-us')}
+            onClick={() => navigate('/contact-us/')}
             expandEffect={true}
             className="w-full max-w-full px-4 text-sm sm:w-auto sm:px-8 sm:text-base"
         />

@@ -155,9 +155,9 @@ const NonTechnicalBlogs=()=>{
                         <p className="font-inter text-[12px] font-bold uppercase tracking-[0.18em] text-[#E9A60F]">
                             Ideas for everyday living
                         </p>
-                        <h1 className="mt-2 font-bebas text-[42px] leading-none text-white sm:text-[54px]">
+                        <h2 className="mt-2 font-bebas text-[42px] leading-none text-white sm:text-[54px]">
                             ALL NON-TECHNICAL BLOGS
-                        </h1>
+                        </h2>
                     </div>
                     {nonTechnicalArticles.length > 0 ? (
                         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">

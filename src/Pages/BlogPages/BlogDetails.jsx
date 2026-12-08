@@ -142,7 +142,7 @@ const BlogDetails = () => {
                 </div>
             </div>
 
-            <ContactCTASection onClick={() => navigate("/products")} contact={contactDetails}  />
+            <ContactCTASection onClick={() => navigate("/products/")} contact={contactDetails}  />
         </main>
     )
 }

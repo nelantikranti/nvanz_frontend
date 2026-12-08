@@ -37,7 +37,7 @@ const elevatorLevels = [
   },
 ];
 
-const commercialRoute = "/commercial-elevator-products"
+const commercialRoute = "/commercial-elevator-products/"
 
 function ProductPageSection2() {
   return (

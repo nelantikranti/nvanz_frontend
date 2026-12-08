@@ -8,11 +8,11 @@ import { useNavigate } from "react-router-dom"
 
 const quickLinks = [
     { name: "Home", href: "/" },
-    { name: "About Us", href: "/about-us" },
-    { name: "Product", href: "/products" },
+    { name: "About Us", href: "/about-us/" },
+    { name: "Product", href: "/products/" },
     { name: "Projects / Case Studies", href: "/" },
-    { name: "Blog", href: "/blogs" },
-    { name: "Contact Us", href: "/contact-us" },
+    { name: "Blog", href: "/blogs/" },
+    { name: "Contact Us", href: "/contact-us/" },
 ]
 
 const elevators = [
@@ -180,11 +180,11 @@ const Footer = () => {
 
 
             <div className="flex flex-col gap-[10px] items-center">
-                <button onClick={()=>navigate("/contact-us")} className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
+                <button onClick={()=>navigate("/contact-us/")} className="text-[26px] bg-[#e9a60f] font-bebas text-[#FFFFFF] px-[30px] py-[5px] rounded-full cursor-pointer">GET A FREE QUOTE</button>
                
                <div className="flex gap-[20px]">
                  <a href="/terms-and-conditions" className="text-[15px] font-inter text-[#E6E0D4]">Terms & Conditions</a>
-                 <a href="/privacy-policy" className="text-[15px] font-inter text-[#E6E0D4]">Privacy & Policy</a>
+                 <a href="/privacy-policy/" className="text-[15px] font-inter text-[#E6E0D4]">Privacy & Policy</a>
 
                 </div>
             </div>

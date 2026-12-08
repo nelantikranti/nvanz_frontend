@@ -6,20 +6,20 @@ import { products } from "../Content/productDetials"
 
 const navigationItems = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/about-us" },
-  { label: "Design Studio", link: "/design-studio" },
+  { label: "About Us", link: "/about-us/" },
+  { label: "Design Studio", link: "/design-studio/" },
 
-  { label: "Blogs", link: "/blogs" },
-  { label: "Contact Us", link: "/contact-us" },
+  { label: "Blogs", link: "/blogs/" },
+  { label: "Contact Us", link: "/contact-us/" },
 ]
 
 const mobileNavigationItems = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/about-us" },
-  { label: "Products", link: "/products", submenu: "products" },
-  { label: "Design Studio", link: "/design-studio" },
-  { label: "Blogs", link: "/blogs", submenu: "blogs" },
-  { label: "Contact Us", link: "/contact-us" },
+  { label: "About Us", link: "/about-us/" },
+  { label: "Products", link: "/products/", submenu: "products" },
+  { label: "Design Studio", link: "/design-studio/" },
+  { label: "Blogs", link: "/blogs/", submenu: "blogs" },
+  { label: "Contact Us", link: "/contact-us/" },
 ]
 
 const homeElevators = Object.values(products).map((product) => {
@@ -52,9 +52,9 @@ function ProductMenu() {
   const triggerRef = useRef(null)
   const { pathname } = useLocation()
   const isProductsActive =
-    pathname === "/products" ||
-    pathname === "/home-elevator-products" ||
-    pathname === "/commercial-elevator-products" ||
+    pathname === "/products/" ||
+    pathname === "/home-elevator-products/" ||
+    pathname === "/commercial-elevator-products/" ||
     pathname.startsWith("/products/")
 
   const closeMenu = () => {
@@ -84,7 +84,7 @@ function ProductMenu() {
     >
       <div className="flex items-center gap-1">
         <Link
-          to="/products"
+          to="/products/"
           className={`group relative whitespace-nowrap py-2 font-inter text-[15px] transition-colors duration-300 hover:text-[#E9A60F] ${
             isOpen || isProductsActive ? "text-[#E9A60F]" : "text-white"
           }`}
@@ -172,7 +172,7 @@ function ProductMenu() {
         <section aria-labelledby="commercial-heading" className="min-w-0">
           <Link
             id="commercial-heading"
-            to="/commercial-elevator-products"
+            to="/commercial-elevator-products/"
             onClick={closeMenu}
             tabIndex={isOpen ? 0 : -1}
             className="mb-4 block w-fit whitespace-nowrap font-bebas text-[24px] leading-none text-[#E9A60F] transition-colors hover:text-white"
@@ -183,7 +183,7 @@ function ProductMenu() {
             {commercialElevators.map((elevator) => (
               <li key={elevator}>
                 <Link
-                  to="/commercial-elevator-products"
+                  to="/commercial-elevator-products/"
                   onClick={closeMenu}
                   tabIndex={isOpen ? 0 : -1}
                   className="flex min-h-[42px] items-center whitespace-nowrap font-inter text-[13px] text-white transition-colors hover:text-[#E9A60F] sm:text-[15px]"
@@ -419,7 +419,7 @@ function MobileNavigation({
           ))}
           <li>
             <Link
-              to="/commercial-elevator-products"
+              to="/commercial-elevator-products/"
               onClick={onClose}
               className={subLinkClassName}
             >
@@ -429,7 +429,7 @@ function MobileNavigation({
           {commercialElevators.map((elevator) => (
             <li key={elevator}>
               <Link
-                to="/commercial-elevator-products"
+                to="/commercial-elevator-products/"
                 onClick={onClose}
                 className={subLinkClassName}
               >

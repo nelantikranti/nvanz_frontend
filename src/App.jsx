@@ -14,7 +14,7 @@ import Blogs from './Pages/BlogPages/Blogs.jsx'
 import TechnicalBlogs from './Pages/BlogPages/TechnicalBlogs.jsx'
 import NonTechnicalBlogs from './Pages/BlogPages/NonTechnicalBlogs.jsx'
 import BlogDetails from './Pages/BlogPages/BlogDetails.jsx'
-import ContactUsHeroSection from './Components/ContactUsComponents/ContactUsHeroSection.jsx'
+
 import ContactUs from './Pages/ContactUs.jsx'
 
 import PrivacyPolicy from './Pages/PrivacyPolicy.jsx'

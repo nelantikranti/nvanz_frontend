@@ -87,7 +87,7 @@ const ProductPage=()=>{
     {
       "@type": "CollectionPage",
       "@id": "https://nvanzelevators.com/products#webpage",
-      "url": "https://nvanzelevators.com/products",
+      "url": "https://nvanzelevators.com/products/",
       "name": "Home Elevators & Residential Lifts | NVANZ Elevators",
       "description": "Explore premium home elevators by NVANZ. Discover modern residential lifts with advanced safety, elegant designs and reliable solutions for your home.",
       "isPartOf": {

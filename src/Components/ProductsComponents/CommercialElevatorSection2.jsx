@@ -41,7 +41,7 @@ const CommercialElevatorSection2=()=>{
             content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings."
           />
         
-          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products" />
+          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products/" />
          <meta property="og:image" content="https://nvanzelevators.com/assets/commercial-elevator-solutions.webp" />
         
           <meta property="og:image:width" content="1200" />
@@ -181,7 +181,7 @@ const CommercialElevatorSection2=()=>{
   </p>
 
   <button
-    onClick={() => navigate("/contact-us")}
+    onClick={() => navigate("/contact-us/")}
     className="text-[#E9A60F] px-[20px] py-[5px] inline-block font-bold font-inter border-[1px] border-[#E9A60F] rounded-full cursor-pointer"
   >
     Book →

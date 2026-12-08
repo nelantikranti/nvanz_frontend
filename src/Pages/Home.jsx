@@ -194,7 +194,7 @@ const Home=()=>{
 
             <CommonFAQ heading={faqQuestions?.heading} questionsAndAns={faqQuestions?.questionsAndAns} />
 
-            <ContactCTASection onClick={() => navigate("/contact-us")} onClick2={() => {
+            <ContactCTASection onClick={() => navigate("/contact-us/")} onClick2={() => {
     window.open(
       "https://wa.me/918978039911?text=Hello%2C%20I%20am%20interested%20in%20your%20services.",
       "_blank",
