@@ -22,7 +22,7 @@ const CommercialPage=()=>{
         
           <link
             rel="canonical"
-            href="https://www.nvanzelevators.com/commercial-elevator-products/"
+            href="https://nvanzelevators.com/commercial-elevator-products/"
           />
         
           <meta

@@ -26,7 +26,7 @@ const ProductPage=()=>{
         
           <link
             rel="canonical"
-            href="https://www.nvanzelevators.com/products/"
+            href="https://nvanzelevators.com/products/"
           />
         
           <meta
