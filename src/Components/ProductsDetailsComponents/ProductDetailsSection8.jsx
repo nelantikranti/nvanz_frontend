@@ -45,7 +45,7 @@ const ProductDetailsSection8 = ({productGallery}) => {
         <img
             className="object-cover w-full h-full rounded-[10px]"
             src={data?.img}
-            alt={data?.alt}
+            alt={data?.alt || data?.title || "Elevator product detail"}
         />
     </div>
 

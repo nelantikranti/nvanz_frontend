@@ -70,7 +70,7 @@ import compact1805 from './Compact1805.png'
 
 
 
-import BlogHeroBg from './blog-hero-bg.webp'
+// import BlogHeroBg from './blog-hero-bg.webp'
 import leftDoor from './LEFT-DOOR.png'
 import rightDoor from './RIGHT-DOOR.png'
 
@@ -275,7 +275,7 @@ const images = {
     LEFTDOOR4K,
     RIGHTDOOR4K,
 
-    BlogHeroBg,
+    // BlogHeroBg,
     Technical,
     NonTechnical,
 

@@ -4,7 +4,7 @@
 
 const AnimatedImageCard = ({
   src,
-  alt = "Image",
+  alt = "Elevator image",
   width = "320px",
   height = "480px",
   borderRadius = "10px",

@@ -171,7 +171,7 @@ const CommercialElevatorSection2=()=>{
   >
     <img
       src={data?.images[0]}
-      alt="Elevator"
+      alt={`${data?.title ?? "Commercial"} elevator`}
       className="w-full h-full object-cover rounded-[8px]"
     />
   </div>

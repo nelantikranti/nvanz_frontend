@@ -125,7 +125,7 @@ const TiltCard = ({ data, index }) => {
   <div className="absolute inset-0 z-20 flex items-end justify-center pointer-events-none">
     <img
       src={data?.img}
-      alt={data?.alt}
+      alt={data?.alt || data?.title || "Elevator"}
       className="h-[90%] w-full object-contain object-bottom"
     />
 

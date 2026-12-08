@@ -81,7 +81,7 @@ const ProductDetailsHeroSection = ({hero}) => {
   <div className="h-[224px] w-[140px] sm:h-[256px] sm:w-[160px] lg:h-[500px] lg:w-[300px]">
     <AnimatedImageCard
       src={hero?.image}
-      alt={hero?.alt}
+      alt={hero?.alt || hero?.heading || "Elevator product"}
       width="100%"
       height="100%"
       borderRadius="10px"

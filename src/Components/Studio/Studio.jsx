@@ -352,7 +352,11 @@ useEffect(() => {
 
     <p className="mt-[10px] text-[#E9A60F] font-inter text-[11px] font-bold " >REFERENCE RENDER</p>
 
-    <img className="w-[100%] h-[160px] rounded-[10px] mt-[10px]" src={images?.BlogHeroBg}/>
+    <img
+      className="mt-[10px] h-[160px] w-full rounded-[10px]"
+      src={images?.BlogHeroBg}
+      alt="Elevator cabin design reference"
+    />
   </div>
 
 <div className="h-[min(90vw,700px)] w-full shrink-0 self-center rounded-[20px] border-[2px] border-[#E9A60F80] px-[12px] py-[12px] sm:h-[600px] sm:px-[20px] sm:py-[20px] lg:min-w-0 lg:flex-1 xl:h-[700px] xl:w-auto xl:max-w-[700px]">
