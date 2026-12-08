@@ -156,7 +156,7 @@ const ProductPage=()=>{
         </Helmet>
 
          <div>
-<BannerSection content={data} backgroundImage={images?.productBannerImg} imageFit="cover"/>
+<BannerSection  content={data} backgroundImage={images?.productBannerImg} alt="Product Page Banner Img" imageFit="cover"/>
 
 <ProductPageSection2/>
         </div>

@@ -126,7 +126,7 @@ export const installedLifts={
     desc:"Every property has different requirements. A premium villa, an independent house and a residential apartment project may each need a different elevator solution. NVANZ studies each project’s needs. We then suggest safe, modern and suitable home elevator options.",
     cardDetails:[
         {
-            customerReview:"Great experience with KAS Home Elevators! They helped us understand all options and choose the perfect elevator for our home. Professional, helpful team throughout. Very happy with the result. Highly recommended!",
+            customerReview:"Great experience with NVANZ Home Elevators! They helped us understand all options and choose the perfect elevator for our home. Professional, helpful team throughout. Very happy with the result. Highly recommended!",
             customerName:"viku ji"
         },
          {
@@ -134,7 +134,7 @@ export const installedLifts={
             customerName:"Anthony Marian"
         },
          {
-            customerReview:"KAS Home Elevators team was great special thanks to Akhil for managing  carefully and smoothly the elevator operates beautifully and feels Luxurios",
+            customerReview:"NVANZ Home Elevators team was great special thanks to Akhil for managing  carefully and smoothly the elevator operates beautifully and feels Luxurios",
             customerName:"Pavan Choudhury"
         },
     ]

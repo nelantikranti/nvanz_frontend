@@ -202,6 +202,8 @@ import BlogImg2 from './BlogImg2.webp'
 
 import mouseAndCatVideo from './cat-chasing-mouse.mp4'
 
+import LogoWhite from './nvanz_logo_white.webp'
+
 
 const images = {
     logo,
@@ -397,6 +399,8 @@ flatBeltVsSteelRopeElevatorsComparison,
  BlogImg2,
  
  mouseAndCatVideo,
+
+ LogoWhite,
 
 
    

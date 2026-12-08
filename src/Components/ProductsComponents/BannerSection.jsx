@@ -1,7 +1,7 @@
 
 
 
-const BannerSection = ({ content, backgroundImage }) => {
+const BannerSection = ({ content, backgroundImage,alt }) => {
 
     return (
         <div className="relative min-h-[320px] overflow-hidden bg-[#141210] sm:min-h-[360px] lg:min-h-[500px]">
@@ -11,7 +11,7 @@ const BannerSection = ({ content, backgroundImage }) => {
                 <>
                     <img
                         src={backgroundImage}
-                        alt=""
+                        alt={alt}
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full object-cover object-center"
                     />

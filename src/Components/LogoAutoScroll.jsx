@@ -1,7 +1,7 @@
 
 import images from "../assets/Images"
 
-const logoPair = [images.logo3, images.logo]
+const logoPair = [images.LogoWhite, images.logo]
 const marqueeLogos = Array.from({ length: 5 }, () => logoPair).flat()
 
 const LogoAutoScroll = () => {
