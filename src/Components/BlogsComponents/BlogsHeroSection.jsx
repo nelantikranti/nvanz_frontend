@@ -4,17 +4,22 @@ const BlogHeroSection = ({
     title = "BLOGS",
     badge = "BLOGS",
     backgroundImage,
+    imageAlt = `${title} blog articles`,
     height = "min-h-[360px] sm:min-h-[420px]",
     titleSize = "text-[clamp(3rem,9vw,96px)]",
     left="left-[0px]"
 }) => {
     return (
         <div
-            className={`${height} flex flex-col justify-center bg-cover bg-center bg-no-repeat py-10 sm:py-12`}
-            style={{
-                backgroundImage: `url(${backgroundImage})`,
-            }}
+            className={`${height} relative isolate flex flex-col justify-center overflow-hidden bg-[#141210] bg-cover bg-center bg-no-repeat py-10 sm:py-12`}
         >
+            {backgroundImage && (
+                <img
+                    src={backgroundImage}
+                    alt={imageAlt}
+                    className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+                />
+            )}
             <div className="mx-auto w-[90%]">
 
                 <span className="inline-block max-w-full rounded-full border border-[#E9A60F] px-[10px] py-[5px] font-inter text-[11px] text-[#E9A60F]">

@@ -82,7 +82,7 @@ const HomePageHeroSectionNew=()=>{
 
     return(
         <div
-            className="relative isolate flex min-h-[calc(100svh-5rem)] w-full flex-col overflow-hidden bg-cover bg-no-repeat"
+            className="relative isolate flex min-h-[calc(80svh-5rem)] lg:min-h-[calc(100svh-5rem)] w-full flex-col overflow-hidden bg-cover bg-no-repeat"
             style={{
                 backgroundImage:
                     "radial-gradient(circle 200px at 74% 22%, rgba(242, 199, 90, 0.7) 0%, rgba(242, 199, 90, 0) 100%), linear-gradient(180deg, #F1E4C4 0%, #FDFCF8 60%, #F3E6C4 62%, #B98A1C 100%)",
@@ -158,7 +158,7 @@ const HomePageHeroSectionNew=()=>{
                 className="pointer-events-none absolute bottom-[40%] right-[8%] z-0 h-[120px] w-[42px] object-contain object-bottom md:bottom-[38%] md:right-[10%] md:h-[190px] md:w-[64px]"
             />
             <ProductJourneyMap
-                className="relative z-10 mt-auto"
+                className="relative z-10 mt-auto translate-y-10"
                 onActiveIndexChange={handleActiveStopChange}
             />
         </div>

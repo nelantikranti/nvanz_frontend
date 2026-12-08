@@ -126,8 +126,12 @@ const Blogs=()=>{
 
                 
          <div>
-        <BlogHeroSection backgroundImage={images?.BlogImgMain}  title = "BLOGS"
-    badge = "BLOGS"  />
+        <BlogHeroSection
+            backgroundImage={images?.BlogImgMain}
+            imageAlt="NVANZ blog articles about home and commercial elevators"
+            title="BLOGS"
+            badge="BLOGS"
+        />
 
    <BlogMainSection2/>
         <section className="bg-[linear-gradient(135deg,#0D0B09_0%,#261B0A_100%)] py-12 sm:py-16">

@@ -144,6 +144,7 @@ const NonTechnicalBlogs=()=>{
          <main>
             <BlogHeroSection
                 backgroundImage={images?.BlogImg2}
+                imageAlt="Home elevator advice and lifestyle articles from NVANZ"
                 title="NON-TECHNICAL"
                 badge="BLOGS · NON-TECHNICAL"
                 titleSize="text-[48px] sm:text-[82px]"

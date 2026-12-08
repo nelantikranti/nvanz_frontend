@@ -154,6 +154,7 @@ const TechnicalBlogs=()=>{
  <main>
             <BlogHeroSection
                 backgroundImage={images?.BlogImg1}
+                imageAlt="Elevator engineering and technical articles from NVANZ"
                 title="TECHNICAL"
                 badge="BLOGS · TECHNICAL"
                 titleSize="text-[64px] sm:text-[96px]"

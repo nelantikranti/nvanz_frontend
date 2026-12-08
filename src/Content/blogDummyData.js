@@ -1468,5 +1468,12 @@ export const blogArticles = blogDetails.map((blog, index) => {
         title: firstSection?.heading || "Elevator insights",
         description: firstSection?.description || "",
         image: firstSection?.img || "",
+        imageAlt:
+            firstSection?.alt ||
+            firstSection?.heading ||
+            blog.heroSection?.alt ||
+            blog.seo?.openGraph?.imageAlt ||
+            firstSection?.description ||
+            "Elevator article image",
     }
 })

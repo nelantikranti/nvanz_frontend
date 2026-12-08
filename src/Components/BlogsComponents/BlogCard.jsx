@@ -2,7 +2,7 @@ import images from "../../assets/Images"
 import { Link } from "react-router-dom"
 
 const BlogCard=({data})=>{
-
+ 
     
     return(
         <Link
@@ -14,8 +14,7 @@ const BlogCard=({data})=>{
                 <div className="h-[clamp(160px,58vw,220px)] overflow-hidden rounded-[10px] sm:h-[220px]">
                     <img
                         src={data?.image || images?.BlogHeroBg}
-                        alt=""
-                        aria-hidden="true"
+                        alt={data?.imageAlt || data?.title || "Elevator article image"}
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                 </div>

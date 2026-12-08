@@ -1,6 +1,4 @@
 
-import images from "../../assets/Images"
-
 const DetailedBlogHero=({ article, category })=>{
     
     return(
@@ -36,7 +34,6 @@ const DetailedBlogHero=({ article, category })=>{
                     <img
                         src={article?.heroImg}
                         alt={article?.alt || "Blog Hero Image"}
-                        aria-hidden="true"
                         className="h-auto w-full max-w-[200px] rounded-[18px] object-cover sm:max-w-[220px] lg:h-[600px] lg:max-w-[250px]"
                     />
                 </div>
