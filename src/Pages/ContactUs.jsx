@@ -104,7 +104,7 @@ const ContactUs=()=>{
         
           <meta
   property="og:url"
-  content="https://nvanzelevators.com/contact-us"
+  content="https://nvanzelevators.com/contact-us/"
 />
 
         

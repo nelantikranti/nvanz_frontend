@@ -49,7 +49,7 @@ const ProductPage=()=>{
             content="Explore premium home elevators by NVANZ. Discover modern residential lifts with advanced safety, elegant designs and reliable solutions for your home."
           />
         
-          <meta property="og:url" content="https://nvanzelevators.com/products" />
+          <meta property="og:url" content="https://nvanzelevators.com/products/" />
         
           <meta
             property="og:image"

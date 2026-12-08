@@ -42,7 +42,7 @@ const CommercialPage=()=>{
         
          <meta property="og:description" content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings." />
         
-          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products" />
+          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products/" />
         
           <meta property="og:image" content="https://nvanzelevators.com/assets/commercial-elevator-solutions.webp" />
         

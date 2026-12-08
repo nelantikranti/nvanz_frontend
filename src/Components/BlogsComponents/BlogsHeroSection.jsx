@@ -26,7 +26,7 @@ const BlogHeroSection = ({
                     {badge}
                 </span>
 
-                <p
+                <h1
                     className={`
                         m-0 mt-5 w-fit max-w-full p-0 leading-none
                         ${titleSize}
@@ -41,7 +41,7 @@ const BlogHeroSection = ({
                     `}
                 >
                     {title}
-                </p>
+                </h1>
 
             </div>
         </div>

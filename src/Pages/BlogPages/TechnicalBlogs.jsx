@@ -45,7 +45,7 @@ const TechnicalBlogs=()=>{
                             content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
                           />
                         
-                          <meta property="og:url" content="https://nvanzelevators.com/blogs/non-technical/" />
+                          <meta property="og:url" content="https://nvanzelevators.com/blogs/technical/" />
                         
                           <meta
                             property="og:image"
@@ -63,7 +63,7 @@ const TechnicalBlogs=()=>{
                         
                           <meta
                             name="twitter:description"
-                            content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
+                            content="Learn how hydraulic and flat belt home elevators work. Read simple technical guides on lift mechanisms, components and maintenance from NVANZ Elevators."
                           />
                         
                           <meta

@@ -46,7 +46,7 @@ const HomeElevator=()=>{
     content="Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs."
   />
 
-  <meta property="og:url" content="https://nvanzelevators.com/home-elevator-products" />
+  <meta property="og:url" content="https://nvanzelevators.com/home-elevator-products/" />
 
   <meta
     property="og:image"

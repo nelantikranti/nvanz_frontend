@@ -100,14 +100,14 @@ const AboutPage=()=>{
             content="Discover NVANZ Elevators, a home elevator manufacturer in India offering premium hydraulic, traction, MRL and panoramic lifts for modern homes."
           />
         
-          <meta property="og:url" content="https://nvanzelevators.com/about-us" />
+          <meta property="og:url" content="https://nvanzelevators.com/about-us/" />
         
           <meta
             property="og:image"
-            content="https://nvanzelevators.com/assets/compact-360°-panoramic-circular-home-elevator.webp"
+            content="https://nvanzelevators.com/assets/compact-360-panoramic-circular-home-elevator.webp"
           />
 
-           <meta property="og:image:secure_url" content="https://nvanzelevators.com/assets/compact-360°-panoramic-circular-home-elevator.webp" />
+           <meta property="og:image:secure_url" content="https://nvanzelevators.com/assets/compact-360-panoramic-circular-home-elevator.webp" />
   <meta property="og:image:type" content="image/webp" />
         
           <meta property="og:image:width" content="1200" />
@@ -132,7 +132,7 @@ const AboutPage=()=>{
 
 <meta
   name="twitter:image"
-  content="https://nvanzelevators.com/assets/compact-360°-panoramic-circular-home-elevator.webp"
+  content="https://nvanzelevators.com/assets/compact-360-panoramic-circular-home-elevator.webp"
 />
 
 <meta
