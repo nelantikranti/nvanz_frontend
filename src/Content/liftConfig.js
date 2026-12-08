@@ -10,6 +10,12 @@ export const DEFAULT_SIZE = {
   overhead: 3600,
 };
 
+export const FLOORS = [
+  { floor: "G+ 1", stops: 2, to: "1" },
+  { floor: "G+ 2", stops: 3, to: "2" },
+  { floor: "G+ 3", stops: 4, to: "3" },
+];
+
 export const SLIDERS = [
   { key: "length",      label: "Length",          unit: "mm", min: 800,  max: 2000, step: 50,  hint: "Depth, front to back" },
   { key: "breadth",     label: "Breadth",         unit: "mm", min: 700,  max: 1800, step: 50,  hint: "Width, side to side" },

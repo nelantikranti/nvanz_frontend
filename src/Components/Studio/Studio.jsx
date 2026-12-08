@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import images from "../../assets/Images"
 import ElevatorViewer from "../Elevator";
 
 
 
-const Studio = () => {
+const Studio = ({ initialConfiguration, onConfigurationChange }) => {
   const colors = [
     {
       name: "Amethyst Copper",
@@ -65,7 +65,10 @@ const ROWS = [
 const EXTRA = [{ id: "CEIL", label: "Ceiling" }, { id: "FLOOR", label: "Floor" }];
 
 const base = { finish: "Matte", material: "HPL laminate" };
+const initialSection = initialConfiguration?.activeSection ?? "A2";
 const [panels, setPanels] = useState(() => {
+  if (initialConfiguration?.panels) return initialConfiguration.panels;
+
   const p = {};
   ROWS.forEach(({ key }) =>
     [1, 2, 3].forEach((n) => {
@@ -80,7 +83,8 @@ const [panels, setPanels] = useState(() => {
   return p;
 });
 
-const [activeSection, setActiveSection] = useState("A2");
+const [activeSection, setActiveSection] = useState(initialSection);
+const selectedPanel = panels[activeSection] ?? panels.A2;
 
 // edit only the selected section
 const updateActive = (patch) =>
@@ -109,8 +113,6 @@ const applyToRow = () => {
   });
 };
 
-
-  const [activeWall, setActiveWall] = useState("A");
 
   const colorTypes=[
 
@@ -185,22 +187,21 @@ const applyToRow = () => {
     "Solid wood",
     "Metal sheet"
   ]
-  const [activeType, setActiveType] = useState("Color");
+  const [activeType, setActiveType] = useState(selectedPanel.type);
 
 const [colorType,SetColorType]=useState("All")
 
-  const [selectedColor, setSelectedColor] = useState("#C9A46A");
+  const [selectedColor, setSelectedColor] = useState(selectedPanel.color);
 
-  const [selectedSurface, setSelectedSurface] = useState({
-    Texture: "Brushed",
-    "Wood glass": "Oak",
-    "Blur glass": "Frosted",
-  });
+  const [selectedSurface, setSelectedSurface] = useState(() => ({
+    Texture: selectedPanel.type === "Texture" ? selectedPanel.surface : "Brushed",
+    "Wood glass": selectedPanel.type === "Wood glass" ? selectedPanel.surface : "Oak",
+    "Blur glass": selectedPanel.type === "Blur glass" ? selectedPanel.surface : "Frosted",
+  }));
 
-const [finish,SetFinish]=useState("Matte")
+const [finish,SetFinish]=useState(selectedPanel.finish)
 
-const [materialType,SetMaterial]=useState("HPL laminate")
-
+const [materialType,SetMaterial]=useState(selectedPanel.material)
 
 const sidesButton = [
   "Front",
@@ -211,12 +212,15 @@ const sidesButton = [
   "Floor",
   "Auto-sway",
 ];
- 
 
 const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
 
+useEffect(() => {
+  onConfigurationChange?.({ panels, activeSection });
+}, [panels, activeSection, onConfigurationChange]);
+
   return (
-    <div className="w-full h-full mt-[20px]">
+    <div className="mt-5 w-full">
       <div className="flex items-center gap-[10px] flex-wrap">
 
         {colors.map((color, index) => (
@@ -238,9 +242,9 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
       </div>
 
 
-      <div className="flex items-stretch gap-[10px] mt-[20px]">
+      <div className="mt-5 flex flex-col items-stretch gap-[10px] lg:flex-row">
 
-        <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px] gap-[5px] p-[20px] w-[390px]">
+        <div className="w-full shrink-0 rounded-[20px] border-[2px] border-[#E9A60F80] bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[20px] lg:w-[280px] xl:w-[320px]">
   <p className="text-[#E9A60F] font-inter  text-[28px] ">
     CABIN PANELS
   </p>
@@ -351,7 +355,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
     <img className="w-[100%] h-[160px] rounded-[10px] mt-[10px]" src={images?.BlogHeroBg}/>
   </div>
 
-<div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-[700px] px-[20px] py-[20px] h-[700px] shrink-0 self-center">
+<div className="h-[min(90vw,700px)] w-full shrink-0 self-center rounded-[20px] border-[2px] border-[#E9A60F80] px-[12px] py-[12px] sm:h-[600px] sm:px-[20px] sm:py-[20px] lg:min-w-0 lg:flex-1 xl:h-[700px] xl:w-auto xl:max-w-[700px]">
 
    <div className="border-[2px] border-[#D9A526] rounded-[10px] h-[100%] relative">
        <div className="absolute inset-0 rounded-[8px] overflow-hidden">
@@ -368,7 +372,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
   </div>
   
   
-  <div className="absolute bottom-[-10px] left-1/2 -translate-x-1/2 flex items-center justify-between w-[90%] bg-[#0000008C] border-[1px] border-[#E9A60F66] px-[10px] py-[5px] rounded-full">
+  <div className="scrollbar-hide absolute bottom-[-10px] left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-between gap-2 overflow-x-auto rounded-full border-[1px] border-[#E9A60F66] bg-[#0000008C] px-[10px] py-[5px]">
     {sidesButton?.map((btn, index) => {
       const isActive = activeSide === btn;
 
@@ -376,7 +380,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
         <button
           key={index}
           onClick={() => setActiveSide(btn)}
-          className={`text-[11px] font-inter font-[700] cursor-pointer transition-colors duration-300 ${
+          className={`shrink-0 text-[11px] font-inter font-[700] cursor-pointer transition-colors duration-300 ${
             isActive ? "text-[#E9A60F]" : "text-white"
           }`}
         >
@@ -391,7 +395,7 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
 
 </div>
 
-       <div className="bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] border-[2px] border-[#E9A60F80] rounded-[20px] gap-[5px] p-[20px] w-[390px]">
+       <div className="w-full shrink-0 rounded-[20px] border-[2px] border-[#E9A60F80] bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[20px] lg:w-[280px] xl:w-[320px]">
   <p className="text-[#E9A60F] font-inter font-[600]  text-[20px] ">
     SPECIFICATION OPTIONS
   </p>

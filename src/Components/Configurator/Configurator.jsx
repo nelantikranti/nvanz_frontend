@@ -1,61 +1,40 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import ShaftElevation from "./ShaftElevator";
 import CabinPlan from "./CabinPlan";
 
-import { DEFAULT_SIZE } from "../../Content/liftConfig";
+import { DEFAULT_SIZE, FLOORS } from "../../Content/liftConfig";
 
 import CabinShaftSize from "./CabinShaftSize";
 
-    const floors=[
-        {
-           floor:"G+ 1",
-           stops:"2",
-           to:"1"
-        },
-        { 
-            floor:"G+ 2",
-           stops:"3",
-           to:"2"
-
-        },
-         { 
-            floor:"G+ 3",
-           stops:"4",
-           to:"3"
-
-        }
-    ]
-
-
-const Configurator = () => {
-
-
-
-
-     const [activeFloor, setActiveFloor] = useState(1); 
-  const [size, setSize] = useState(DEFAULT_SIZE);
+const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
+  const [activeFloor, setActiveFloor] = useState(
+    initialConfiguration?.activeFloor ?? 1
+  );
+  const [size, setSize] = useState(
+    () => initialConfiguration?.size ?? DEFAULT_SIZE
+  );
 
   const handleSizeChange = useCallback(
     (key, value) => setSize((prev) => ({ ...prev, [key]: value })),
     []
   );
 
- 
-  const stops = floors[activeFloor].stops;
+  const stops = FLOORS[activeFloor].stops;
   const persons = Math.floor(size.capacity / 75);
 
+  useEffect(() => {
+    onConfigurationChange?.({ activeFloor, size });
+  }, [activeFloor, size, onConfigurationChange]);
 
-
-    return(
-        <div className="w-full h-full mt-[20px]">
-
-            <div className="flex gap-[10px]">
+  return (
+    <div className="mt-5 w-full">
+      <div className="flex flex-col gap-[10px] lg:flex-row">
 
                 <div className="flex-1 bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[15px] border-[1px] border-[#E9A60F59] rounded-[20px]">
 <p className="text-[28px] font-bebas font-bold text-[#E9A60F] ">FLOOR COUNT</p>
 
 <div className="flex flex-col gap-[10px]">
-{floors?.map((floor, index) => (
+{FLOORS.map((floor, index) => (
  <button
   key={index}
   onClick={() => setActiveFloor(index)}
@@ -113,10 +92,9 @@ const Configurator = () => {
         />
               
  <CabinShaftSize size={size} stops={stops} onChange={handleSizeChange} />
-                </div>
-
-        </div>
-    )
-}
+      </div>
+    </div>
+  );
+};
 
 export default Configurator

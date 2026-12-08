@@ -39,6 +39,7 @@ export default defineConfig({
       renderer: "@prerenderer/renderer-puppeteer",
       rendererOptions: {
         renderAfterTime: 2000, // wait for React and Helmet to finish
+        skipThirdPartyRequests: true,
       },
     }),
     
