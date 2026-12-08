@@ -53,7 +53,7 @@ const ProductPage=()=>{
         
           <meta
             property="og:image"
-            content="https://nvanzelevators.com/assets/Images/product-page-banner-img.webp"
+            content="https://nvanzelevators.com/assets/product-page-banner-img.webp"
           />
         
           <meta property="og:image:width" content="1200" />
@@ -72,7 +72,7 @@ const ProductPage=()=>{
         
           <meta
             name="twitter:image"
-            content="https://nvanzelevators.com/assets/Images/product-page-banner-img.webp"
+            content="https://nvanzelevators.com/assets/product-page-banner-img.webp"
           />
         
         <meta name="twitter:image:alt" content="NVANZ premium home elevator collection" />
