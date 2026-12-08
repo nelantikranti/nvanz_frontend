@@ -60,12 +60,12 @@ const Button = ({
         }}
         className={`
           group relative isolate inline-flex
-          h-[44px] sm:h-[50px] lg:h-[56px]
+          h-[40px] sm:h-[50px] lg:h-[56px]
           max-w-full items-center justify-center
           overflow-hidden whitespace-nowrap
           px-[20px] py-[5px] sm:px-[30px] lg:px-[40px]
           border-solid font-inter
-          text-[13px] font-bold sm:text-[14px] lg:text-[16px]
+          text-[11px] font-bold sm:text-[14px] lg:text-[16px]
           cursor-pointer transition-colors duration-500
           disabled:cursor-not-allowed disabled:opacity-50
           focus-visible:outline focus-visible:outline-2

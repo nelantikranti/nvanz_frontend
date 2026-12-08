@@ -18,8 +18,6 @@ const mobileNavigationItems = [
   { label: "About Us", link: "/about-us" },
   { label: "Products", link: "/products", submenu: "products" },
   { label: "Design Studio", link: "/design-studio" },
-  { label: "Services", link: "/#services" },
-  { label: "Projects", link: "/#projects" },
   { label: "Blogs", link: "/blogs", submenu: "blogs" },
   { label: "Contact Us", link: "/contact-us" },
 ]

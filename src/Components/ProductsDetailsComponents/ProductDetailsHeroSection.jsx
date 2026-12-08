@@ -33,11 +33,11 @@ const ProductDetailsHeroSection = ({hero}) => {
                         {hero?.subtitle}
                     </span>
 
-                    <h1 className="mt-[10px] max-w-full break-words font-bebas text-[clamp(2.5rem,7vw,66px)] leading-none text-white lg:text-[66px]">
+                    <h1 className="mt-[10px] max-w-full break-words font-bebas text-[clamp(2rem,7vw,66px)] leading-none text-white lg:text-[66px]">
                        {hero?.title}
                     </h1>
 
-                    <p className="mt-5 font-inter text-[15px] text-[#D8D2C6] sm:text-[16px] lg:mt-[30px] lg:text-[17px]">
+                    <p className=" mt-[10px] font-inter text-[12px] text-[#D8D2C6] sm:text-[16px] lg:mt-[30px] lg:text-[17px]">
                  {hero?.description}
                     </p>
 
@@ -45,7 +45,7 @@ const ProductDetailsHeroSection = ({hero}) => {
                         {hero?.points?.map((point, index) => (
                             <span
                                 key={index}
-                                className="inline-block max-w-full rounded-full border border-[#E9A60F] px-[10px] py-[3px] font-inter text-[12px] text-white lg:text-[13px]"
+                                className="inline-block max-w-full rounded-full border border-[#E9A60F] px-[10px] py-[3px] font-inter text-[11px] text-white lg:text-[13px]"
                             >
                                 {point}
                             </span>

@@ -239,7 +239,7 @@ export default function IndiaDotMap({ className = "" }) {
 
   return (
     <div
-      className={`relative w-full max-w-[363px] aspect-[363/345] overflow-hidden rounded-2xl ${className}`}
+      className={`relative w-full max-w-[500px] aspect-[363/345] overflow-hidden rounded-2xl ${className}`}
     >
       <style>{`
         .map-dot { animation: dotFade 0.8s ease-out both; }

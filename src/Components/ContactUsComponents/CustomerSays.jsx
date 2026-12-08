@@ -1,8 +1,11 @@
+import { useNavigate } from "react-router-dom";
 import { contactUsContent } from "../../Content/contactusContent"
 import Button from "../Buttons/Button"
 
 
 const CustomerSays = () => {
+
+  const navigate=useNavigate()
   return (
     <section className="w-full bg-[linear-gradient(135deg,#F8F4EA_0%,#EBDDBB_55%,#F8F4EA_100%)] py-[35px] sm:py-[40px] lg:py-[50px]">
       <div className="mx-auto w-[92%] sm:w-[90%]">
@@ -45,7 +48,15 @@ const CustomerSays = () => {
         </div>
 
         <div className="mt-[30px] flex flex-col items-start gap-[14px] sm:mt-[40px] sm:flex-row sm:items-center sm:gap-[20px] lg:mt-[50px]">
-          <Button
+          <Button 
+             onClick={() => {
+    window.open(
+      "https://www.google.com/search?kgmid=/g/11p1mc4_zk&hl=en-IN&q=NVANZ+Elevators&shem=epsd1,esd2e,ltae,rimspwouoe,sdpie&shndl=30&source=sh/x/loc/osrp/m5/1&kgs=e14cf9829631c44d&utm_source=epsd1,esd2e,ltae,rimspwouoe,sdpie,sh/x/loc/osrp/m5/1",
+      "_blank",
+      "noopener,noreferrer"
+    );
+  }}
+
             borderColor="#141210"
             bgColor="#141210"
             textColor="#FFFFFF"

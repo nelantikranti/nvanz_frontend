@@ -5,7 +5,7 @@ const BlogHeroSection = ({
     badge = "BLOGS",
     backgroundImage,
     imageAlt = `${title} blog articles`,
-    height = "min-h-[360px] sm:min-h-[420px]",
+    height = "h-[150px] sm:min-h-[420px]",
     titleSize = "text-[clamp(3rem,9vw,96px)]",
     left="left-[0px]"
 }) => {

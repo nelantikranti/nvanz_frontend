@@ -19,23 +19,23 @@ const GetFreeLiftQuote = () => {
     },
     {
       name: "Andhra Pradesh",
-      address: "Andhra Pradesh Office Address",
+      address: "P8F7+7MG, D.No:10-28-2/2/1,Business Bay, Near Four points Hotel, beside Life Style Building, Waltair Uplands, Ram Nagar, Visakhapatnam, Andhra Pradesh 530003",
       phone: "89780 39911",
     },
     {
       name: "Tamil Nadu",
-      address: "Tamil Nadu Office Address",
+      address: "Shakti Tower 1, 766, Anna Salai, Thousand Lights, Chennai, Tamil Nadu 600002",
       phone: "89780 39911",
     },
     {
       name: "Karnataka",
-      address: "Karnataka Office Address",
+      address: "#N-505 to N-508, 5th Floor, Property No. 71/57, Brigade Plaza, Gubbi Veeranna Road, SC Road, Gandhi Nagar, Bengaluru 560009",
       phone: "89780 39911",
     },
     {
       name: "Kerala",
       address:
-        "1st floor, Ladlee Towers, Mahakavi vylopilli rd, THAMMANAM, KOCHI, kerala, 682032.",
+        "Metro Pillar 327, Monlash Business Centre, Crescens Tower, 566, National Highway, Changampuzha Nagar, P. O, South Kalamassery, Edappally, Kochi, Ernakulam, Keralam 682033",
       phone: "89780 39911",
     },
     {

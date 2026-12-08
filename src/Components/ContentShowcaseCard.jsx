@@ -40,7 +40,7 @@ const ContentShowcaseCard = ({
 
              <p
           className="
-            font-bebas text-[170px] leading-none
+            font-bebas text-[80px] md:text-[100px] lg:text-[170px] leading-none
             text-transparent
             [-webkit-text-stroke:2px_#E9A60F80]
             transition-all duration-700 ease-in-out
@@ -57,12 +57,12 @@ const ContentShowcaseCard = ({
               {label}
             </p>
 
-            <h2 className="mt-1 font-bebas text-[34px] leading-none text-white sm:text-[40px]">
+            <h2 className="mt-1 font-bebas text-[28px] md:text-[34px] leading-none text-white sm:text-[40px]">
               {title}
             </h2>
 
             {/* ITEMS */}
-            <ul className="mt-5 flex flex-wrap gap-2">
+            <ul className=" mt-2 lg:mt-5 flex flex-wrap gap-2">
               {items.map((item) => (
                 <li key={typeof item === "string" ? item : item.slug}>
                   <Link
@@ -83,7 +83,7 @@ const ContentShowcaseCard = ({
                       sm:text-[11px]
                     "
                   >
-                    {typeof item === "string" ? item : item.label}
+                    {typeof item === "string" ? item : item.label} 
                   </Link>
                 </li>
               ))}
@@ -93,7 +93,7 @@ const ContentShowcaseCard = ({
             <Link
               to={exploreLink}
               className="
-                mt-6 inline-flex min-h-[42px] w-fit
+                mt-3 lg:mt-6 inline-flex min-h-[42px] w-fit
                 items-center justify-center rounded-full
                 border border-[#E9A60F] px-6
                 font-inter text-[12px] font-semibold
@@ -110,7 +110,7 @@ const ContentShowcaseCard = ({
           {visual && (
             <div
               className={`
-                flex-1 shrink-0 flex  justify-center
+                flex-1 shrink-0 flex w-[100%]  justify-center
                 ${visualClassName}
               `}
             >

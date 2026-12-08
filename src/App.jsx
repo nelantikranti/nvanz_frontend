@@ -49,27 +49,27 @@ function App() {
       <NavBar />
       <Routes>
         <Route path='/' element={<><ElevatorIntro /><Home /></>} />
-        <Route path='/about-us' element={<AboutPage/>}/>
-        <Route path='/design-studio' element={<DigitalStudioPage/>}/>
-        <Route path="/commercial-elevator-products" element={<CommercialPage/>}/>
-        <Route path='/products' element={<ProductPage/>}/>
- <Route path='/home-elevator-products' element={<HomeElevator/>}/>
- <Route path="/products/:slug" element={<ProductsDetails/>}/>
+        <Route path='/about-us/' element={<AboutPage/>}/>
+        <Route path='/design-studio/' element={<DigitalStudioPage/>}/>
+        <Route path="/commercial-elevator-products/" element={<CommercialPage/>}/>
+        <Route path='/products/' element={<ProductPage/>}/>
+ <Route path='/home-elevator-products/' element={<HomeElevator/>}/>
+ <Route path="/products/:slug/" element={<ProductsDetails/>}/>
 
- <Route path='/blogs' element={<Blogs/>}/>
+ <Route path='/blogs/' element={<Blogs/>}/>
 
- <Route path='/blogs/technical' element={<TechnicalBlogs/>}/>
+ <Route path='/blogs/technical/' element={<TechnicalBlogs/>}/>
 
- <Route path='/blogs/non-technical' element={<NonTechnicalBlogs/>} />
+ <Route path='/blogs/non-technical/' element={<NonTechnicalBlogs/>} />
 
- <Route path='/blog/:slug' element={<BlogDetails/>}/>
- <Route path='/blog-details' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
+ <Route path='/blog/:slug/' element={<BlogDetails/>}/>
+ <Route path='/blog-details/' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
 
- <Route path='/contact-us' element={<ContactUs/>}/>
+ <Route path='/contact-us/' element={<ContactUs/>}/>
 
- <Route path='/privacy-policy' element={<PrivacyPolicy/>}/>
+ <Route path='/privacy-policy/' element={<PrivacyPolicy/>}/>
 
- <Route path='/terms-and-conditions' element={<TermsAndConditions/>}/>
+ <Route path='/terms-and-conditions/' element={<TermsAndConditions/>}/>
 
  <Route path='/404' element={<ErrorPage/>}/>
  <Route path='/error-page' element={<Navigate to='/404' replace/>}/>

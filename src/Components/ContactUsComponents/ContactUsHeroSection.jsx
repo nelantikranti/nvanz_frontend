@@ -13,7 +13,7 @@ const ContactUsHeroSection = () => {
   ];
 
   return (
-    <div className="relative flex min-h-[calc(100svh-5rem)] w-full flex-col overflow-hidden bg-cover bg-no-repeat bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">
+    <div className="relative flex md:min-h-[calc(100svh-5rem)] w-full flex-col overflow-hidden bg-cover bg-no-repeat bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">
 
       <div className="mx-auto w-[92%] sm:w-[90%]">
 
@@ -25,17 +25,17 @@ const ContactUsHeroSection = () => {
         </div>
 
         {/* Heading */}
-        <h1 className="mx-auto mt-[15px] w-full text-center font-bebas leading-[0.95] text-white text-[42px] sm:text-[56px] md:w-[90%] md:text-[68px] lg:mt-[10px] lg:w-[80%] lg:text-[92px]">
+        <h1 className="mx-auto mt-[15px] w-full text-center font-bebas leading-[0.95] text-white text-[30px] sm:text-[56px] md:w-[90%] md:text-[68px] lg:mt-[10px] lg:w-[80%] lg:text-[92px]">
           CONTACT NVANZ ELEVATORS: YOUR PREMIUM ELEVATOR PARTNER
         </h1>
 
         {/* Description */}
-        <p className="mx-auto mt-[25px] w-full text-center font-inter text-[14px] leading-[1.7] text-[#D8D2C6] sm:mt-[30px] sm:w-[90%] sm:text-[16px] md:w-[75%] md:text-[17px] lg:mt-[50px] lg:w-[60%] lg:text-[19px]">
+        <p className="mx-auto mt-[25px] w-full text-center font-inter text-[10px] leading-[1.7] text-[#D8D2C6] sm:mt-[30px] sm:w-[90%] sm:text-[16px] md:w-[75%] md:text-[17px] lg:mt-[50px] lg:w-[60%] lg:text-[19px]">
           Planning a home elevator, an office elevator, or elevator maintenance? Tell us your requirements, We will visit your site free of charge and provide a clear quote. 
         </p>
 
         {/* CTA Buttons */}
-        <div className="mt-[30px] flex flex-col items-center justify-center gap-[12px] sm:mt-[35px] sm:flex-row sm:gap-[15px] lg:mt-[50px] lg:gap-[20px]">
+        <div className="mt-[10px] md:mt-[30px] flex flex-col items-center justify-center gap-[12px] sm:mt-[35px] sm:flex-row sm:gap-[15px] lg:mt-[50px] lg:gap-[20px]">
           <Button
             borderColor="#E9A60F"
             bgColor="#E9A60F"
@@ -61,7 +61,7 @@ const ContactUsHeroSection = () => {
         </div>
 
         {/* Benefits */}
-        <div className="mx-auto mt-[35px] flex w-full flex-wrap items-center justify-center gap-[10px] sm:mt-[40px] sm:gap-[12px] lg:mt-[50px] lg:gap-[20px]">
+        <div className="mx-auto mt-[10px] md:mt-[20px] lg:mt-[35px] flex w-full flex-wrap items-center justify-center gap-[10px] sm:mt-[40px] sm:gap-[12px] lg:mt-[50px] lg:gap-[20px]">
           {data.map((item, index) => (
             <span
               key={index}
