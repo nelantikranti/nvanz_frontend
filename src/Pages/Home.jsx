@@ -77,7 +77,7 @@ const Home=()=>{
 
   <link
     rel="canonical"
-    href="https://nvanzelevators.com/"
+    href="https://www.nvanzelevators.com/"
   />
 
   <meta

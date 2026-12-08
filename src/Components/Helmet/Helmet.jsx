@@ -316,7 +316,7 @@
 
 import { Helmet } from "react-helmet-async";
 
-const BASE_URL = "https://nvanzelevators.com";
+const BASE_URL = "https://www.nvanzelevators.com";
 
 const safeJsonLd = (data) =>
   JSON.stringify(data).replace(/</g, "\\u003c");

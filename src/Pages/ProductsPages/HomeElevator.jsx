@@ -23,7 +23,7 @@ const HomeElevator=()=>{
 
   <link
     rel="canonical"
-    href="https://nvanzelevators.com/home-elevator-products/"
+    href="https://www.nvanzelevators.com/home-elevator-products/"
   />
 
   <meta

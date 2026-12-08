@@ -77,7 +77,7 @@ const AboutPage=()=>{
         
           <link
             rel="canonical"
-            href="https://nvanzelevators.com/about-us/"
+            href="https://www.nvanzelevators.com/about-us/"
           />
         
           <meta
