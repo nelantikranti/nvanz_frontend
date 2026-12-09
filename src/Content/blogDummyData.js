@@ -641,7 +641,7 @@ alt:"Elevator Maintenance Tips",
         heading:"Keep Your Home Elevator Running",
         description:"A home elevator is more than a convenience; it becomes part of your family’s everyday routine. A little attention to regular inspections, timely servicing and early problem detection can make a real difference in its long-term performance.",
         img:images?.professionalHomeElevatorInspection,
-        alr:"Professional home elevator inspection and maintenance by a certified technician",
+        alt:"Professional home elevator inspection and maintenance by a certified technician",
         points:[
             ""
         ],
@@ -1134,6 +1134,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
         heading:"What Is a Flat Belt Elevator?",
         description:"Have you ever wondered what makes some modern home elevators operate smoothly and quietly? A flat belt elevator uses specially designed flat belts instead of conventional steel ropes to move the elevator car. This flat belt elevator technology is designed for modern residential applications.",
         img:images?.flatBeltVsSteelRopeElevatorsComparison,
+        alt:"Flat Belt Vs Steel Rope Elevators Comparison",
         points:[
             "Uses flexible, reinforced flat belts.",
             "Works with a compatible traction drive system.",
@@ -1378,6 +1379,7 @@ alt:"Flat Belt vs Steel Rope Elevators"
         ],
         description:"Choosing the best home elevator drive system depends on your house layout, budget, usage and comfort expectations. A residential belt drive elevator may suit certain modern homes, while rope-based systems remain suitable for many applications.",
         img:images?.flatBeltElevatorTechnology,
+        alt:"Flat Belt Elevator Technology",
         points:[
             "Compare space and installation requirements.",
             "Evaluate maintenance and long-term operating costs.",
