@@ -1040,10 +1040,10 @@ alt:"Hydraulic Home Elevator",
 
 
                seo: {
-  title: " Flat Belt vs Steel Rope Elevators: Which Is Better for Homes?",
+  title: "Flat Belt vs Steel Rope Elevators: Which Is Better for Homes?",
 
   description:
-    "Compare flat belt vs steel rope elevators, including comfort, maintenance, lifespan and cost. Explore the differences with NVANZ Elevators before choosing.",
+    "Flat belt vs steel rope elevators: compare comfort, maintenance, lifespan and cost before you choose. Guide by NVANZ Elevators.",
 
   canonical:
     "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference/",

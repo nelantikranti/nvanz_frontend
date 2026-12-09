@@ -103,7 +103,7 @@ const DigitalStudioPage = () => {
     if (hasChanged) setSaveMessage("")
   }, [])
 
-  const handleSaveDesign = () => {
+  const handleSaveDesign = async () => {
     if (!studioConfiguration?.panels || !configuratorConfiguration?.size) {
       setSaveMessage("Your design is still loading. Please try again in a moment.")
       return
@@ -111,7 +111,7 @@ const DigitalStudioPage = () => {
 
     const savedAt = new Date().toISOString()
     try {
-      downloadDesignReport({
+      await downloadDesignReport({
         studio: studioConfiguration,
         configurator: configuratorConfiguration,
         savedAt,

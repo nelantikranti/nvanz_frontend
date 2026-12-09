@@ -300,10 +300,7 @@ const images = {
 
     ElderMan,
     LuxuryNvanzGlass,
-    
     aboutUsHeroSectionVideo,
-
-
     productBannerImg,
 
     HomeElevatorLeftImg1,

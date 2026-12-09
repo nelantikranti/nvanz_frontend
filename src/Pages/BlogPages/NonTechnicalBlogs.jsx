@@ -18,7 +18,7 @@ const NonTechnicalBlogs=()=>{
                 
                   <meta
                     name="description"
-                    content="Explore informative non-technical blogs by NVANZ Elevators covering home elevator benefits, safety, maintenance, design ideas and solutions for modern homes."
+                    content="Read NVANZ blogs on home elevator benefits, safety, maintenance and design ideas to help you plan a comfortable, modern home."
                   />
                 
                   <link

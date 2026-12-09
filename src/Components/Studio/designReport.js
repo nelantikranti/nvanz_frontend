@@ -1,4 +1,3 @@
-import { jsPDF } from "jspdf"
 import { FLOORS } from "../../Content/liftConfig.js"
 
 const COLORS = {
@@ -322,11 +321,12 @@ const drawPanelSchedule = (pdf, studio, savedAt) => {
   drawFooter(pdf, 2, 2)
 }
 
-export const createDesignReportPdf = ({ studio, configurator, savedAt }) => {
+export const createDesignReportPdf = async ({ studio, configurator, savedAt }) => {
   if (!studio?.panels || !configurator?.size) {
     throw new Error("The cabin and configurator selections are not ready.")
   }
 
+  const { jsPDF } = await import("jspdf")
   const floor = FLOORS[configurator.activeFloor]
   if (!floor) {
     throw new Error("The selected floor configuration is not valid.")
@@ -415,7 +415,7 @@ export const createDesignReportPdf = ({ studio, configurator, savedAt }) => {
   }
 }
 
-export const downloadDesignReport = (configuration) => {
-  const { pdf, filename } = createDesignReportPdf(configuration)
+export const downloadDesignReport = async (configuration) => {
+  const { pdf, filename } = await createDesignReportPdf(configuration)
   pdf.save(filename)
 }

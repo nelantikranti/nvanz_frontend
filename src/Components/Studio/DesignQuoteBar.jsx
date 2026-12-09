@@ -215,10 +215,10 @@ const DesignQuoteBar = ({
                 Send my design
               </button>
 
-              <p className="text-center font-inter text-xs leading-5 text-[#A79F90]">
+              {/* <p className="text-center font-inter text-xs leading-5 text-[#A79F90]">
                 This opens your email app with the selected details ready to
                 send to NVANZ.
-              </p>
+              </p> */}
             </form>
           </div>
         </div>

@@ -72,7 +72,7 @@ const Home=()=>{
 
   <meta
     name="description"
-    content="Explore premium home elevators by NVANZ, featuring hydraulic, traction, MRL and panoramic lifts designed for comfort, safety and modern residential living."
+    content="Explore premium NVANZ home elevators: hydraulic, traction, MRL and panoramic lifts built for comfort, safety and modern living."
   />
 
   <link

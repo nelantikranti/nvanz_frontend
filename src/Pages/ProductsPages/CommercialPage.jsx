@@ -17,7 +17,7 @@ const CommercialPage=()=>{
         
           <meta
             name="description"
-            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings."
+            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Reliable passenger and goods lifts for modern buildings."
           />
         
           <link

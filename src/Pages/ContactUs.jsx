@@ -78,7 +78,7 @@ const ContactUs=()=>{
         
           <meta
             name="description"
-            content="Contact NVANZ Elevators for home elevator enquiries, product information and installation assistance. Connect with our team to discuss your requirements.  "
+            content="Contact NVANZ Elevators for home elevator enquiries, product details and installation help. Talk to our team about your requirements."
           />
         
           <link

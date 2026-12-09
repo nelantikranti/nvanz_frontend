@@ -1413,7 +1413,7 @@ export const products = {
       title: "Ground Hydraulic Home Elevator 1506 | NVANZ",
 
       description:
-        "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift designed for convenient movement between floors. Discover its features.",
+        "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift for easy movement between floors. See its features.",
 
       canonical:
         "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506/",
@@ -1757,7 +1757,7 @@ export const products = {
       title: "Panorama 1805 Circular Panoramic Elevator | NVANZ ",
 
       description:
-        "Explore the NVANZ Panorama 1805 circular panoramic elevator, designed for elegant interiors and wheelchair accessibility. Discover its features and design. ",
+        "Discover the NVANZ Panorama 1805 circular panoramic elevator, made for elegant interiors and wheelchair access. See features and design.",
 
       canonical:
         "https://nvanzelevators.com/products/panorama-circular-elevator-1805/",
@@ -2127,7 +2127,7 @@ export const products = {
       title: "Compact 360° Panoramic Home Elevator 1805 | NVANZ",
 
       description:
-        "Explore the Compact 360° Panoramic Circular Elevator 1805 by NVANZ. Discover its space-conscious design, panoramic views and features for modern homes.",
+        "Explore the NVANZ Compact 360° Panoramic Circular Elevator 1805. A space-saving design with panoramic views for modern homes",
 
       canonical:
         "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805/",
