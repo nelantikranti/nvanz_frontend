@@ -46,6 +46,7 @@ const AnimatedImageCard = ({
           ${imageClassName}
         `}
         style={{ objectFit }}
+        title={alt}
       />
 
       {flashAnimation && (

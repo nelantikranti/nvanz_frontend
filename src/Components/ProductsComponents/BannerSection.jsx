@@ -12,6 +12,7 @@ const BannerSection = ({ content, backgroundImage,alt }) => {
                     <img
                         src={backgroundImage}
                         alt={alt}
+                        title={alt}
                         aria-hidden="true"
                         className="absolute inset-0 h-full w-full object-cover object-center"
                     />

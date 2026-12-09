@@ -126,6 +126,7 @@ const TiltCard = ({ data, index }) => {
     <img
       src={data?.img}
       alt={data?.alt || data?.title || "Elevator"}
+      title={data?.alt}
       className="h-[90%] w-full object-contain object-bottom"
     />
 

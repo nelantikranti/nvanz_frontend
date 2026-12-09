@@ -36,6 +36,7 @@ const BlogData=({data, index, sectionId})=>{
      alt={data?.alt || data?.heading || "Elevator blog image"}
                     className="mt-5 max-h-[360px] w-full rounded-[16px] object-cover"
                     loading="lazy"
+                    title={data?.alt}
                 />
                 </div>
                

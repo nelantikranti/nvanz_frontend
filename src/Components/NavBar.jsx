@@ -631,6 +631,7 @@ function NavBar() {
           <img
             className="block h-auto w-36"
             src={images.logo}
+            title="NVANZ Elevators logo"
             alt="NVANZ Elevators logo"
           />
         </Link>

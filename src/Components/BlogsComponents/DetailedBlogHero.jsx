@@ -33,6 +33,7 @@ const DetailedBlogHero=({ article, category })=>{
                 <div className="flex min-w-0 justify-center lg:justify-end  h-[100%]">
                     <img
                         src={article?.heroImg}
+                        title={article?.alt}
                         alt={article?.alt || "Blog Hero Image"}
                         className="h-auto w-full max-w-[200px] rounded-[18px] object-cover sm:max-w-[220px] lg:h-[600px] lg:max-w-[250px]"
                     />

@@ -23,6 +23,7 @@ const LogoAutoScroll = () => {
                                     className="h-[50px] w-[100px] shrink-0 object-contain"
                                     src={logo}
                                     alt="Nvanz Elevator Logo"
+                                    title="Nvanz Elevator Logo"
                                     key={`${copy}-${index}`}
                                 />
                             ))}

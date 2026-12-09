@@ -104,7 +104,7 @@ const DesignQuoteBar = ({
               onClick={onSaveDesign}
               className="min-h-10 rounded-full border border-white/70 px-4 font-inter text-sm font-semibold text-white transition-colors hover:border-[#E9A60F] hover:text-[#E9A60F] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A60F]"
             >
-              Save design
+              Download PDF
             </button>
             <button
               type="button"

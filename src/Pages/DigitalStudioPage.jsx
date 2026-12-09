@@ -3,80 +3,8 @@ import { Helmet } from "react-helmet-async"
 import Configurator from "../Components/Configurator/Configurator.jsx"
 import DesignQuoteBar from "../Components/Studio/DesignQuoteBar.jsx"
 import Studio from "../Components/Studio/Studio.jsx"
+import { downloadDesignReport } from "../Components/Studio/designReport.js"
 import { DEFAULT_SIZE, FLOORS } from "../Content/liftConfig.js"
-
-const STORAGE_KEY = "nvanz-design-studio"
-const PANEL_IDS = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "CEIL", "FLOOR"]
-const SIZE_KEYS = [
-  "length",
-  "breadth",
-  "capacity",
-  "pit",
-  "cabinHeight",
-  "floorHeight",
-  "overhead",
-]
-
-const isRecord = (value) =>
-  value !== null && typeof value === "object" && !Array.isArray(value)
-
-const isValidSavedDesign = (design) => {
-  if (
-    !isRecord(design) ||
-    design.version !== 1 ||
-    !isRecord(design.studio) ||
-    !isRecord(design.studio.panels) ||
-    !PANEL_IDS.every((id) => {
-      const panel = design.studio.panels[id]
-      return (
-        isRecord(panel) &&
-        ["type", "surface", "color", "finish", "material"].every(
-          (key) => typeof panel[key] === "string"
-        )
-      )
-    }) ||
-    !PANEL_IDS.includes(design.studio.activeSection) ||
-    !isRecord(design.configurator) ||
-    !Number.isInteger(design.configurator.activeFloor) ||
-    design.configurator.activeFloor < 0 ||
-    design.configurator.activeFloor >= FLOORS.length ||
-    !isRecord(design.configurator.size)
-  ) {
-    return false
-  }
-
-  return SIZE_KEYS.every(
-    (key) =>
-      Number.isFinite(design.configurator.size[key]) &&
-      design.configurator.size[key] > 0
-  )
-}
-
-const loadSavedDesign = () => {
-  if (typeof window === "undefined") {
-    return { design: null, message: "" }
-  }
-
-  try {
-    const savedValue = window.localStorage.getItem(STORAGE_KEY)
-    if (!savedValue) return { design: null, message: "" }
-
-    const design = JSON.parse(savedValue)
-    if (!isValidSavedDesign(design)) {
-      return {
-        design: null,
-        message: "The saved design could not be restored. Save a new design to replace it.",
-      }
-    }
-
-    return { design, message: "Your saved design was restored." }
-  } catch {
-    return {
-      design: null,
-      message: "Saved designs are unavailable in this browser. You can still request a quote.",
-    }
-  }
-}
 
 const getStudioDetails = (configuration) => {
   if (!configuration?.panels) return ["No cabin finish selections have been made."]
@@ -143,17 +71,11 @@ const getConfiguratorDetails = (configuration) => {
 
 const DigitalStudioPage = () => {
   const [activeTab, setActiveTab] = useState("studio")
-  const [initialSavedDesign] = useState(loadSavedDesign)
-  const [studioConfiguration, setStudioConfiguration] = useState(
-    initialSavedDesign.design?.studio ?? null
-  )
+  const [studioConfiguration, setStudioConfiguration] = useState(null)
   const [configuratorConfiguration, setConfiguratorConfiguration] = useState(
-    initialSavedDesign.design?.configurator ?? {
-      activeFloor: 1,
-      size: DEFAULT_SIZE,
-    }
+    { activeFloor: 1, size: DEFAULT_SIZE }
   )
-  const [saveMessage, setSaveMessage] = useState(initialSavedDesign.message)
+  const [saveMessage, setSaveMessage] = useState("")
   const studioConfigurationRef = useRef(studioConfiguration)
   const configuratorConfigurationRef = useRef(configuratorConfiguration)
 
@@ -182,23 +104,21 @@ const DigitalStudioPage = () => {
   }, [])
 
   const handleSaveDesign = () => {
-    if (!studioConfiguration) {
-      setSaveMessage("Please wait for your design to finish loading, then try again.")
+    if (!studioConfiguration?.panels || !configuratorConfiguration?.size) {
+      setSaveMessage("Your design is still loading. Please try again in a moment.")
       return
     }
 
-    const savedDesign = {
-      version: 1,
-      savedAt: new Date().toISOString(),
-      studio: studioConfiguration,
-      configurator: configuratorConfiguration,
-    }
-
+    const savedAt = new Date().toISOString()
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(savedDesign))
-      setSaveMessage("Design saved in this browser.")
-    } catch {
-      setSaveMessage("Unable to save in this browser. You can still request a quote.")
+      downloadDesignReport({
+        studio: studioConfiguration,
+        configurator: configuratorConfiguration,
+        savedAt,
+      })
+      setSaveMessage(`PDF downloaded: nvanz-elevator-design-${savedAt.slice(0, 10)}.pdf`)
+    } catch (error) {
+      setSaveMessage(`Unable to download the PDF: ${error.message}`)
     }
   }
 

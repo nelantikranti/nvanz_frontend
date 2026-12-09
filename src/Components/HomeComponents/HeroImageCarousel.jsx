@@ -124,7 +124,9 @@ const HeroImageCarousel = ({images = [],
                     {/* Main image: full picture, top to bottom, resting on the floor line */}
                     <img
                         src={src}
+
                         alt={alt || "NVANZ home elevator"}
+                        title={alt}
                         decoding="async"
                         className="h-full w-full object-contain object-bottom"
                     />
@@ -141,7 +143,8 @@ const HeroImageCarousel = ({images = [],
                     >
                         <img
                             src={src}
-                            alt=""
+                            alt={src}
+                            title={src}
                             aria-hidden="true"
                             decoding="async"
                             className="w-full -scale-y-100 object-contain object-bottom"

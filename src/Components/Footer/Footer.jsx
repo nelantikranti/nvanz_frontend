@@ -106,6 +106,7 @@ const Footer = () => {
                         <img
                             src={images.logo}
                             alt="NVANZ Elevator Logo"
+                            title="NVANZ Elevator Logo"
                             className="h-[66px] w-[220px] object-contain object-left"
                         />
                         <p className="mt-5 font-inter text-[18px] font-bold text-[#E9A60F]">

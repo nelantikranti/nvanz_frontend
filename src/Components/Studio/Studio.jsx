@@ -354,8 +354,9 @@ useEffect(() => {
 
     <img
       className="mt-[10px] h-[160px] w-full rounded-[10px]"
-      src={images?.BlogHeroBg}
+      src={images?.BlogImg1}
       alt="Elevator cabin design reference"
+      title="Elevator cabin design reference"
     />
   </div>
 

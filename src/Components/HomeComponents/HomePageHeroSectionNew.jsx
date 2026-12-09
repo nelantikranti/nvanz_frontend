@@ -154,6 +154,7 @@ const HomePageHeroSectionNew=()=>{
          
             <img
                 src={images.person}
+                title="Person standing"
                 alt="Person standing"
                 className="pointer-events-none absolute bottom-[40%] right-[8%] z-0 h-[120px] w-[42px] object-contain object-bottom md:bottom-[38%] md:right-[10%] md:h-[190px] md:w-[64px]"
             />
