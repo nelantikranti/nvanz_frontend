@@ -9,12 +9,9 @@ const CommercialPage=()=>{
         capsuleText:"PRODUCT · COMMERCIAL ELEVATORS"
     }
     return(
-        <>
-        
-        
+        <>   
            <Helmet>
-          <title>Commercial Elevators for Buildings & offices | NVANZ Elevators</title>
-        
+          <title>Commercial Elevators for Buildings & offices | NVANZ Elevators</title>  
           <meta
             name="description"
             content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Reliable passenger and goods lifts for modern buildings."
