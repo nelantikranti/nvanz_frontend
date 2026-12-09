@@ -50,7 +50,7 @@ export const whichElevatorFitsDetails={
             heading:"SIGNATURE 1101",
             subHeading:"(Gearless Traction) · Smooth, quiet performance for everyday use",
             desc:"Traction elevators use a motor-driven traction system to provide vertical transportation. They are suitable for residential projects where building layout, travel requirements and elevator specifications support this system.",
-            img:images?.signature1101
+            img:images?.SignatureProductImg,
         },
          {   
             
@@ -59,7 +59,7 @@ export const whichElevatorFitsDetails={
             heading:"PRESTIGE 1110",
             subHeading:"(MRL) · No machine room needed",
             desc:"Machine Room-Less (MRL) elevators are designed without a separate conventional machine room. They are worth considering when planning efficient use of building space.",
-            img:images?.prestige1110
+            img:images?.PrestigeMrlProductRope,
         },
          {   
             
@@ -68,7 +68,7 @@ export const whichElevatorFitsDetails={
             heading:"GROUND 1506",
             subHeading:"(Hydraulic) · Low-rise homes and Villas",
             desc:"Hydraulic elevators are a residential lift option that uses hydraulic technology to move between floors. They can be considered for suitable homes and buildings based on space, travel height and usage requirements.",
-            img:images?.ground1506
+            img:images?.GroundHydraulicProduct,
         },
          {   
             
@@ -77,7 +77,7 @@ export const whichElevatorFitsDetails={
             heading:"PANORAMA 1805",
             subHeading:"(360° Circular) · Statement architectural design",
             desc:"The Panorama 1805 is a circular panoramic elevator built with laminated safety glass and a premium metal frame. It is meant for homes where the elevator will be seen from the living area, staircase or a double-height space.",
-            img:images?.Panorama1805
+            img:images?.PanoramaProduct,
         },
          {   
             
@@ -86,7 +86,7 @@ export const whichElevatorFitsDetails={
             heading:"COMPACT 1805",
             subHeading:"360° Panoramic · Compact spaces",
             desc:"The NVANZ 360° Panoramic Circular Elevator has a round cabin and a glass or architectural shaft. It is built for homes where the elevator sits in a visible spot, such as beside a staircase or in a double-height space.This model is not wheelchair accessible.",
-            img:images?.compact1805
+            img:images?.compactImg,
         },
     ]
 }
