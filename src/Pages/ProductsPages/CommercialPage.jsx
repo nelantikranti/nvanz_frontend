@@ -14,7 +14,7 @@ const CommercialPage=()=>{
           <title>Commercial Elevators for Buildings & offices | NVANZ Elevators</title>  
           <meta
             name="description"
-            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Reliable passenger and goods lifts for modern buildings."
+            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings."
           />
         
           <link
@@ -37,7 +37,7 @@ const CommercialPage=()=>{
           <meta property="og:type" content="website" />
           <meta property="og:title" content="Commercial Elevators for Buildings | NVANZ Elevators" />
         
-         <meta property="og:description" content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings." />
+         <meta property="og:description" content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings." />
         
           <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products/" />
         
@@ -57,7 +57,7 @@ const CommercialPage=()=>{
         
           <meta
             name="twitter:description"
-            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings."
+            content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings."
           />
         
           <meta
@@ -82,7 +82,7 @@ const CommercialPage=()=>{
   "@id": "https://nvanzelevators.com/commercial-elevator-products/#webpage",
   "url": "https://nvanzelevators.com/commercial-elevator-products/",
   "name": "Commercial Elevators for Buildings | NVANZ Elevators",
-  "description": "Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals. Discover reliable passenger and goods lift solutions for modern buildings.",
+  "description": "Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings.",
   "isPartOf": {
     "@id": "https://nvanzelevators.com/#website"
   },
