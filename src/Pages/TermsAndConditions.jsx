@@ -18,8 +18,59 @@ const TermsAndConditions = ()=>{
     rel="canonical"
     href="https://nvanzelevators.com/terms-and-conditions/"
   />
+
+   <meta
+    name="robots"
+    content="index, follow, max-image-preview:large"
+  />
     
+    {/* OG TAG */}
+
+    <meta property="og:type" content="website"/>
+<meta property="og:site_name" content="NVANZ Elevators"/>
+<meta property="og:title" content="Terms & Conditions: Quotes, Warranty | NVANZ Elevators"/>
+<meta property="og:description" content="Read NVANZ Elevators terms for website use, quotations, payments, installation and warranty."/>
+<meta property="og:url" content="https://nvanzelevators.com/terms-and-conditions/"/>
+<meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
+<meta property="og:image:alt" content="NVANZ Elevators - modern home elevators"/>
+<meta property="og:locale" content="en_IN"/>
+
+{/* Twitter Card */}
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Terms & Conditions | NVANZ Elevators"/>
+<meta name="twitter:description" content="Terms for website use, quotations, payments, installation and warranty."/>
+<meta name="twitter:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
+
+
       
+       <script type="application/ld+json">
+    {JSON.stringify(
+        {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nvanzelevators.com/terms-and-conditions/#webpage",
+      "url": "https://nvanzelevators.com/terms-and-conditions/",
+      "name": "Terms & Conditions | NVANZ Elevators",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
+      "publisher": { "@id": "https://nvanzelevators.com/#organization" },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Terms & Conditions", "item": "https://nvanzelevators.com/terms-and-conditions/" }
+      ]
+    }
+  ]
+}
+
+    )}
+  </script>
     
     
     </Helmet>

@@ -2,43 +2,44 @@
 
 
 import IndiaGlobe,{LOCATIONS} from "../IndiaGlobe/IndiaGlobe";
-
-
-
-
-
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const GetFreeLiftQuote = () => {
   const locations = [
     {
+      id: "hyd",
       name: "Hyderabad",
       address:
         "Appejay Business Center, Raj Bhavan Rd, Somajiguda, Hyderabad, Telangana 500082",
       phone: "89780 39911",
     },
     {
+       id: "ap",
       name: "Andhra Pradesh",
       address: "P8F7+7MG, D.No:10-28-2/2/1,Business Bay, Near Four points Hotel, beside Life Style Building, Waltair Uplands, Ram Nagar, Visakhapatnam, Andhra Pradesh 530003",
       phone: "89780 39911",
     },
     {
+      id: "tn",
       name: "Tamil Nadu",
       address: "Shakti Tower 1, 766, Anna Salai, Thousand Lights, Chennai, Tamil Nadu 600002",
       phone: "89780 39911",
     },
     {
+      id: "kar",
       name: "Karnataka",
       address: "#N-505 to N-508, 5th Floor, Property No. 71/57, Brigade Plaza, Gubbi Veeranna Road, SC Road, Gandhi Nagar, Bengaluru 560009",
       phone: "89780 39911",
     },
     {
+      id: "kl",
       name: "Kerala",
       address:
         "Metro Pillar 327, Monlash Business Centre, Crescens Tower, 566, National Highway, Changampuzha Nagar, P. O, South Kalamassery, Edappally, Kochi, Ernakulam, Keralam 682033",
       phone: "89780 39911",
     },
     {
+      id: "lko",
       name: "Lucknow",
       address:
         "212, 2nd Floor, Levana Cyber Heights, Vibhuti Khand, Gomti Nagar, Lucknow-226010.",
@@ -46,7 +47,8 @@ const GetFreeLiftQuote = () => {
     },
   ];
 
-  const [selected, setSelected] = useState(0);
+  const [selectedId, setSelectedId] = useState("hyd");
+const selectedLocation = locations.find((l) => l.id === selectedId) ?? locations[0];
   const scrollRef = useRef(null);
 
   const scrollLocations = (direction) => {
@@ -57,6 +59,13 @@ const GetFreeLiftQuote = () => {
       behavior: "smooth",
     });
   };
+
+
+  useEffect(() => {
+  const el = scrollRef.current?.querySelector(`[data-id="${selectedId}"]`);
+  el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+}, [selectedId]);
+
 
   return (
     <div className="w-full bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">
@@ -103,26 +112,27 @@ const GetFreeLiftQuote = () => {
               className="scrollbar-hide flex min-w-0 flex-1 items-center gap-[8px] overflow-x-auto scroll-smooth whitespace-nowrap
               sm:gap-[10px] md:gap-[12px] lg:gap-[15px]"
             >
-              {locations.map((location, index) => (
-                <button
-                  key={location.name}
-                  type="button"
-                  onClick={() => setSelected(index)}
-                  aria-pressed={selected === index}
-                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border font-inter font-bold transition-all duration-300
-                    px-[14px] py-[9px] text-[12px]
-                    sm:px-[18px] sm:py-[11px] sm:text-[13px]
-                    md:px-[24px] md:py-[13px] md:text-[15px]
-                    lg:px-[35px] lg:py-[15px] lg:text-[17px]
-                    ${
-                      selected === index
-                        ? "border-[#E9A60F] bg-[#E9A60F] text-[#141210]"
-                        : "border-transparent bg-transparent text-[#D8D2C6] hover:text-white"
-                    }`}
-                >
-                  {location.name}
-                </button>
-              ))}
+             {locations.map((location) => (
+  <button
+    key={location.id}
+    data-id={location.id}
+    type="button"
+    onClick={() => setSelectedId(location.id)}
+    aria-pressed={selectedId === location.id}
+    className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full border font-inter font-bold transition-all duration-300
+      px-[14px] py-[9px] text-[12px]
+      sm:px-[18px] sm:py-[11px] sm:text-[13px]
+      md:px-[24px] md:py-[13px] md:text-[15px]
+      lg:px-[35px] lg:py-[15px] lg:text-[17px]
+      ${
+        selectedId === location.id
+          ? "border-[#E9A60F] bg-[#E9A60F] text-[#141210]"
+          : "border-transparent bg-transparent text-[#D8D2C6] hover:text-white"
+      }`}
+  >
+    {location.name}
+  </button>
+))}
             </div>
 
             {/* Right Arrow */}
@@ -157,19 +167,19 @@ const GetFreeLiftQuote = () => {
 
             <p className="break-words font-inter text-[12px] leading-[1.8] text-[#D8D2C6] sm:text-[14px] md:text-[16px] lg:text-[18px]">
               <span className="font-bold text-white">
-                {locations[selected].name}
+                {selectedLocation.name}
               </span>
               {" · "}
-              {locations[selected].address}
+              {selectedLocation.address}
               {" · "}
-              {locations[selected].phone}
+             {selectedLocation.phone}
             </p>
 
           </div>
         </div>
 
 <div className="flex items-center justify-center ">
-   <IndiaGlobe/>
+  <IndiaGlobe selectedId={selectedId} onSelect={setSelectedId} />
   </div>
        
 

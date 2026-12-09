@@ -377,7 +377,7 @@ useEffect(() => {
   </div>
   
   
-  <div className="scrollbar-hide absolute bottom-[-10px] left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-between gap-2 overflow-x-auto rounded-full border-[1px] border-[#E9A60F66] bg-[#0000008C] px-[10px] py-[5px]">
+  <div className="scrollbar-hide absolute bottom-[20px] left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-between gap-2 overflow-x-auto rounded-full border-[1px] border-[#E9A60F66] bg-[#0000008C] px-[10px] py-[5px]">
     {sidesButton?.map((btn, index) => {
       const isActive = activeSide === btn;
 

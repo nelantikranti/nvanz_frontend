@@ -239,8 +239,8 @@ const ProductJourneyMap = ({
                             }}
                         >
                             {eyebrow && (
-                                <p className="font-inter text-[8px] font-bold uppercase leading-tight tracking-wide text-[#E8A817] min-[500px]:text-[10px] sm:text-[11px]">
-                                    {eyebrow}
+                                <p className="font-inter text-[8px] font-bold uppercase leading-tight tracking-wide text-[#000000] min-[500px]:text-[10px] sm:text-[11px]">
+                                    {eyebrow} 
                                 </p>
                             )}
                             {label && (

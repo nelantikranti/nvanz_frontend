@@ -167,6 +167,86 @@ const DigitalStudioPage = () => {
           rel="canonical"
           href="https://nvanzelevators.com/design-studio/"
         />
+
+         <meta
+    name="robots"
+    content="index, follow, max-image-preview:large"
+  />
+      
+{/* OG Tag */}
+      <meta property="og:type" content="website"/>
+<meta property="og:site_name" content="NVANZ Elevators"/>
+<meta property="og:title" content="Elevator Cabin Design Studio – Customize Online | NVANZ"/>
+<meta property="og:description" content="Pick panels, glass, finishes and size for your elevator cabin. Download a PDF or request a free quote."/>
+<meta property="og:url" content="https://nvanzelevators.com/design-studio/"/>
+<meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
+<meta property="og:image:width" content="1200"/>
+<meta property="og:image:height" content="630"/>
+<meta property="og:image:alt" content="NVANZ Design Studio showing an elevator cabin with custom wall panels"/>
+<meta property="og:locale" content="en_IN"/>
+
+{/* Twitter Card */}
+<meta name="twitter:card" content="summary_large_image"></meta>
+<meta name="twitter:title" content="Elevator Cabin Design Studio – Customize Online | NVANZ"></meta>
+         
+<meta name="twitter:description" content="Design your elevator cabin online and request a free quote."></meta>
+<meta name="twitter:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp">
+</meta>
+
+<meta name="twitter:image:alt" content="NVANZ Design Studio showing an elevator cabin with custom wall panels"></meta>
+
+
+ <script type="application/ld+json">
+    {JSON.stringify(
+      {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nvanzelevators.com/design-studio/#webpage",
+      "url": "https://nvanzelevators.com/design-studio/",
+      "name": "Elevator Cabin Design Studio – Customize Online | NVANZ",
+      "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
+      "breadcrumb": { "@id": "https://nvanzelevators.com/design-studio/#breadcrumb" }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://nvanzelevators.com/design-studio/#breadcrumb",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Design Studio", "item": "https://nvanzelevators.com/design-studio/" }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "name": "NVANZ Elevator Design Studio",
+      "url": "https://nvanzelevators.com/design-studio/",
+      "applicationCategory": "DesignApplication",
+      "operatingSystem": "Web",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+      "publisher": { "@id": "https://nvanzelevators.com/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nvanzelevators.com/#organization",
+      "name": "NVANZ Elevators",
+      "url": "https://nvanzelevators.com/",
+      "logo": "https://nvanzelevators.com/assets/nvanz-logo.png",
+      "sameAs": [
+        "https://www.instagram.com/nvanzelevators",
+        "https://www.linkedin.com/company/nvanz-elevators/",
+        "https://www.facebook.com/people/NVANZ-Elevators/61595375391562/",
+        "https://www.youtube.com/@NVANZElevators"
+      ]
+    }
+  ]
+}
+
+
+    )}
+  </script>
+
+
       </Helmet>
 
       <main className="relative w-full overflow-x-clip bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_45%,#2A1D08_100%)]">

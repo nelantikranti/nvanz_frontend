@@ -17,6 +17,77 @@ const PrivacyPolicy = () => {
     rel="canonical"
     href="https://nvanzelevators.com/privacy-policy/"
   />
+
+   <meta
+    name="robots"
+    content="index, follow, max-image-preview:large"
+  />
+
+  {/* OG TAG */}
+
+  <meta property="og:type" content="website"/>
+
+  <meta property="og:site_name" content="NVANZ Elevators"/>
+<meta property="og:title" content="Privacy Policy | How NVANZ Elevators Protects Your Data"/>
+<meta property="og:description" content="Read how NVANZ Elevators collects, uses and protects your personal information. We never sell your data."/>
+<meta property="og:url" content="https://nvanzelevators.com/privacy-policy/"/>
+<meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
+<meta property="og:image:alt" content="NVANZ Elevators logo on a premium dark background"/>
+<meta property="og:locale" content="en_IN"/>
+
+{/* 
+Twitter Card */}
+
+<meta name="twitter:card" content="summary_large_image"/>
+<meta name="twitter:title" content="Privacy Policy | How NVANZ Elevators Protects Your Data"/>
+<meta name="twitter:description" content="Read how NVANZ Elevators collects, uses and protects your personal information."/>
+<meta name="twitter:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
+
+
+   <script type="application/ld+json">
+    {JSON.stringify(
+       {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://nvanzelevators.com/privacy-policy/#webpage",
+      "url": "https://nvanzelevators.com/privacy-policy/",
+      "name": "Privacy Policy | NVANZ Elevators",
+      "inLanguage": "en-IN",
+      "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
+      "about": { "@id": "https://nvanzelevators.com/#organization" },
+      "dateModified": "2026-12-03"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
+        { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nvanzelevators.com/privacy-policy/" }
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://nvanzelevators.com/#organization",
+      "name": "NVANZ Elevators",
+      "url": "https://nvanzelevators.com/",
+      "logo": "https://nvanzelevators.com/assets/nvanz-elevators-logo.png",
+      "email": "info@nvanzelevators.com",
+      "telephone": "+918978039911",
+      "privacyPolicy": "https://nvanzelevators.com/privacy-policy/",
+      "sameAs": [
+        "https://www.instagram.com/nvanzelevators",
+        "https://www.linkedin.com/company/nvanz-elevators/",
+        "https://www.facebook.com/people/NVANZ-Elevators/61595375391562/",
+        "https://www.youtube.com/@NVANZElevators"
+      ]
+    }
+  ]
+}
+    )}
+  </script>
+
+
     </Helmet>
 
 

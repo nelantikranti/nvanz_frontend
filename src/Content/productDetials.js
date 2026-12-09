@@ -11,7 +11,7 @@ export const products = {
       title: "Signature 1101 Home Elevator for Villas | NVANZ Elevators",
 
       description:
-        "Explore premium home elevators by NVANZ, featuring hydraulic, traction, MRL and panoramic lifts designed for comfort, safety and modern residential living.",
+        "Explore the NVANZ Signature 1101 gearless traction home elevator for villas and duplexes. Check specifications and enquire for your home.",
 
       canonical:
         "https://nvanzelevators.com/products/signature-traction-1101/",
@@ -364,7 +364,7 @@ export const products = {
       title: "Prestige MRL Rope Modern Elevator 1110 | NVANZ Elevators",
 
       description:
-        "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
+        "Explore the Prestige MRL Rope Elevator 1110 from NVANZ Elevators. A machine-room-less lift with steel ropes for smooth, safe and reliable rides.",
 
       canonical:
         "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110/",
@@ -734,7 +734,7 @@ export const products = {
       title: "Prestige MRL Flat Belt Elevator 1110 for Homes | NVANZ",
 
       description:
-        "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
+        "Discover the Prestige MRL Flat Belt Elevator 1110 by NVANZ. A quiet, compact and energy-saving lift with flat belt technology and no machine room.",
 
       canonical:
         "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110/",
@@ -760,7 +760,7 @@ export const products = {
           "Prestige MRL Flat Belt Home Elevator 1110 | NVANZ",
 
         description:
-          "Explore NVANZ Prestige MRL Flat Belt Home Elevator 1110, featuring flat belt technology and a space-efficient machine room-less design.",
+          "Discover the Prestige MRL Flat Belt Elevator 1110 by NVANZ. A quiet, compact and energy-saving lift with flat belt technology and no machine room.",
 
         image:
           "https://nvanzelevators.com/assets/prestige-mrl-rope-home-elevator-1110.webp",
@@ -1075,7 +1075,7 @@ export const products = {
       title: "Prestige MRL Flat Belt Elevator 1110 for Morden Villas | NVANZ",
 
       description:
-        "Explore the Prestige MRL Home Elevator (1110) by NVANZ. Discover rope traction technology, space-saving design and residential lift solutions for modern homes.",
+        "See the Prestige MRL Grooved Belt Elevator 1110 from NVANZ. A space-saving lift with grooved belts for a smooth, low-noise and comfortable ride.",
 
       canonical:
         "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110/",
