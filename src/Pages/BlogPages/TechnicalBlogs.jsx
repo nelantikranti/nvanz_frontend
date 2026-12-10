@@ -84,7 +84,7 @@ const TechnicalBlogs=()=>{
       "@type": "CollectionPage",
       "@id": "https://nvanzelevators.com/blogs/technical/#webpage",
       "url": "https://nvanzelevators.com/blogs/technical/",
-      "name": "Non-Technical Elevator Blogs & Guides | NVANZ Elevators",
+      "name": "Technical Elevator Blogs & Guides | NVANZ Elevators",
       "description": "Explore technical elevator blogs covering hydraulic lifts, flat belt technology, elevator engineering and residential elevator systems.",
       "isPartOf": {
         "@id": "https://nvanzelevators.com/#website"
@@ -99,7 +99,7 @@ const TechnicalBlogs=()=>{
     {
       "@type": "ItemList",
       "@id": "https://nvanzelevators.com/blogs/technical/#articles",
-      "name": "Non-Technical Elevator Articles",
+      "name": "Technical Elevator Articles",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "numberOfItems": 2,
       "itemListElement": [

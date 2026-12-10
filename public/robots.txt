@@ -2,6 +2,9 @@
 # ---------------------------
 User-agent: *
 Allow: / 
+Disallow: /404/
+Disallow: /error-page/
+Disallow: /blog-details/
 
 Sitemap: https://nvanzelevators.com/sitemap.xml
 # ---------------------------

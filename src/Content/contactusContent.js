@@ -54,7 +54,7 @@ reviews:{
 
 {
     review:"“I had a good experience with NVANZ Elevators. The elevator service was satisfactory, and the overall experience was good. The staff were helpful and cooperative. I hope they continue to maintain good quality, safety, and timely maintenance services.”",
-    name:"Swapna Bangi",
+    name:"Sai Supriya Sony",
     reviewFrom:"(Google review)"
 },
 
