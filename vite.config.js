@@ -40,6 +40,7 @@ export default defineConfig({
       rendererOptions: {
         renderAfterTime: 2000, // wait for React and Helmet to finish
         skipThirdPartyRequests: true,
+        protocolTimeout: 120000,
       },
     }),
     

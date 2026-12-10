@@ -1,141 +1,141 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://nvanzelevators.com/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/about-us</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/home-elevator-products</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/commercial-elevator-products</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/signature-traction-1101</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/ground-hydraulic-elevator-1506</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/panorama-circular-elevator-1805</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/design-studio</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blogs</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blogs/technical</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blogs/non-technical</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blog/elevator-maintenance-tips</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blog/hydraulic-home-elevator-works</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/contact-us</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/terms-and-conditions</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
-  <url>
-    <loc>https://nvanzelevators.com/privacy-policy</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
-  </url>
+<?xml version="1.0" encoding="UTF-8"?> 
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"> 
+<url>
+  <loc>http://nvanzelevators.com/</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/about-us</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/home-elevator-products</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/signature-traction-1101</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/ground-hydraulic-elevator-1506</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/panorama-circular-elevator-1805</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/commercial-elevator-products</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/design-studio</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blogs</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blogs/technical</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blogs/non-technical</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/contact-us</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/terms-and-conditions</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/privacy-policy</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blog/elevator-maintenance-tips</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blog/hydraulic-home-elevator-works</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
+<url>
+  <loc>http://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference</loc>
+  <priority>0.0</priority>
+  <changefreq>always</changefreq>
+  <lastmod>2026-12-10</lastmod>
+</url>
 </urlset>

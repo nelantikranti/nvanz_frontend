@@ -202,7 +202,7 @@ const Home=()=>{
     );
   }} contact={contactDetails} />
 
-            {/* <HomeSection2  /> */}
+        
             </div>
         </>
      

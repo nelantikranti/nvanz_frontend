@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect } from 'react'
 import NavBar from './Components/NavBar.jsx'
 import DigitalStudioPage from './Pages/DigitalStudioPage.jsx'
 import Home from './Pages/Home.jsx'
@@ -45,7 +45,7 @@ function ScrollToLocation() {
 function RouteSEO() {
   const { pathname, search, hash } = useLocation()
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (typeof window === "undefined") return
 
     if (
@@ -89,6 +89,66 @@ function RouteSEO() {
       legacyOrUtilityPaths.includes(pathname) ||
       !isIndexable
 
+    const syncCanonical = () => {
+      const currentPath =
+        window.location.pathname.replace(/\/+$/, "") || "/"
+      const utilityPaths = ["/404", "/error-page", "/blog-details"]
+      const indexablePaths = [
+        "/",
+        "/about-us",
+        "/design-studio",
+        "/commercial-elevator-products",
+        "/products",
+        "/home-elevator-products",
+        "/blogs",
+        "/blogs/technical",
+        "/blogs/non-technical",
+        "/contact-us",
+        "/privacy-policy",
+        "/terms-and-conditions",
+      ]
+      const isCurrentUtility =
+        utilityPaths.includes(currentPath) ||
+        (
+          currentPath !== "/" &&
+          !indexablePaths.includes(currentPath) &&
+          !/^\/products\/[^/]+$/.test(currentPath) &&
+          !/^\/blog\/[^/]+$/.test(currentPath)
+        )
+      const canonicalUrl = isCurrentUtility
+        ? null
+        : `https://nvanzelevators.com${currentPath === "/" ? "/" : currentPath}`
+
+      const canonicalElements = Array.from(
+        document.querySelectorAll('link[rel="canonical"]')
+      )
+
+      if (!canonicalUrl) {
+        canonicalElements.forEach((element) => element.remove())
+        return
+      }
+
+      let canonicalElement =
+        document.querySelector('link[rel="canonical"][data-nvanz-canonical="true"]') ??
+        canonicalElements[0] ??
+        null
+
+      if (!canonicalElement) {
+        canonicalElement = document.createElement("link")
+        canonicalElement.setAttribute("rel", "canonical")
+        canonicalElement.setAttribute("data-nvanz-canonical", "true")
+        document.head.appendChild(canonicalElement)
+      }
+
+      canonicalElement.setAttribute("href", canonicalUrl)
+      canonicalElement.setAttribute("data-nvanz-canonical", "true")
+      canonicalElements.forEach((element) => {
+        if (element !== canonicalElement) element.remove()
+      })
+    }
+
+    syncCanonical()
+
     if (isUtilityPage) {
       let robots = document.querySelector('meta[name="robots"]')
       if (!robots) {
@@ -108,6 +168,40 @@ function RouteSEO() {
         "content",
         "index, follow, max-image-preview:large"
       )
+    }
+
+    const observer = new MutationObserver(syncCanonical)
+    observer.observe(document.head, {
+      childList: true,
+      attributes: true,
+      attributeFilter: ["href", "rel"],
+      subtree: true,
+    })
+
+    const handleHistoryChange = () => syncCanonical()
+    window.addEventListener("popstate", handleHistoryChange)
+
+    if (!window.history.__nvanzCanonicalPatched) {
+      const originalPushState = window.history.pushState
+      const originalReplaceState = window.history.replaceState
+
+      window.history.pushState = function pushState(...args) {
+        originalPushState.apply(this, args)
+        window.dispatchEvent(new Event("nvanz-history-change"))
+      }
+      window.history.replaceState = function replaceState(...args) {
+        originalReplaceState.apply(this, args)
+        window.dispatchEvent(new Event("nvanz-history-change"))
+      }
+      window.history.__nvanzCanonicalPatched = true
+    }
+
+    window.addEventListener("nvanz-history-change", handleHistoryChange)
+
+    return () => {
+      observer.disconnect()
+      window.removeEventListener("popstate", handleHistoryChange)
+      window.removeEventListener("nvanz-history-change", handleHistoryChange)
     }
   }, [pathname, search, hash])
 
