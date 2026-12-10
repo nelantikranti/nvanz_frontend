@@ -66,3 +66,39 @@ jobs:
              sudo ln -sfn /etc/nginx/sites-available/nvanzelevators.conf /etc/nginx/sites-enabled/nvanzelevators.conf &&
              sudo nginx -t &&
              sudo systemctl reload nginx'
+
+      - name: Verify canonical route responses
+        run: |
+          for path in \
+            / \
+            /about-us \
+            /products \
+            /home-elevator-products \
+            /commercial-elevator-products \
+            /products/signature-traction-1101 \
+            /products/prestige-mrl-rope-elevator-1110 \
+            /blogs \
+            /blogs/non-technical \
+            /contact-us
+          do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com${path}")
+            if [ "$code" != "200" ]; then
+              echo "Canonical route failed: ${path} returned ${code}"
+              exit 1
+            fi
+          done
+
+          for path in /about-us/ /products/ /products/signature-traction-1101/ /blogs/non-technical/
+          do
+            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com${path}")
+            if [ "$code" != "301" ]; then
+              echo "Legacy slash route failed: ${path} returned ${code}"
+              exit 1
+            fi
+          done
+
+          sitemap_code=$(curl -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com/sitemap.xml")
+          if [ "$sitemap_code" != "200" ]; then
+            echo "Sitemap failed: returned ${sitemap_code}"
+            exit 1
+          fi
