@@ -1,5 +1,7 @@
 
 import { lazy, Suspense, useEffect } from "react";
+
+
 import {
   Routes,
   Route,
@@ -9,6 +11,7 @@ import {
 
 import NavBar from "./Components/NavBar.jsx";
 import Footer from "./Components/Footer/Footer.jsx";
+import CanonicalURL from "./Components/CononicalURL.jsx";
 
 // Lazy-loaded components
 const Home = lazy(() => import("./Pages/Home.jsx"));
@@ -59,6 +62,7 @@ function App() {
 
       <ScrollToLocation />
 
+<CanonicalURL/>
       <NavBar />
 
       <Suspense
