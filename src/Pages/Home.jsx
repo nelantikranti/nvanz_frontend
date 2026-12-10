@@ -190,7 +190,7 @@ const Home=()=>{
 
             <HomePageSection4/>
             <HowItWorks/>
-            <HomePageSection5/>
+            {/* <HomePageSection5/> */}
 
             <CommonFAQ heading={faqQuestions?.heading} questionsAndAns={faqQuestions?.questionsAndAns} />
 
