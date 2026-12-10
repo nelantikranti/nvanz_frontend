@@ -18,7 +18,7 @@ import { Helmet } from "react-helmet-async"
 const AboutPage=()=>{
     const pageRef = useRef(null)
 
-    const navigate = useNavigate;
+    const navigate = useNavigate();
 
     useEffect(() => {
         const page = pageRef.current
