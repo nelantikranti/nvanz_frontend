@@ -16,12 +16,12 @@ jobs:
 
     steps:
       - name: Checkout Repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 24
           cache: npm
 
       - name: Install Dependencies
@@ -61,11 +61,24 @@ jobs:
             -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
             deployment/nvanzelevators-nginx.conf \
             "$VPS_USER@$VPS_HOST:/tmp/nvanzelevators-nginx.conf"
-          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$VPS_USER@$VPS_HOST" \
-            'sudo install -m 0644 /tmp/nvanzelevators-nginx.conf /etc/nginx/sites-available/nvanzelevators.conf &&
-             sudo ln -sfn /etc/nginx/sites-available/nvanzelevators.conf /etc/nginx/sites-enabled/nvanzelevators.conf &&
-             sudo nginx -t &&
-             sudo systemctl reload nginx'
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$VPS_USER@$VPS_HOST" <<'REMOTE'
+            set -e
+            sudo install -m 0644 /tmp/nvanzelevators-nginx.conf /etc/nginx/sites-available/nvanzelevators.conf
+            if [ -L /etc/nginx/sites-enabled/nvanzelevators.conf ]; then
+              sudo cp -aL /etc/nginx/sites-enabled/nvanzelevators.conf /tmp/nvanzelevators-nginx.conf.previous
+            fi
+            sudo ln -sfn /etc/nginx/sites-available/nvanzelevators.conf /etc/nginx/sites-enabled/nvanzelevators.conf
+            echo "Validating nginx configuration..."
+            if ! sudo nginx -t; then
+              if [ -f /tmp/nvanzelevators-nginx.conf.previous ]; then
+                sudo install -m 0644 /tmp/nvanzelevators-nginx.conf.previous /etc/nginx/sites-available/nvanzelevators.conf
+              fi
+              exit 1
+            fi
+            echo "Reloading nginx..."
+            sudo systemctl reload nginx
+            echo "Nginx reloaded successfully."
+          REMOTE
 
       - name: Verify canonical route responses
         run: |
@@ -81,7 +94,13 @@ jobs:
             /blogs/non-technical \
             /contact-us
           do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com${path}")
+            code=""
+            for attempt in 1 2 3 4 5
+            do
+              code=$(curl --retry 2 --retry-connrefused -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com${path}")
+              [ "$code" = "200" ] && break
+              sleep 3
+            done
             if [ "$code" != "200" ]; then
               echo "Canonical route failed: ${path} returned ${code}"
               exit 1
@@ -90,9 +109,15 @@ jobs:
 
           for path in /about-us/ /products/ /products/signature-traction-1101/ /blogs/non-technical/
           do
-            code=$(curl -sS -o /dev/null -w "%{http_code}" "https://nvanzelevators.com${path}")
+            headers=$(curl --retry 2 --retry-connrefused -sSI "https://nvanzelevators.com${path}")
+            code=$(printf "%s\n" "$headers" | awk 'toupper($1) ~ /^HTTP\/[0-9]/ {code=$2} END {print code}')
             if [ "$code" != "301" ]; then
               echo "Legacy slash route failed: ${path} returned ${code}"
+              exit 1
+            fi
+            canonical_location=$(printf "%s\n" "$headers" | tr -d '\r' | awk -F ': ' 'tolower($1)=="location"{print $2}')
+            if [ "$canonical_location" != "https://nvanzelevators.com${path%/}" ]; then
+              echo "Legacy slash route failed: ${path} redirected to ${canonical_location}"
               exit 1
             fi
           done
