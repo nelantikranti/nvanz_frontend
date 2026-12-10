@@ -186,14 +186,13 @@ const DigitalStudioPage = () => {
 <meta property="og:locale" content="en_IN"/>
 
 {/* Twitter Card */}
-<meta name="twitter:card" content="summary_large_image"></meta>
-<meta name="twitter:title" content="Elevator Cabin Design Studio – Customize Online | NVANZ"></meta>
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Elevator Cabin Design Studio – Customize Online | NVANZ" />
          
-<meta name="twitter:description" content="Design your elevator cabin online and request a free quote."></meta>
-<meta name="twitter:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp">
-</meta>
+<meta name="twitter:description" content="Design your elevator cabin online and request a free quote." />
+<meta name="twitter:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp" />
 
-<meta name="twitter:image:alt" content="NVANZ Design Studio showing an elevator cabin with custom wall panels"></meta>
+<meta name="twitter:image:alt" content="NVANZ Design Studio showing an elevator cabin with custom wall panels" />
 
 
  <script type="application/ld+json">

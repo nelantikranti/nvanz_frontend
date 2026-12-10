@@ -48,6 +48,15 @@ function RouteSEO() {
   useLayoutEffect(() => {
     if (typeof window === "undefined") return
 
+    if (pathname !== "/" && pathname.endsWith("/")) {
+      window.history.replaceState(
+        {},
+        "",
+        `${pathname.replace(/\/+$/, "")}${search}${hash}`
+      )
+      window.dispatchEvent(new Event("nvanz-history-change"))
+    }
+
     if (
       window.location.hostname === "www.nvanzelevators.com" ||
       (
