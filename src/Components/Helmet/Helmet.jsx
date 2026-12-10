@@ -13,7 +13,11 @@ const SEO = ({ product, type = "product" }) => {
 
   const isBlog = type === "blog";
 
-  const pageUrl = seo.canonical;
+  const selfRoute =
+    isBlog
+      ? `/blog/${product.slug}/`
+      : `/products/${product.slug}/`;
+  const pageUrl = `${BASE_URL}${selfRoute}`;
   const schema = seo.schema || {};
 
   const pageImage = isBlog

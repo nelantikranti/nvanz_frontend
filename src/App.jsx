@@ -42,10 +42,85 @@ function ScrollToLocation() {
   return null
 }
 
+function RouteSEO() {
+  const { pathname, search, hash } = useLocation()
+
+  useEffect(() => {
+    if (typeof window === "undefined") return
+
+    if (
+      window.location.hostname === "www.nvanzelevators.com" ||
+      (
+        window.location.hostname === "nvanzelevators.com" &&
+        window.location.protocol === "http:"
+      )
+    ) {
+      const slashPath =
+        pathname === "/" || pathname.endsWith("/")
+          ? pathname
+          : `${pathname}/`
+      const target = `https://nvanzelevators.com${slashPath}${search}${hash}`
+      window.location.replace(target)
+      return
+    }
+
+    const legacyOrUtilityPaths = [
+      "/404/",
+      "/error-page/",
+      "/blog-details/",
+    ]
+    const isIndexable =
+      pathname === "/" ||
+      [
+        "/about-us/",
+        "/design-studio/",
+        "/commercial-elevator-products/",
+        "/products/",
+        "/home-elevator-products/",
+        "/blogs/",
+        "/blogs/technical/",
+        "/blogs/non-technical/",
+        "/contact-us/",
+        "/privacy-policy/",
+        "/terms-and-conditions/",
+      ].includes(pathname) ||
+      /^\/products\/[^/]+\/$/.test(pathname) ||
+      /^\/blog\/[^/]+\/$/.test(pathname)
+
+    const isUtilityPage =
+      legacyOrUtilityPaths.includes(pathname) ||
+      !isIndexable
+
+    if (isUtilityPage) {
+      let robots = document.querySelector('meta[name="robots"]')
+      if (!robots) {
+        robots = document.createElement("meta")
+        robots.setAttribute("name", "robots")
+        document.head.appendChild(robots)
+      }
+      robots.setAttribute("content", "noindex, nofollow")
+    } else {
+      let robots = document.querySelector('meta[name="robots"]')
+      if (!robots) {
+        robots = document.createElement("meta")
+        robots.setAttribute("name", "robots")
+        document.head.appendChild(robots)
+      }
+      robots.setAttribute(
+        "content",
+        "index, follow, max-image-preview:large"
+      )
+    }
+  }, [pathname, search, hash])
+
+  return null
+}
+
 function App() {
   return (
     <div className="relative min-h-screen">
       <ScrollToLocation />
+      <RouteSEO />
       <NavBar />
       <Routes>
         <Route path='/' element={<><ElevatorIntro /><Home /></>} />
