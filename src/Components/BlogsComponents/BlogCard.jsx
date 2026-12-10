@@ -6,7 +6,7 @@ const BlogCard=({data})=>{
     
     return(
         <Link
-            to={`/blog/${data.slug}/`}
+            to={`/blog/${data.slug}`}
             aria-label={`Read article: ${data?.title}`}
             className="block h-full rounded-[16px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F]"
         >

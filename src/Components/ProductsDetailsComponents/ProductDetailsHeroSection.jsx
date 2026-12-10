@@ -54,7 +54,7 @@ const ProductDetailsHeroSection = ({hero}) => {
 
                     <div className="mt-6 flex flex-col gap-[10px] md:flex-row md:flex-wrap md:gap-[20px] lg:mt-[30px]">
 
-                        <Button  onClick={() =>navigate('/contact-us/')}
+                        <Button  onClick={() =>navigate('/contact-us')}
                             borderColor="#FFFFFF"
                             bgColor="#FFFFFF"
                             textColor="#141210"
@@ -63,7 +63,7 @@ const ProductDetailsHeroSection = ({hero}) => {
                             className="max-w-full px-4 text-sm sm:px-6 sm:text-base lg:px-10"
                         />
 
-                        <Button     onClick={() =>navigate('/contact-us/')}
+                        <Button     onClick={() =>navigate('/contact-us')}
                             borderColor="#FFFFFF"
                             textColor="#FFFFFF"
                             hoverBgColor="#FFFFFF"

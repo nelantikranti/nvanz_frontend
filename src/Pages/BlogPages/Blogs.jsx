@@ -21,7 +21,7 @@ const Blogs=()=>{
                 
                   <link
                     rel="canonical"
-                    href="https://nvanzelevators.com/blogs/"
+                    href="https://nvanzelevators.com/blogs"
                   />
                 
                   <meta
@@ -44,7 +44,7 @@ const Blogs=()=>{
                     content="Explore expert home elevator blogs, maintenance tips, elevator technologies, safety guides and buying advice from the NVANZ Elevators team."
                   />
                 
-                  <meta property="og:url" content="https://nvanzelevators.com/blogs/" />
+                  <meta property="og:url" content="https://nvanzelevators.com/blogs" />
                 
                   <meta
                     property="og:image"
@@ -81,7 +81,7 @@ const Blogs=()=>{
   "@type": "CollectionPage",
   "name": "Home Elevator Blogs and Guides",
   "description": "Explore home elevator technology, maintenance, safety and buying guides from NVANZ Elevators.",
-  "url": "https://nvanzelevators.com/blogs/",
+  "url": "https://nvanzelevators.com/blogs",
   "isPartOf": {
     "@type": "WebSite",
     "name": "NVANZ Elevators",
@@ -93,25 +93,25 @@ const Blogs=()=>{
       {
         "@type": "ListItem",
         "position": 1,
-        "url": "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide/",
+        "url": "https://nvanzelevators.com/blog/wheelchair-accessible-elevator-buying-guide",
         "name": "Wheelchair Accessible Elevator: A Simple Buying Guide"
       },
       {
         "@type": "ListItem",
         "position": 2,
-        "url": "https://nvanzelevators.com/blog/elevator-maintenance-tips/",
+        "url": "https://nvanzelevators.com/blog/elevator-maintenance-tips",
         "name": "Why Is Regular Home Elevator Maintenance Important?"
       },
       {
         "@type": "ListItem",
         "position": 3,
-        "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works/",
+        "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works",
         "name": "What Is a Hydraulic Home Elevator?"
       },
       {
         "@type": "ListItem",
         "position": 4,
-        "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference/",
+        "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference",
         "name": "What Is a Flat Belt Elevator?"
       }
     ]

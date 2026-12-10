@@ -6,20 +6,20 @@ import { products } from "../Content/productDetials"
 
 const navigationItems = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/about-us/" },
-  { label: "Design Studio", link: "/design-studio/" },
+  { label: "About Us", link: "/about-us" },
+  { label: "Design Studio", link: "/design-studio" },
 
-  { label: "Blogs", link: "/blogs/" },
-  { label: "Contact Us", link: "/contact-us/" },
+  { label: "Blogs", link: "/blogs" },
+  { label: "Contact Us", link: "/contact-us" },
 ]
 
 const mobileNavigationItems = [
   { label: "Home", link: "/" },
-  { label: "About Us", link: "/about-us/" },
-  { label: "Products", link: "/products/", submenu: "products" },
-  { label: "Design Studio", link: "/design-studio/" },
-  { label: "Blogs", link: "/blogs/", submenu: "blogs" },
-  { label: "Contact Us", link: "/contact-us/" },
+  { label: "About Us", link: "/about-us" },
+  { label: "Products", link: "/products", submenu: "products" },
+  { label: "Design Studio", link: "/design-studio" },
+  { label: "Blogs", link: "/blogs", submenu: "blogs" },
+  { label: "Contact Us", link: "/contact-us" },
 ]
 
 const homeElevators = Object.values(products).map((product) => {
@@ -52,9 +52,9 @@ function ProductMenu() {
   const triggerRef = useRef(null)
   const { pathname } = useLocation()
   const isProductsActive =
-    pathname === "/products/" ||
-    pathname === "/home-elevator-products/" ||
-    pathname === "/commercial-elevator-products/" ||
+    pathname === "/products" ||
+    pathname === "/home-elevator-products" ||
+    pathname === "/commercial-elevator-products" ||
     pathname.startsWith("/products/")
 
   const closeMenu = () => {
@@ -84,7 +84,7 @@ function ProductMenu() {
     >
       <div className="flex items-center gap-1">
         <Link
-          to="/products/"
+          to="/products"
           className={`group relative whitespace-nowrap py-2 font-inter text-[15px] transition-colors duration-300 hover:text-[#E9A60F] ${
             isOpen || isProductsActive ? "text-[#E9A60F]" : "text-white"
           }`}
@@ -143,7 +143,7 @@ function ProductMenu() {
         <section aria-labelledby="home-elevators-heading" className="min-w-0">
           <Link
             id="home-elevators-heading"
-            to="/home-elevator-products/"
+            to="/home-elevator-products"
             onClick={closeMenu}
             tabIndex={isOpen ? 0 : -1}
             className="mb-4 block w-fit whitespace-nowrap font-bebas text-[24px] leading-none text-[#E9A60F] transition-colors hover:text-white"
@@ -154,7 +154,7 @@ function ProductMenu() {
             {homeElevators.map((elevator) => (
               <li key={elevator.name}>
                 <Link
-                  to={`/products/${elevator.slug}/`}
+                  to={`/products/${elevator.slug}`}
                   onClick={closeMenu}
                   tabIndex={isOpen ? 0 : -1}
                   className="flex min-h-[42px] items-center justify-between gap-2 whitespace-nowrap font-inter text-[13px] text-white transition-colors hover:text-[#E9A60F] sm:text-[15px]"
@@ -172,7 +172,7 @@ function ProductMenu() {
         <section aria-labelledby="commercial-heading" className="min-w-0">
           <Link
             id="commercial-heading"
-            to="/commercial-elevator-products/"
+            to="/commercial-elevator-products"
             onClick={closeMenu}
             tabIndex={isOpen ? 0 : -1}
             className="mb-4 block w-fit whitespace-nowrap font-bebas text-[24px] leading-none text-[#E9A60F] transition-colors hover:text-white"
@@ -183,7 +183,7 @@ function ProductMenu() {
             {commercialElevators.map((elevator) => (
               <li key={elevator}>
                 <Link
-                  to="/commercial-elevator-products/"
+                  to="/commercial-elevator-products"
                   onClick={closeMenu}
                   tabIndex={isOpen ? 0 : -1}
                   className="flex min-h-[42px] items-center whitespace-nowrap font-inter text-[13px] text-white transition-colors hover:text-[#E9A60F] sm:text-[15px]"
@@ -206,7 +206,7 @@ function BlogMenu() {
   const triggerRef = useRef(null)
   const { pathname } = useLocation()
   const isBlogsActive =
-    pathname === "/blogs/" ||
+    pathname === "/blogs" ||
     pathname.startsWith("/blogs/") ||
     pathname.startsWith("/blog/")
 
@@ -237,7 +237,7 @@ function BlogMenu() {
     >
       <div className="flex items-center gap-1">
         <Link
-          to="/blogs/"
+          to="/blogs"
           onClick={closeMenu}
           className={`group relative whitespace-nowrap py-2 font-inter text-[15px] transition-colors duration-300 hover:text-[#E9A60F] ${
             isOpen || isBlogsActive ? "text-[#E9A60F]" : "text-white"
@@ -302,7 +302,7 @@ function BlogMenu() {
             TECHNICAL
           </p1>
           <Link
-            to="/blogs/technical/"
+            to="/blogs/technical"
             onClick={closeMenu}
             tabIndex={isOpen ? 0 : -1}
             className="block font-inter text-[14px] text-white transition-colors hover:text-[#E9A60F]"
@@ -319,7 +319,7 @@ function BlogMenu() {
             NON-TECHNICAL
           </p1>
           <Link
-            to="/blogs/non-technical/"
+            to="/blogs/non-technical"
             onClick={closeMenu}
             tabIndex={isOpen ? 0 : -1}
             className="block font-inter text-[14px] text-white transition-colors hover:text-[#E9A60F]"
@@ -399,7 +399,7 @@ function MobileNavigation({
         <ul className="space-y-0.5 border-l border-black/20 pl-2">
           <li>
             <Link
-              to="/home-elevator-products/"
+              to="/home-elevator-products"
               onClick={onClose}
               className={subLinkClassName}
             >
@@ -409,7 +409,7 @@ function MobileNavigation({
           {homeElevators.map((elevator) => (
             <li key={elevator.slug}>
               <Link
-                to={`/products/${elevator.slug}/`}
+                to={`/products/${elevator.slug}`}
                 onClick={onClose}
                 className={subLinkClassName}
               >
@@ -419,7 +419,7 @@ function MobileNavigation({
           ))}
           <li>
             <Link
-              to="/commercial-elevator-products/"
+              to="/commercial-elevator-products"
               onClick={onClose}
               className={subLinkClassName}
             >
@@ -429,7 +429,7 @@ function MobileNavigation({
           {commercialElevators.map((elevator) => (
             <li key={elevator}>
               <Link
-                to="/commercial-elevator-products/"
+                to="/commercial-elevator-products"
                 onClick={onClose}
                 className={subLinkClassName}
               >
@@ -445,7 +445,7 @@ function MobileNavigation({
       <ul className="space-y-0.5 border-l border-black/20 pl-2">
         <li>
           <Link
-            to="/blogs/technical/"
+            to="/blogs/technical"
             onClick={onClose}
             className={subLinkClassName}
           >
@@ -454,7 +454,7 @@ function MobileNavigation({
         </li>
         <li>
           <Link
-            to="/blogs/non-technical/"
+            to="/blogs/non-technical"
             onClick={onClose}
             className={subLinkClassName}
           >

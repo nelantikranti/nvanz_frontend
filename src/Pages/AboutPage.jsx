@@ -77,7 +77,7 @@ const AboutPage=()=>{
         
           <link
             rel="canonical"
-            href="https://nvanzelevators.com/about-us/"
+            href="https://nvanzelevators.com/about-us"
           />
         
           <meta
@@ -100,7 +100,7 @@ const AboutPage=()=>{
             content="Discover NVANZ Elevators, a home elevator manufacturer in India offering premium hydraulic, traction, MRL and panoramic lifts for modern homes."
           />
         
-          <meta property="og:url" content="https://nvanzelevators.com/about-us/" />
+          <meta property="og:url" content="https://nvanzelevators.com/about-us" />
         
           <meta
             property="og:image"
@@ -165,8 +165,8 @@ const AboutPage=()=>{
             {JSON.stringify({
   "@context": "https://schema.org",
   "@type": "AboutPage",
-  "@id": "https://nvanzelevators.com/about-us/#webpage",
-  "url": "https://nvanzelevators.com/about-us/",
+  "@id": "https://nvanzelevators.com/about-us#webpage",
+  "url": "https://nvanzelevators.com/about-us",
   "name": "About NVANZ Elevators",
   "description": "Learn about NVANZ Elevators, its residential elevator solutions, company vision and commitment to home mobility.",
   "isPartOf": {
@@ -214,7 +214,7 @@ const AboutPage=()=>{
       "@type": "ListItem",
       "position": 2,
       "name": "About Us",
-      "item": "https://nvanzelevators.com/about-us/"
+      "item": "https://nvanzelevators.com/about-us"
     }
   ]
 }

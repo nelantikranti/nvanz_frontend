@@ -14,7 +14,7 @@ export const products = {
         "Explore the NVANZ Signature 1101 gearless traction home elevator for villas and duplexes. Check specifications and enquire for your home.",
 
       canonical:
-        "https://nvanzelevators.com/products/signature-traction-1101/",
+        "https://nvanzelevators.com/products/signature-traction-1101",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -367,7 +367,7 @@ export const products = {
         "Explore the Prestige MRL Rope Elevator 1110 from NVANZ Elevators. A machine-room-less lift with steel ropes for smooth, safe and reliable rides.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110/",
+        "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -737,7 +737,7 @@ export const products = {
         "Discover the Prestige MRL Flat Belt Elevator 1110 by NVANZ. A quiet, compact and energy-saving lift with flat belt technology and no machine room.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110/",
+        "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1078,7 +1078,7 @@ export const products = {
         "See the Prestige MRL Grooved Belt Elevator 1110 from NVANZ. A space-saving lift with grooved belts for a smooth, low-noise and comfortable ride.",
 
       canonical:
-        "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110/",
+        "https://nvanzelevators.com/products/prestige-mrl-grooved-belt-elevator-1110",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1416,7 +1416,7 @@ export const products = {
         "Explore the NVANZ Ground Hydraulic Elevator 1506, a wheelchair-accessible home lift for easy movement between floors. See its features.",
 
       canonical:
-        "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506/",
+        "https://nvanzelevators.com/products/ground-hydraulic-elevator-1506",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -1760,7 +1760,7 @@ export const products = {
         "Discover the NVANZ Panorama 1805 circular panoramic elevator, made for elegant interiors and wheelchair access. See features and design.",
 
       canonical:
-        "https://nvanzelevators.com/products/panorama-circular-elevator-1805/",
+        "https://nvanzelevators.com/products/panorama-circular-elevator-1805",
 
       robots: "index, follow, max-image-preview:large",
 
@@ -2130,7 +2130,7 @@ export const products = {
         "Explore the NVANZ Compact 360° Panoramic Circular Elevator 1805. A space-saving design with panoramic views for modern homes",
 
       canonical:
-        "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805/",
+        "https://nvanzelevators.com/products/compact-360-panoramic-circular-elevator-1805",
 
       robots: "index, follow, max-image-preview:large",
 

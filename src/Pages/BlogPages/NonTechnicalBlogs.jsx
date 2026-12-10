@@ -23,7 +23,7 @@ const NonTechnicalBlogs=()=>{
                 
                   <link
                     rel="canonical"
-                    href="https://nvanzelevators.com/blogs/non-technical/"
+                    href="https://nvanzelevators.com/blogs/non-technical"
                   />
                 
                   <meta
@@ -46,7 +46,7 @@ const NonTechnicalBlogs=()=>{
                     content="Explore informative blogs about home elevator benefits, safety, maintenance and design ideas from NVANZ Elevators."
                   />
                 
-                  <meta property="og:url" content="https://nvanzelevators.com/blogs/non-technical/" />
+                  <meta property="og:url" content="https://nvanzelevators.com/blogs/non-technical" />
                 
                   <meta
                     property="og:image"
@@ -81,8 +81,8 @@ const NonTechnicalBlogs=()=>{
                 {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://nvanzelevators.com/blogs/non-technical/#webpage",
-  "url": "https://nvanzelevators.com/blogs/non-technical/",
+  "@id": "https://nvanzelevators.com/blogs/non-technical#webpage",
+  "url": "https://nvanzelevators.com/blogs/non-technical",
   "name": "Non-Technical Blogs on Home Elevators | NVANZ",
   "description": "Explore informative non-technical blogs by NVANZ Elevators covering home elevator benefits, safety, maintenance and design ideas.",
   "isPartOf": {
@@ -97,7 +97,7 @@ const NonTechnicalBlogs=()=>{
   },
   "inLanguage": "en-IN",
   "breadcrumb": {
-    "@id": "https://nvanzelevators.com/blogs/non-technical/#breadcrumb"
+    "@id": "https://nvanzelevators.com/blogs/non-technical#breadcrumb"
   }
 }
 
@@ -111,7 +111,7 @@ const NonTechnicalBlogs=()=>{
                       {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
-  "@id": "https://nvanzelevators.com/blogs/non-technical/#breadcrumb",
+  "@id": "https://nvanzelevators.com/blogs/non-technical#breadcrumb",
   "itemListElement": [
     {
       "@type": "ListItem",
@@ -123,13 +123,13 @@ const NonTechnicalBlogs=()=>{
       "@type": "ListItem",
       "position": 2,
       "name": "Blogs",
-      "item": "https://nvanzelevators.com/blogs/"
+      "item": "https://nvanzelevators.com/blogs"
     },
     {
       "@type": "ListItem",
       "position": 3,
       "name": "Non-Technical Blogs",
-      "item": "https://nvanzelevators.com/blogs/non-technical/"
+      "item": "https://nvanzelevators.com/blogs/non-technical"
     }
   ]
 }

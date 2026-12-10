@@ -63,7 +63,7 @@ const ErrorPage = () => {
       </Link>
 
       <Link
-        to="/products/"
+        to="/products"
         className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full  bg-[#000000]  px-6 py-3 font-inter font-semibold text-white transition-colors   focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F] motion-reduce:transition-none"
       >
         Explore elevators
@@ -74,7 +74,7 @@ const ErrorPage = () => {
     <p className="mt-[10px] font-inter text-sm text-[#FFFFFF]">
       Still need help?{" "}
       <Link
-        to="/contact-us/"
+        to="/contact-us"
         className="font-semibold text-[#E9A60F] underline decoration-[#E9A60F80] underline-offset-4  focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#E9A60F]"
       >
         Contact our team

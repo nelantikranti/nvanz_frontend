@@ -58,7 +58,7 @@ const AboutUsSection4 = () => {
     {aboutUsContent?.section4.buttonText}
   </button> */}
  <Button borderColor = "#E9A60F" bgColor="#E9A60F"
-  textColor="#141210" onClick={() => navigate("/contact-us/")} 
+  textColor="#141210" onClick={() => navigate("/contact-us")} 
   hoverBgColor="#FFFFFF"
   hoverTextColor="#141210"  text={aboutUsContent?.section4.buttonText}
   className="max-w-full px-6 text-sm sm:px-10 sm:text-base"/>

@@ -165,7 +165,7 @@ const DigitalStudioPage = () => {
         />
         <link
           rel="canonical"
-          href="https://nvanzelevators.com/design-studio/"
+          href="https://nvanzelevators.com/design-studio"
         />
 
          <meta
@@ -178,7 +178,7 @@ const DigitalStudioPage = () => {
 <meta property="og:site_name" content="NVANZ Elevators"/>
 <meta property="og:title" content="Elevator Cabin Design Studio – Customize Online | NVANZ"/>
 <meta property="og:description" content="Pick panels, glass, finishes and size for your elevator cabin. Download a PDF or request a free quote."/>
-<meta property="og:url" content="https://nvanzelevators.com/design-studio/"/>
+<meta property="og:url" content="https://nvanzelevators.com/design-studio"/>
 <meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
 <meta property="og:image:width" content="1200"/>
 <meta property="og:image:height" content="630"/>
@@ -203,24 +203,24 @@ const DigitalStudioPage = () => {
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nvanzelevators.com/design-studio/#webpage",
-      "url": "https://nvanzelevators.com/design-studio/",
+      "@id": "https://nvanzelevators.com/design-studio#webpage",
+      "url": "https://nvanzelevators.com/design-studio",
       "name": "Elevator Cabin Design Studio – Customize Online | NVANZ",
       "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
-      "breadcrumb": { "@id": "https://nvanzelevators.com/design-studio/#breadcrumb" }
+      "breadcrumb": { "@id": "https://nvanzelevators.com/design-studio#breadcrumb" }
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://nvanzelevators.com/design-studio/#breadcrumb",
+      "@id": "https://nvanzelevators.com/design-studio#breadcrumb",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Design Studio", "item": "https://nvanzelevators.com/design-studio/" }
+        { "@type": "ListItem", "position": 2, "name": "Design Studio", "item": "https://nvanzelevators.com/design-studio" }
       ]
     },
     {
       "@type": "WebApplication",
       "name": "NVANZ Elevator Design Studio",
-      "url": "https://nvanzelevators.com/design-studio/",
+      "url": "https://nvanzelevators.com/design-studio",
       "applicationCategory": "DesignApplication",
       "operatingSystem": "Web",
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },

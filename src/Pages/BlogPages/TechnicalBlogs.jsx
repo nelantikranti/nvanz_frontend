@@ -22,7 +22,7 @@ const TechnicalBlogs=()=>{
                         
                           <link
                             rel="canonical"
-                            href="https://nvanzelevators.com/blogs/technical/"
+                            href="https://nvanzelevators.com/blogs/technical"
                           />
                         
                           <meta
@@ -45,7 +45,7 @@ const TechnicalBlogs=()=>{
                             content="Learn how hydraulic and flat belt home elevators work. Read simple technical guides on lift mechanisms, components and maintenance from NVANZ Elevators."
                           />
                         
-                          <meta property="og:url" content="https://nvanzelevators.com/blogs/technical/" />
+                          <meta property="og:url" content="https://nvanzelevators.com/blogs/technical" />
                         
                           <meta
                             property="og:image"
@@ -82,23 +82,23 @@ const TechnicalBlogs=()=>{
   "@graph": [
     {
       "@type": "CollectionPage",
-      "@id": "https://nvanzelevators.com/blogs/technical/#webpage",
-      "url": "https://nvanzelevators.com/blogs/technical/",
+      "@id": "https://nvanzelevators.com/blogs/technical#webpage",
+      "url": "https://nvanzelevators.com/blogs/technical",
       "name": "Technical Elevator Blogs & Guides | NVANZ Elevators",
       "description": "Explore technical elevator blogs covering hydraulic lifts, flat belt technology, elevator engineering and residential elevator systems.",
       "isPartOf": {
         "@id": "https://nvanzelevators.com/#website"
       },
       "mainEntity": {
-        "@id": "https://nvanzelevators.com/blogs/technical/#articles"
+        "@id": "https://nvanzelevators.com/blogs/technical#articles"
       },
       "breadcrumb": {
-        "@id": "https://nvanzelevators.com/blogs/technical/#breadcrumb"
+        "@id": "https://nvanzelevators.com/blogs/technical#breadcrumb"
       }
     },
     {
       "@type": "ItemList",
-      "@id": "https://nvanzelevators.com/blogs/technical/#articles",
+      "@id": "https://nvanzelevators.com/blogs/technical#articles",
       "name": "Technical Elevator Articles",
       "itemListOrder": "https://schema.org/ItemListOrderAscending",
       "numberOfItems": 2,
@@ -106,20 +106,20 @@ const TechnicalBlogs=()=>{
         {
           "@type": "ListItem",
           "position": 1,
-          "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works/",
+          "url": "https://nvanzelevators.com/blog/hydraulic-home-elevator-works",
           "name": "What Is a Hydraulic Home Elevator?"
         },
         {
           "@type": "ListItem",
           "position": 2,
-          "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference/",
+          "url": "https://nvanzelevators.com/blog/flat-belt-vs-steel-rope-elevators-difference",
           "name": "What Is a Flat Belt Elevator?"
         }
       ]
     },
     {
       "@type": "BreadcrumbList",
-      "@id": "https://nvanzelevators.com/blogs/technical/#breadcrumb",
+      "@id": "https://nvanzelevators.com/blogs/technical#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
@@ -131,13 +131,13 @@ const TechnicalBlogs=()=>{
           "@type": "ListItem",
           "position": 2,
           "name": "Blogs",
-          "item": "https://nvanzelevators.com/blogs/"
+          "item": "https://nvanzelevators.com/blogs"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Technical Blogs",
-          "item": "https://nvanzelevators.com/blogs/technical/"
+          "item": "https://nvanzelevators.com/blogs/technical"
         }
       ]
     }

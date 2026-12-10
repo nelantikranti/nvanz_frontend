@@ -50,3 +50,19 @@ jobs:
             -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
             dist/ \
             "$VPS_USER@$VPS_HOST:/var/www/nvanzelevators/dist/"
+
+      - name: Install and validate nginx canonical redirects
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+        run: |
+          rsync -az \
+            --chmod=F644 \
+            -e "ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes" \
+            deployment/nvanzelevators-nginx.conf \
+            "$VPS_USER@$VPS_HOST:/tmp/nvanzelevators-nginx.conf"
+          ssh -i ~/.ssh/id_ed25519 -o IdentitiesOnly=yes "$VPS_USER@$VPS_HOST" \
+            'sudo install -m 0644 /tmp/nvanzelevators-nginx.conf /etc/nginx/sites-available/nvanzelevators.conf &&
+             sudo ln -sfn /etc/nginx/sites-available/nvanzelevators.conf /etc/nginx/sites-enabled/nvanzelevators.conf &&
+             sudo nginx -t &&
+             sudo systemctl reload nginx'

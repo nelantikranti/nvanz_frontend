@@ -60,7 +60,7 @@ const AboutUsHeroSection = () => {
             />
 
             <Button
-                onClick={() => navigate("/products/")}
+                onClick={() => navigate("/products")}
                 borderColor="#FFFFFF"
                 textColor="#FFFFFF"
                 hoverBgColor="#FFFFFF"

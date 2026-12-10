@@ -19,7 +19,7 @@ const CommercialPage=()=>{
         
           <link
             rel="canonical"
-            href="https://nvanzelevators.com/commercial-elevator-products/"
+            href="https://nvanzelevators.com/commercial-elevator-products"
           />
         
           <meta
@@ -39,7 +39,7 @@ const CommercialPage=()=>{
         
          <meta property="og:description" content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings." />
         
-          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products/" />
+          <meta property="og:url" content="https://nvanzelevators.com/commercial-elevator-products" />
         
           <meta property="og:image" content="https://nvanzelevators.com/assets/commercial-elevator-solutions.webp" />
         
@@ -79,8 +79,8 @@ const CommercialPage=()=>{
              {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://nvanzelevators.com/commercial-elevator-products/#webpage",
-  "url": "https://nvanzelevators.com/commercial-elevator-products/",
+  "@id": "https://nvanzelevators.com/commercial-elevator-products#webpage",
+  "url": "https://nvanzelevators.com/commercial-elevator-products",
   "name": "Commercial Elevators for Buildings | NVANZ Elevators",
   "description": "Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings.",
   "isPartOf": {

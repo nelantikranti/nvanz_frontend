@@ -143,7 +143,7 @@ const HomePageHeroSectionNew=()=>{
   </p>
 
  <button
-    onClick={() => navigate("/products/")}
+    onClick={() => navigate("/products")}
     className="cursor-pointer font-inter text-[11px] text-[#333333] sm:text-[12px] xl:text-[14px]"
   >
     Explore Our Elevators →

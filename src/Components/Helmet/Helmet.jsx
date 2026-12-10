@@ -15,8 +15,8 @@ const SEO = ({ product, type = "product" }) => {
 
   const selfRoute =
     isBlog
-      ? `/blog/${product.slug}/`
-      : `/products/${product.slug}/`;
+      ? `/blog/${product.slug}`
+      : `/products/${product.slug}`;
   const pageUrl = `${BASE_URL}${selfRoute}`;
   const schema = seo.schema || {};
 
@@ -118,7 +118,7 @@ const SEO = ({ product, type = "product" }) => {
         "@type": "ListItem",
         position: 2,
         name: isBlog ? "Blogs" : "Products",
-        item: `${BASE_URL}/${isBlog ? "blogs" : "products"}/`
+        item: `${BASE_URL}/${isBlog ? "blogs" : "products"}`
       },
       {
         "@type": "ListItem",

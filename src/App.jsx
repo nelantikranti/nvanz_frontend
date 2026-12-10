@@ -55,37 +55,35 @@ function RouteSEO() {
         window.location.protocol === "http:"
       )
     ) {
-      const slashPath =
-        pathname === "/" || pathname.endsWith("/")
-          ? pathname
-          : `${pathname}/`
-      const target = `https://nvanzelevators.com${slashPath}${search}${hash}`
+      const canonicalPath =
+        pathname === "/" ? "/" : pathname.replace(/\/+$/, "")
+      const target = `https://nvanzelevators.com${canonicalPath}${search}${hash}`
       window.location.replace(target)
       return
     }
 
     const legacyOrUtilityPaths = [
-      "/404/",
-      "/error-page/",
-      "/blog-details/",
+      "/404",
+      "/error-page",
+      "/blog-details",
     ]
     const isIndexable =
       pathname === "/" ||
       [
-        "/about-us/",
-        "/design-studio/",
-        "/commercial-elevator-products/",
-        "/products/",
-        "/home-elevator-products/",
-        "/blogs/",
-        "/blogs/technical/",
-        "/blogs/non-technical/",
-        "/contact-us/",
-        "/privacy-policy/",
-        "/terms-and-conditions/",
+        "/about-us",
+        "/design-studio",
+        "/commercial-elevator-products",
+        "/products",
+        "/home-elevator-products",
+        "/blogs",
+        "/blogs/technical",
+        "/blogs/non-technical",
+        "/contact-us",
+        "/privacy-policy",
+        "/terms-and-conditions",
       ].includes(pathname) ||
-      /^\/products\/[^/]+\/$/.test(pathname) ||
-      /^\/blog\/[^/]+\/$/.test(pathname)
+      /^\/products\/[^/]+$/.test(pathname) ||
+      /^\/blog\/[^/]+$/.test(pathname)
 
     const isUtilityPage =
       legacyOrUtilityPaths.includes(pathname) ||
@@ -124,30 +122,30 @@ function App() {
       <NavBar />
       <Routes>
         <Route path='/' element={<><ElevatorIntro /><Home /></>} />
-        <Route path='/about-us/' element={<AboutPage/>}/>
-        <Route path='/design-studio/' element={<DigitalStudioPage/>}/>
-        <Route path="/commercial-elevator-products/" element={<CommercialPage/>}/>
-        <Route path='/products/' element={<ProductPage/>}/>
- <Route path='/home-elevator-products/' element={<HomeElevator/>}/>
- <Route path="/products/:slug/" element={<ProductsDetails/>}/>
+        <Route path='/about-us' element={<AboutPage/>}/>
+        <Route path='/design-studio' element={<DigitalStudioPage/>}/>
+        <Route path="/commercial-elevator-products" element={<CommercialPage/>}/>
+        <Route path='/products' element={<ProductPage/>}/>
+ <Route path='/home-elevator-products' element={<HomeElevator/>}/>
+ <Route path="/products/:slug" element={<ProductsDetails/>}/>
 
- <Route path='/blogs/' element={<Blogs/>}/>
+ <Route path='/blogs' element={<Blogs/>}/>
 
- <Route path='/blogs/technical/' element={<TechnicalBlogs/>}/>
+ <Route path='/blogs/technical' element={<TechnicalBlogs/>}/>
 
- <Route path='/blogs/non-technical/' element={<NonTechnicalBlogs/>} />
+ <Route path='/blogs/non-technical' element={<NonTechnicalBlogs/>} />
 
- <Route path='/blog/:slug/' element={<BlogDetails/>}/>
- <Route path='/blog-details/' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide/' replace/>}/>
+ <Route path='/blog/:slug' element={<BlogDetails/>}/>
+ <Route path='/blog-details' element={<Navigate to='/blog/wheelchair-accessible-elevator-buying-guide' replace/>}/>
 
- <Route path='/contact-us/' element={<ContactUs/>}/>
+ <Route path='/contact-us' element={<ContactUs/>}/>
 
- <Route path='/privacy-policy/' element={<PrivacyPolicy/>}/>
+ <Route path='/privacy-policy' element={<PrivacyPolicy/>}/>
 
- <Route path='/terms-and-conditions/' element={<TermsAndConditions/>}/>
+ <Route path='/terms-and-conditions' element={<TermsAndConditions/>}/>
 
- <Route path='/404/' element={<ErrorPage/>}/>
- <Route path='/error-page/' element={<Navigate to='/404/' replace/>}/>
+ <Route path='/404' element={<ErrorPage/>}/>
+ <Route path='/error-page' element={<Navigate to='/404' replace/>}/>
  <Route path='*' element={<ErrorPage/>}/>
       </Routes>
 

@@ -7,7 +7,7 @@ export const homeElevatroContent=[
         title:"Signature 1101",
         no:"1101",
         subText:"",
-        link:'/products/signature-traction-1101/',
+        link:'/products/signature-traction-1101',
 
         img:images?.signatureImg,
         alt:"Signature 1101 gearless traction home elevator",
@@ -22,15 +22,15 @@ export const homeElevatroContent=[
         options:[
             {
                 option:'Rope',
-                link:'/products/prestige-mrl-rope-elevator-1110/'
+                link:'/products/prestige-mrl-rope-elevator-1110'
             },
             {
                 option:'Flat belt',
-                link:'/products/prestige-mrl-flat-belt-elevator-1110/'
+                link:'/products/prestige-mrl-flat-belt-elevator-1110'
             },
             {
                 option:'Grooved belt',
-                link:'/products/prestige-mrl-grooved-belt-elevator-1110/'
+                link:'/products/prestige-mrl-grooved-belt-elevator-1110'
             },
           
         ],
@@ -46,7 +46,7 @@ export const homeElevatroContent=[
         title:"Ground 1506",
         subText:"",
         no:"1506",
-        link:'/products/ground-hydraulic-elevator-1506/',
+        link:'/products/ground-hydraulic-elevator-1506',
         img:images?.groundImg,
         alt: "Ground 1506 hydraulic elevator for low-rise homes",
 
@@ -57,7 +57,7 @@ export const homeElevatroContent=[
         title:"Panorama + Circular 1805",
         subText:"",
         no:"1805",
-        link:'/products/panorama-circular-elevator-1805/',
+        link:'/products/panorama-circular-elevator-1805',
             img:images?.panoramaImg,
             alt: "Panorama 1805 360° panoramic circular glass elevator",
 
@@ -68,7 +68,7 @@ export const homeElevatroContent=[
         title:"Compact 1805",
         subText:"",
         no:"1805",
-        link:'/products/compact-360-panoramic-circular-elevator-1805/',
+        link:'/products/compact-360-panoramic-circular-elevator-1805',
          img:images?.compactImg,
       alt: "Compact 1805 360° panoramic elevator for small spaces",
 
@@ -83,15 +83,15 @@ export const homeElevatroContent=[
          options:[
             {
                 option:'TRACTION',
-                link:'/products/signature-traction-1101/'
+                link:'/products/signature-traction-1101'
             },
             {
                 option:'HYDRAULIC',
-                link:'/products/ground-hydraulic-elevator-1506/'
+                link:'/products/ground-hydraulic-elevator-1506'
             },
             {
                 option:'PANORAMIC',
-                link:'/products/panorama-circular-elevator-1805/'
+                link:'/products/panorama-circular-elevator-1805'
             },
           
         ]

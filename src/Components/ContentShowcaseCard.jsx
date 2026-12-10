@@ -71,7 +71,7 @@ const ContentShowcaseCard = ({
                         ? exploreLink
                         : item.slug.startsWith("/")
                           ? item.slug
-                          : `/products/${item.slug}/`
+                          : `/products/${item.slug}`
                     }
                     className="
                       inline-flex min-h-7 items-center

@@ -39,11 +39,11 @@ const BlogDetails = () => {
         : "NON-TECHNICAL";
 
     const categoryPath = blog?.category === "it"
-        ? "/blogs/technical/"
-        : "/blogs/non-technical/";
+        ? "/blogs/technical"
+        : "/blogs/non-technical";
 
     if (!blog) {
-        return <Navigate to="/blogs/" replace />;
+        return <Navigate to="/blogs" replace />;
     }
 
     const contactDetails = {
@@ -142,7 +142,7 @@ const BlogDetails = () => {
                 </div>
             </div>
 
-            <ContactCTASection onClick={() => navigate("/products/")} contact={contactDetails}  />
+            <ContactCTASection onClick={() => navigate("/products")} contact={contactDetails}  />
         </main>
     )
 }

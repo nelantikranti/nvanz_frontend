@@ -15,7 +15,7 @@ const PrivacyPolicy = () => {
 
        <link
     rel="canonical"
-    href="https://nvanzelevators.com/privacy-policy/"
+    href="https://nvanzelevators.com/privacy-policy"
   />
 
    <meta
@@ -30,7 +30,7 @@ const PrivacyPolicy = () => {
   <meta property="og:site_name" content="NVANZ Elevators"/>
 <meta property="og:title" content="Privacy Policy | How NVANZ Elevators Protects Your Data"/>
 <meta property="og:description" content="Read how NVANZ Elevators collects, uses and protects your personal information. We never sell your data."/>
-<meta property="og:url" content="https://nvanzelevators.com/privacy-policy/"/>
+<meta property="og:url" content="https://nvanzelevators.com/privacy-policy"/>
 <meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
 <meta property="og:image:alt" content="NVANZ Elevators logo on a premium dark background"/>
 <meta property="og:locale" content="en_IN"/>
@@ -51,8 +51,8 @@ Twitter Card */}
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nvanzelevators.com/privacy-policy/#webpage",
-      "url": "https://nvanzelevators.com/privacy-policy/",
+      "@id": "https://nvanzelevators.com/privacy-policy#webpage",
+      "url": "https://nvanzelevators.com/privacy-policy",
       "name": "Privacy Policy | NVANZ Elevators",
       "inLanguage": "en-IN",
       "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
@@ -63,7 +63,7 @@ Twitter Card */}
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nvanzelevators.com/privacy-policy/" }
+        { "@type": "ListItem", "position": 2, "name": "Privacy Policy", "item": "https://nvanzelevators.com/privacy-policy" }
       ]
     },
     {
@@ -74,7 +74,7 @@ Twitter Card */}
       "logo": "https://nvanzelevators.com/assets/nvanz-elevators-logo.png",
       "email": "info@nvanzelevators.com",
       "telephone": "+918978039911",
-      "privacyPolicy": "https://nvanzelevators.com/privacy-policy/",
+      "privacyPolicy": "https://nvanzelevators.com/privacy-policy",
       "sameAs": [
         "https://www.instagram.com/nvanzelevators",
         "https://www.linkedin.com/company/nvanz-elevators/",

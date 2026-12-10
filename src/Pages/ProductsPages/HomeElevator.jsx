@@ -23,7 +23,7 @@ const HomeElevator=()=>{
 
   <link
     rel="canonical"
-    href="https://nvanzelevators.com/home-elevator-products/"
+    href="https://nvanzelevators.com/home-elevator-products"
   />
 
   <meta
@@ -46,7 +46,7 @@ const HomeElevator=()=>{
     content="Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs."
   />
 
-  <meta property="og:url" content="https://nvanzelevators.com/home-elevator-products/" />
+  <meta property="og:url" content="https://nvanzelevators.com/home-elevator-products" />
 
   <meta
     property="og:image"
@@ -86,8 +86,8 @@ const HomeElevator=()=>{
        {
   "@context": "https://schema.org",
   "@type": "CollectionPage",
-  "@id": "https://nvanzelevators.com/home-elevator-products/#webpage",
-  "url": "https://nvanzelevators.com/home-elevator-products/",
+  "@id": "https://nvanzelevators.com/home-elevator-products#webpage",
+  "url": "https://nvanzelevators.com/home-elevator-products",
   "name": "Home Elevator Models & Types in India | NVANZ",
   "description": "Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs.",
   "isPartOf": {
@@ -106,25 +106,25 @@ const HomeElevator=()=>{
         "@type": "ListItem",
         "position": 1,
         "name": "Signature 1101",
-        "url": "https://nvanzelevators.com/products/signature-traction-1101/"
+        "url": "https://nvanzelevators.com/products/signature-traction-1101"
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Prestige MRL Rope Home Elevator 1110",
-        "url": "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110/"
+        "url": "https://nvanzelevators.com/products/prestige-mrl-rope-elevator-1110"
       },
       {
         "@type": "ListItem",
         "position": 3,
         "name": "Prestige MRL Flat Belt Home Elevator 1110",
-        "url": "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110/"
+        "url": "https://nvanzelevators.com/products/prestige-mrl-flat-belt-elevator-1110"
       },
       {
         "@type": "ListItem",
         "position": 4,
         "name": "Panorama Circular Elevator 1805",
-        "url": "https://nvanzelevators.com/products/panorama-circular-elevator-1805/"
+        "url": "https://nvanzelevators.com/products/panorama-circular-elevator-1805"
       }
     ]
   }
@@ -149,7 +149,7 @@ const HomeElevator=()=>{
       "@type": "ListItem",
       "position": 2,
       "name": "Products",
-      "item": "https://nvanzelevators.com/products/"
+      "item": "https://nvanzelevators.com/products"
     }
   ]
 }

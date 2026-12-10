@@ -45,28 +45,28 @@ const aboutUsContent={
             subHeading:"Pneumatic Home Elevator",
             description:"A compact and stylish pneumatic home elevator that makes it easy to move between floors. Its design suits many home layouts, and our team helps you choose the right fit for your space.",
             belowText:"Explore Pneumatic Elevators",
-            link:'/products/panorama-circular-elevator-1805/'
+            link:'/products/panorama-circular-elevator-1805'
         },
         {
             heading:"GROUND (1506)",
             subHeading:"Hydraulic Elevator",
             description:"A smooth and reliable hydraulic elevator for homes and low-rise buildings. We guide you based on your building design and usage.",
             belowText:"Explore Hydraulic Elevators ",
-            link:'/products/ground-hydraulic-elevator-1506/'
+            link:'/products/ground-hydraulic-elevator-1506'
         },
         {
             heading:"PRESTIGE (1110)",
             subHeading:"MRL Elevator",
             description:"A Machine-Room-Less (MRL) elevator that saves space by removing the need for a separate machine room. It is a smart choice for a modern residential project.",
             belowText:"Explore MRL Elevators",
-            link:'/products/prestige-mrl-rope-elevator-1110/'
+            link:'/products/prestige-mrl-rope-elevator-1110'
         },
         {
             heading:"SIGNATURE (1101)",
             subHeading:"Traction Elevator",
             description:"A motor-driven traction elevator designed for residential and multi-storey buildings, built for comfort, safety and long-term use.",
             belowText:"Explore Traction Elevators",
-            link:'/products/signature-traction-1101/'
+            link:'/products/signature-traction-1101'
         },
     ],
     belowDescription:"Not sure which elevator is right for your home? Talk to our team and book a free site visit for honest advice.",

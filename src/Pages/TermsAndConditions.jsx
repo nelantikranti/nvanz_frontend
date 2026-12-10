@@ -16,7 +16,7 @@ const TermsAndConditions = ()=>{
       />
         <link
     rel="canonical"
-    href="https://nvanzelevators.com/terms-and-conditions/"
+    href="https://nvanzelevators.com/terms-and-conditions"
   />
 
    <meta
@@ -30,7 +30,7 @@ const TermsAndConditions = ()=>{
 <meta property="og:site_name" content="NVANZ Elevators"/>
 <meta property="og:title" content="Terms & Conditions: Quotes, Warranty | NVANZ Elevators"/>
 <meta property="og:description" content="Read NVANZ Elevators terms for website use, quotations, payments, installation and warranty."/>
-<meta property="og:url" content="https://nvanzelevators.com/terms-and-conditions/"/>
+<meta property="og:url" content="https://nvanzelevators.com/terms-and-conditions"/>
 <meta property="og:image" content="https://nvanzelevators.com/assets/product-page-banner-img.webp"/>
 <meta property="og:image:alt" content="NVANZ Elevators - modern home elevators"/>
 <meta property="og:locale" content="en_IN"/>
@@ -51,8 +51,8 @@ const TermsAndConditions = ()=>{
   "@graph": [
     {
       "@type": "WebPage",
-      "@id": "https://nvanzelevators.com/terms-and-conditions/#webpage",
-      "url": "https://nvanzelevators.com/terms-and-conditions/",
+      "@id": "https://nvanzelevators.com/terms-and-conditions#webpage",
+      "url": "https://nvanzelevators.com/terms-and-conditions",
       "name": "Terms & Conditions | NVANZ Elevators",
       "inLanguage": "en-IN",
       "isPartOf": { "@id": "https://nvanzelevators.com/#website" },
@@ -63,7 +63,7 @@ const TermsAndConditions = ()=>{
       "@type": "BreadcrumbList",
       "itemListElement": [
         { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://nvanzelevators.com/" },
-        { "@type": "ListItem", "position": 2, "name": "Terms & Conditions", "item": "https://nvanzelevators.com/terms-and-conditions/" }
+        { "@type": "ListItem", "position": 2, "name": "Terms & Conditions", "item": "https://nvanzelevators.com/terms-and-conditions" }
       ]
     }
   ]
