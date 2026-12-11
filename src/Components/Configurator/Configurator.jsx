@@ -10,6 +10,7 @@ import ElevatorDxfDiagram from "./ElevatorDxfDiagram";
 
 import { calculateScaleFactor } from "@react-three/drei";
 import { calculateElevatorLayout } from "../elevatorCalculation";
+import Elevator3D from "./MRLElevator3D";
 
 
 
@@ -46,7 +47,7 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
       <div className="flex flex-col gap-[10px] lg:flex-row">
 
                 <div className="flex-1 bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[15px] border-[1px] border-[#E9A60F59] rounded-[20px]">
-<p className="text-[28px] font-bebas font-bold text-[#E9A60F] ">FLOOR COUNT</p>
+{/* <p className="text-[28px] font-bebas font-bold text-[#E9A60F] ">FLOOR COUNT</p>
 
 <div className="flex flex-col gap-[10px]">
 {FLOORS.map((floor, index) => (
@@ -85,8 +86,9 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
   </button>
 ))}
    
-</div>
+</div> */}
 
+<Elevator3D/>
                 </div>
 
              {/* <ShaftElevation
