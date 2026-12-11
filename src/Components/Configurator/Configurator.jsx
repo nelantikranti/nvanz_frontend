@@ -6,6 +6,13 @@ import { DEFAULT_SIZE, FLOORS } from "../../Content/liftConfig";
 
 import CabinShaftSize from "./CabinShaftSize";
 
+import ElevatorDxfDiagram from "./ElevatorDxfDiagram";
+
+import { calculateScaleFactor } from "@react-three/drei";
+import { calculateElevatorLayout } from "../elevatorCalculation";
+
+
+
 const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
   const [activeFloor, setActiveFloor] = useState(
     initialConfiguration?.activeFloor ?? 1
@@ -13,6 +20,14 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
   const [size, setSize] = useState(
     () => initialConfiguration?.size ?? DEFAULT_SIZE
   );
+
+
+    const layout = calculateElevatorLayout({
+    shaftWidth: size.breadth,
+    shaftDepth: size.length,
+    leftBracket: 160,
+    rightBracket: 160,
+  });
 
   const handleSizeChange = useCallback(
     (key, value) => setSize((prev) => ({ ...prev, [key]: value })),
@@ -74,7 +89,7 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
 
                 </div>
 
-             <ShaftElevation
+             {/* <ShaftElevation
           stops={stops}
           floorHeight={size.floorHeight}
           pit={size.pit}
@@ -83,13 +98,21 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
           currentFloor={0}
         />
 
-        {/* CABIN PLAN */}
+       
         <CabinPlan
           breadth={size.breadth}
           length={size.length}
           capacity={size.capacity}
           persons={persons}
-        />
+        /> */}
+
+        <ElevatorDxfDiagram  breadth={size.breadth}
+  length={size.length}
+  bracketLeft={160}
+  bracketRight={160}
+  backGap={365}
+  frontGap={120}
+  layout={layout}/>
               
  <CabinShaftSize size={size} stops={stops} onChange={handleSizeChange} />
       </div>
