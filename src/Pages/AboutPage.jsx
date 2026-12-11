@@ -229,7 +229,7 @@ const AboutPage=()=>{
             <AboutUsSection6/>
             <AboutUsSection7/>
             {/* <AboutUsSection8/> */}
-            <ContactCTASection contact={aboutUsContent?.section8} onClick={() => navigate('/contact-us/')} onClick2={() => {
+            <ContactCTASection contact={aboutUsContent?.section8} onClick={() => navigate('/contact-us')} onClick2={() => {
         window.location.href = `tel:${aboutUsContent?.section8?.phno}`;
     }} />
            
