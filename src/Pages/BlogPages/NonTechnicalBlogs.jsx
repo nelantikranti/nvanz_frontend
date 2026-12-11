@@ -21,11 +21,6 @@ const NonTechnicalBlogs=()=>{
                     content="Read NVANZ blogs on home elevator benefits, safety, maintenance and design ideas to help you plan a comfortable, modern home."
                   />
                 
-                  <link
-                    rel="canonical"
-                    href="https://nvanzelevators.com/blogs/non-technical"
-                  />
-                
                   <meta
                     name="robots"
                     content="index, follow, max-image-preview:large"

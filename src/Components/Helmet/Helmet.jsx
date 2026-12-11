@@ -154,8 +154,6 @@ const SEO = ({ product, type = "product" }) => {
           .join(", ")}
       />
 
-      <link rel="canonical" href={pageUrl} />
-
       <meta
         name="robots"
         content={seo.robots || "index, follow"}

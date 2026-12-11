@@ -163,11 +163,6 @@ const DigitalStudioPage = () => {
           name="description"
           content="Design your elevator cabin, choose premium finishes, and configure its size and floor requirements with the NVANZ Design Studio."
         />
-        <link
-          rel="canonical"
-          href="https://nvanzelevators.com/design-studio"
-        />
-
          <meta
     name="robots"
     content="index, follow, max-image-preview:large"

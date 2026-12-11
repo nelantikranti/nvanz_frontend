@@ -13,11 +13,6 @@ const PrivacyPolicy = () => {
         content=" Read how NVANZ Elevators collects, uses and protects your personal information when you visit our website or enquire about our elevators."
       />
 
-       <link
-    rel="canonical"
-    href="https://nvanzelevators.com/privacy-policy"
-  />
-
    <meta
     name="robots"
     content="index, follow, max-image-preview:large"

@@ -75,11 +75,6 @@ const AboutPage=()=>{
             content="Discover NVANZ Elevators, a home elevator manufacturer in India offering premium hydraulic, traction, MRL and panoramic lifts for modern homes."
           />
         
-          <link
-            rel="canonical"
-            href="https://nvanzelevators.com/about-us"
-          />
-        
           <meta
             name="robots"
             content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"

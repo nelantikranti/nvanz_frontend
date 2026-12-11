@@ -20,11 +20,6 @@ const TechnicalBlogs=()=>{
                             content="Explore technical elevator blogs by NVANZ Elevators. Learn about hydraulic lifts, flat belt technology, elevator systems, engineering and maintenance."
                           />
                         
-                          <link
-                            rel="canonical"
-                            href="https://nvanzelevators.com/blogs/technical"
-                          />
-                        
                           <meta
                             name="robots"
                             content="index, follow, max-image-preview:large"

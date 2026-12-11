@@ -75,11 +75,6 @@ const Home=()=>{
     content="Explore premium NVANZ home elevators: hydraulic, traction, MRL and panoramic lifts built for comfort, safety and modern living."
   />
 
-  <link
-    rel="canonical"
-    href="https://nvanzelevators.com/"
-  />
-
   <meta
     name="robots"
     content="index, follow, max-image-preview:large"

@@ -21,11 +21,6 @@ const HomeElevator=()=>{
     content="Explore NVANZ home elevators featuring premium residential lift models, advanced technology and elegant designs. Find the right elevator for your home. "
   />
 
-  <link
-    rel="canonical"
-    href="https://nvanzelevators.com/home-elevator-products"
-  />
-
   <meta
     name="robots"
     content="index, follow, max-image-preview:large"

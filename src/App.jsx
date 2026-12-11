@@ -61,11 +61,10 @@ function App() {
     <div className="relative min-h-screen">
 
       <ScrollToLocation />
-
-<CanonicalURL/>
+      <CanonicalURL />
       <NavBar />
 
-      <Suspense
+      {/* <Suspense
         fallback={
           <main className="flex min-h-[40vh] items-center justify-center bg-[#141210]">
             <span
@@ -74,7 +73,7 @@ function App() {
             />
           </main>
         }
-      >
+      > */}
         <Routes>
 
           <Route
@@ -151,7 +150,7 @@ function App() {
           <Route path="*" element={<ErrorPage />} />
 
         </Routes>
-      </Suspense>
+      {/* </Suspense> */}
 
       <Footer />
 

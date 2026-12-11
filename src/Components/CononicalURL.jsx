@@ -1,23 +1,53 @@
-
-import { Helmet } from "react-helmet-async";
+import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+
+const INDEXABLE_ROUTES = [
+  /^\/$/,
+  /^\/about-us\/?$/,
+  /^\/design-studio\/?$/,
+  /^\/commercial-elevator-products\/?$/,
+  /^\/products\/?$/,
+  /^\/products\/[^/]+\/?$/,
+  /^\/home-elevator-products\/?$/,
+  /^\/blogs\/?$/,
+  /^\/blogs\/technical\/?$/,
+  /^\/blogs\/non-technical\/?$/,
+  /^\/blog\/[^/]+\/?$/,
+  /^\/contact-us\/?$/,
+  /^\/privacy-policy\/?$/,
+  /^\/terms-and-conditions\/?$/,
+];
 
 function CanonicalURL() {
   const { pathname } = useLocation();
 
-  const cleanPath =
-    pathname === "/"
-      ? "/"
-      : pathname.replace(/\/+$/, "");
+  useEffect(() => {
+    const canonicalLinks = document.querySelectorAll('link[rel="canonical"]');
+    const cleanPath = pathname === "/" ? "/" : pathname.replace(/\/+$/, "");
+    const isIndexable = INDEXABLE_ROUTES.some((route) => route.test(cleanPath));
 
-  const canonicalURL =
-    `https://nvanzelevators.com${cleanPath}`;
+    if (!isIndexable) {
+      canonicalLinks.forEach((link) => link.remove());
+      return;
+    }
 
-  return (
-    <Helmet prioritizeSeoTags>
-      <link rel="canonical" href={canonicalURL} />
-    </Helmet>
-  );
+    const canonicalURL = `https://nvanzelevators.com${cleanPath}`;
+    let canonicalLink = canonicalLinks[0] || null;
+
+    if (!canonicalLink) {
+      canonicalLink = document.createElement("link");
+      canonicalLink.setAttribute("rel", "canonical");
+      document.head.appendChild(canonicalLink);
+    }
+
+    canonicalLink.setAttribute("href", canonicalURL);
+
+    canonicalLinks.forEach((link, index) => {
+      if (index > 0) link.remove();
+    });
+  }, [pathname]);
+
+  return null;
 }
 
 export default CanonicalURL;

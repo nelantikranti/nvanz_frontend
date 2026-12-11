@@ -17,11 +17,6 @@ const CommercialPage=()=>{
             content="Explore NVANZ commercial elevators for offices, apartments, hotels and hospitals.Reliable passenger and goods lifts for modern buildings."
           />
         
-          <link
-            rel="canonical"
-            href="https://nvanzelevators.com/commercial-elevator-products"
-          />
-        
           <meta
             name="robots"
             content="index, follow, max-image-preview:large"

@@ -19,11 +19,6 @@ const Blogs=()=>{
                     content="Explore expert home elevator blogs, maintenance tips, elevator technologies, safety guides and buying advice from the NVANZ Elevators team."
                   />
                 
-                  <link
-                    rel="canonical"
-                    href="https://nvanzelevators.com/blogs"
-                  />
-                
                   <meta
                     name="robots"
                     content="index, follow, max-image-preview:large"

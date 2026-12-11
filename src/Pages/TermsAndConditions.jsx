@@ -14,11 +14,6 @@ const TermsAndConditions = ()=>{
         name="description"
         content="Read the terms and conditions for using the NVANZ Elevators website and our elevator products, installation and service offerings."
       />
-        <link
-    rel="canonical"
-    href="https://nvanzelevators.com/terms-and-conditions"
-  />
-
    <meta
     name="robots"
     content="index, follow, max-image-preview:large"

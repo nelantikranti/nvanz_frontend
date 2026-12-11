@@ -81,11 +81,6 @@ const ContactUs=()=>{
             content="Contact NVANZ Elevators for home elevator enquiries, product details and installation help. Talk to our team about your requirements."
           />
         
-          <link
-            rel="canonical"
-            href="https://nvanzelevators.com/contact-us"
-          />
-        
           <meta
             name="robots"
             content="index, follow, max-image-preview:large"
