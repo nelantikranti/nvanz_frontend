@@ -28,30 +28,30 @@ const SEO = ({ product, type = "product" }) => {
   // PRODUCT SCHEMA
   // -----------------------------
 
-  const productSchema = !isBlog
-    ? {
-        "@context": "https://schema.org",
-        "@type": "Product",
-        "@id": `${pageUrl}#product`,
-        name: schema.productName,
-        description: schema.description,
+  // const productSchema = !isBlog
+  //   ? {
+  //       "@context": "https://schema.org",
+  //       "@type": "Product",
+  //       "@id": `${pageUrl}#product`,
+  //       name: schema.productName,
+  //       description: schema.description,
 
-        brand: {
-          "@type": "Brand",
-          name: schema.brand || "NVANZ Elevators"
-        },
+  //       brand: {
+  //         "@type": "Brand",
+  //         name: schema.brand || "NVANZ Elevators"
+  //       },
 
-        manufacturer: {
-          "@type": "Organization",
-          name: schema.brand || "NVANZ Elevators"
-        },
+  //       manufacturer: {
+  //         "@type": "Organization",
+  //         name: schema.brand || "NVANZ Elevators"
+  //       },
 
-        category: schema.category,
-        ...(schema.model ? { model: schema.model } : {}),
-        url: pageUrl,
-        image: pageImage ? [pageImage] : []
-      }
-    : null;
+  //       category: schema.category,
+  //       ...(schema.model ? { model: schema.model } : {}),
+  //       url: pageUrl,
+  //       image: pageImage ? [pageImage] : []
+  //     }
+  //   : null;
 
   // -----------------------------
   // BLOG POSTING SCHEMA
@@ -253,7 +253,7 @@ const SEO = ({ product, type = "product" }) => {
 
       {/* PRODUCT: ONLY PRODUCT + BREADCRUMB */}
 
-      {!isBlog && (
+      {/* {!isBlog && (
         <>
           <script type="application/ld+json">
             {safeJsonLd(productSchema)}
@@ -263,7 +263,7 @@ const SEO = ({ product, type = "product" }) => {
             {safeJsonLd(breadcrumbSchema)}
           </script>
         </>
-      )}
+      )} */}
     </Helmet>
   );
 };
