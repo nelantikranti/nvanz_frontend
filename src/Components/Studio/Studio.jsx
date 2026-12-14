@@ -226,7 +226,7 @@ useEffect(() => {
         {colors.map((color, index) => (
           <div
             key={index}
-            className="bg-[#00000059] border-[2px] border-[#E9A60F80] rounded-full flex items-center gap-[5px] p-[5px] w-[250px]"
+            className="bg-[#00000059] border-[2px] border-[#E9A60F80] rounded-full flex items-center gap-[5px] p-[5px] w-[230px]"
           >
             <div
               style={{ backgroundColor: color.color }}

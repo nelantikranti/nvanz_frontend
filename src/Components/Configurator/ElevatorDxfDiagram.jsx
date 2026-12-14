@@ -11,31 +11,44 @@ import "./ElevatorDxfDiagram.css";
 
 /* =====================================================================
    DIAGRAM REGISTRY
-   To add a new diagram: copy one entry, change the key, url and the
-   numbers measured from that DXF. Then use <ElevatorDxfDiagram diagram="yourKey" />
-   ===================================================================== */
-export const DIAGRAMS = {
-  default: {
-    url: "/cad/elevator-shaft.dxf",
-    // numbers measured from the DXF
-    car: { left: 6186, right: 7232, bottom: 5634, top: 7241 },
-    shaft: { innerLeft: 6031, innerRight: 7387, outerRight: 7454, bottom: 5362, top: 7602 },
-    small: 400, // parts smaller than this move as a whole
-    // size of the drawing at its original state
-    drawing: DRAWING,
-  },
 
-  // Example for a future diagram (fill with the numbers of that DXF):
-  // second: {
-  //   url: "/cad/elevator-shaft-2.dxf",
-  //   car: { left: 0, right: 0, bottom: 0, top: 0 },
-  //   shaft: { innerLeft: 0, innerRight: 0, outerRight: 0, bottom: 0, top: 0 },
-  //   small: 400,
-  //   drawing: {
-  //     shaftWidth: 0, shaftDepth: 0, carWidth: 0, carDepth: 0,
-  //     leftBracket: 160, rightBracket: 160, backGap: 365, frontGap: 120,
-  //   },
-  // },
+   Two kinds of entries:
+
+   1) RESIZABLE  (has car + shaft + drawing numbers)
+      The cabin and shaft are re-drawn live from the breadth / length /
+      bracket / gap props, and live dimension lines are shown.
+
+   2) AS-IS      (only a url)
+      The DXF is drawn exactly as it is in the file. No stretching,
+      nothing hidden. Use this for any new diagram you just want to show.
+      Optional: hide: ["MTEXT", "DIMENSION", ...] to hide entity types.
+
+   To add a diagram: put the .dxf in public/cad/ and add an entry here.
+   Then use <ElevatorDxfDiagram diagram="yourKey" />
+   ===================================================================== */
+/* Measured numbers for the traction drawing (/cad/traction.dxf).
+   Because these exist, the cabin/shaft of this drawing follow the sliders. */
+const TRACTION_DIAGRAM = {
+  url: "/cad/traction.dxf",
+  car: { left: 6186, right: 7232, bottom: 5634, top: 7241 },
+  shaft: { innerLeft: 6031, innerRight: 7387, outerRight: 7454, bottom: 5362, top: 7602 },
+  small: 400, // parts smaller than this move as a whole
+  drawing: DRAWING,
+};
+
+export const DIAGRAMS = {
+  default: TRACTION_DIAGRAM, // fallback for unknown keys
+
+  // RESIZABLE: follows the sliders
+  traction: TRACTION_DIAGRAM,
+  panorama: TRACTION_DIAGRAM, // no panorama DXF yet: reuses the traction drawing
+
+  // AS-IS: drawn exactly like the file (no measured numbers yet).
+  // To make one of these follow the sliders, add car / shaft / small / drawing
+  // measured from that DXF, like TRACTION_DIAGRAM above.
+  mrl: { url: "/cad/mrl-diagram.dxf" },
+  hydraulic: { url: "/cad/hydralic-diagram.dxf" }, // spelled as in your file name
+  circular: { url: "/cad/circular.dxf" },
 };
 
 /* ---------- layout calculation (uses the selected diagram's own numbers) ---------- */
@@ -200,6 +213,18 @@ function Entity({ entity, layers, blocks, inherited = "#ffffff", depth = 0 }) {
         </g>
       );
     }
+    case "DIMENSION": {
+      // A DIMENSION is drawn from its own block (already in world coordinates)
+      const block = blocks[entity.block];
+      if (!block?.entities || depth > 5) return null;
+      return (
+        <g>
+          {block.entities.map((child, i) => (
+            <Entity key={i} entity={child} layers={layers} blocks={blocks} inherited={stroke} depth={depth + 1} />
+          ))}
+        </g>
+      );
+    }
     default:
       return null;
   }
@@ -254,6 +279,17 @@ export default function ElevatorDxfDiagram({
   // Unknown key -> fall back to the default diagram
   const cfg = DIAGRAMS[diagram] || DIAGRAMS.default;
 
+  // Tell the developer when a type points to a diagram key that is not registered
+  useEffect(() => {
+    if (!DIAGRAMS[diagram]) {
+      console.warn(`ElevatorDxfDiagram: unknown diagram "${diagram}", using default.`);
+    }
+  }, [diagram]);
+
+  // Only diagrams with measured car/shaft numbers get the live resizing.
+  // Everything else is drawn exactly as it is in the DXF file.
+  const dynamic = Boolean(cfg.car && cfg.shaft && cfg.drawing);
+
   const [drawing, setDrawing] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -289,6 +325,20 @@ export default function ElevatorDxfDiagram({
     const layers = drawing.tables?.layer?.layers || {};
     const blocks = drawing.blocks || {};
 
+    // Entity types to hide. Resizable diagrams keep the old behaviour
+    // (we draw live dimensions instead); as-is diagrams show everything
+    // unless the registry entry sets `hide`.
+    const hide = cfg.hide || (dynamic ? ["INSERT", "TEXT", "MTEXT", "DIMENSION"] : []);
+    const visible = drawing.entities.filter((e) => !hide.includes(e.type));
+
+    /* ---- AS-IS: no transform at all ---- */
+    if (!dynamic) {
+      const b = getDxfBounds(visible, blocks);
+      if (!b) return null;
+      return { layers, blocks, items: visible, g: null, layout: null, view: b, fs: 0 };
+    }
+
+    /* ---- RESIZABLE (MRL etc.): same as before ---- */
     const W = Number(breadth) > 0 ? Number(breadth) : cfg.drawing.shaftWidth;
     const L = Number(length) > 0 ? Number(length) : cfg.drawing.shaftDepth;
 
@@ -302,11 +352,7 @@ export default function ElevatorDxfDiagram({
     });
     const g = buildGeometry(cfg, layout);
 
-    // Remove: PDF page-border INSERTs, and the old static dimension text
-    // (we draw live dimensions instead)
-    const items = drawing.entities
-      .filter((e) => !["INSERT", "TEXT", "MTEXT", "DIMENSION"].includes(e.type))
-      .map((e) => transformEntity(e, g, cfg.small));
+    const items = visible.map((e) => transformEntity(e, g, cfg.small));
 
     const b = getDxfBounds(items, blocks);
     if (!b) return null;
@@ -322,7 +368,7 @@ export default function ElevatorDxfDiagram({
     view.height = view.maxY - view.minY;
 
     return { layers, blocks, items, g, layout, view, fs };
-  }, [drawing, cfg, breadth, length, bracketLeft, bracketRight, backGap, frontGap]);
+  }, [drawing, cfg, dynamic, breadth, length, bracketLeft, bracketRight, backGap, frontGap]);
 
   if (loading) return <div className="dxf-message">Loading CAD drawing...</div>;
   if (error) return <div className="dxf-message dxf-error">{error}</div>;
@@ -348,37 +394,49 @@ export default function ElevatorDxfDiagram({
               <Entity key={i} entity={entity} layers={layers} blocks={blocks} />
             ))}
 
-            {/* Live dimensions */}
-            <DimLine
-              x1={g.carL} y1={g.shaftT + 150} x2={g.carR} y2={g.shaftT + 150}
-              label={`CABIN WIDTH ${Math.round(layout.cabinWidth)}`} fs={fs} color={GOLD}
-            />
-            <DimLine
-              x1={SHAFT.innerLeft} y1={g.shaftT + 400} x2={g.shaftR} y2={g.shaftT + 400}
-              label={`SHAFT WIDTH ${Math.round(g.shaftR - SHAFT.innerLeft)}`} fs={fs}
-            />
-            <DimLine
-              x1={g.wallOuterR + 150} y1={g.carB} x2={g.wallOuterR + 150} y2={g.carT}
-              label={`CABIN DEPTH ${Math.round(layout.cabinDepth)}`} fs={fs} color={GOLD} vertical
-            />
-            <DimLine
-              x1={g.wallOuterR + 400} y1={SHAFT.bottom} x2={g.wallOuterR + 400} y2={g.shaftT}
-              label={`SHAFT DEPTH ${Math.round(g.shaftT - SHAFT.bottom)}`} fs={fs} vertical
-            />
+            {/* Live dimensions (resizable diagrams only) */}
+            {dynamic && (
+              <>
+                <DimLine
+                  x1={g.carL} y1={g.shaftT + 150} x2={g.carR} y2={g.shaftT + 150}
+                  label={`CABIN WIDTH ${Math.round(layout.cabinWidth)}`} fs={fs} color={GOLD}
+                />
+                <DimLine
+                  x1={SHAFT.innerLeft} y1={g.shaftT + 400} x2={g.shaftR} y2={g.shaftT + 400}
+                  label={`SHAFT WIDTH ${Math.round(g.shaftR - SHAFT.innerLeft)}`} fs={fs}
+                />
+                <DimLine
+                  x1={g.wallOuterR + 150} y1={g.carB} x2={g.wallOuterR + 150} y2={g.carT}
+                  label={`CABIN DEPTH ${Math.round(layout.cabinDepth)}`} fs={fs} color={GOLD} vertical
+                />
+                <DimLine
+                  x1={g.wallOuterR + 400} y1={SHAFT.bottom} x2={g.wallOuterR + 400} y2={g.shaftT}
+                  label={`SHAFT DEPTH ${Math.round(g.shaftT - SHAFT.bottom)}`} fs={fs} vertical
+                />
+              </>
+            )}
           </g>
         </svg>
       </div>
 
-      <div className="dxf-info text-white">
-        <div><span>Shaft Width</span><strong>{Math.round(g.shaftR - SHAFT.innerLeft)} mm</strong></div>
-        <div><span>Shaft Depth</span><strong>{Math.round(g.shaftT - SHAFT.bottom)} mm</strong></div>
-        <div><span>Cabin Width</span><strong>{Math.round(layout.cabinWidth)} mm</strong></div>
-        <div><span>Cabin Depth</span><strong>{Math.round(layout.cabinDepth)} mm</strong></div>
-        <div><span>Left to Cabin</span><strong>{bracketLeft} mm</strong></div>
-        <div><span>Right to Cabin</span><strong>{bracketRight} mm</strong></div>
-        <div><span>Back to Cabin</span><strong>{backGap} mm</strong></div>
-        <div><span>Front to Cabin</span><strong>{frontGap} mm</strong></div>
-      </div>
+      {/* {!dynamic && (
+        <p className="mt-[10px] text-center font-inter text-[12px] text-[#A79F90]">
+          This drawing is shown as designed. The size sliders do not change it.
+        </p>
+      )} */}
+
+      {dynamic && (
+        <div className="dxf-info text-white">
+          <div><span>Shaft Width</span><strong>{Math.round(g.shaftR - SHAFT.innerLeft)} mm</strong></div>
+          <div><span>Shaft Depth</span><strong>{Math.round(g.shaftT - SHAFT.bottom)} mm</strong></div>
+          <div><span>Cabin Width</span><strong>{Math.round(layout.cabinWidth)} mm</strong></div>
+          <div><span>Cabin Depth</span><strong>{Math.round(layout.cabinDepth)} mm</strong></div>
+          <div><span>Left to Cabin</span><strong>{bracketLeft} mm</strong></div>
+          <div><span>Right to Cabin</span><strong>{bracketRight} mm</strong></div>
+          <div><span>Back to Cabin</span><strong>{backGap} mm</strong></div>
+          <div><span>Front to Cabin</span><strong>{frontGap} mm</strong></div>
+        </div>
+      )}
     </div>
   );
 }
