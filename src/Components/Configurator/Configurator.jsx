@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { DEFAULT_SIZE, FLOORS } from "../../Content/liftConfig";
 import { ELEVATOR_TYPES, DEFAULT_ELEVATOR_TYPE } from "../../Content/elevatorTypes";
 import CabinShaftSize from "./CabinShaftSize";
@@ -12,6 +12,31 @@ const MIN_FLOORS = 1;
 const MAX_FLOORS = 30; // largest value allowed in "Other"
 const clampFloors = (n) => Math.min(MAX_FLOORS, Math.max(MIN_FLOORS, n));
 
+// Index of the FLOORS entry with the closest stop count. Parts of the app
+// (download / summary) still read FLOORS[activeFloor], so this keeps that index
+// in step with the dropdown and never points outside the list.
+const floorIndexFor = (stops) => {
+  if (!Array.isArray(FLOORS) || FLOORS.length === 0) return 0;
+  let best = 0;
+  let bestDiff = Infinity;
+  FLOORS.forEach((f, i) => {
+    const diff = Math.abs((f?.stops ?? 0) - stops);
+    if (diff < bestDiff) {
+      bestDiff = diff;
+      best = i;
+    }
+  });
+  return best;
+};
+
+// Floor entry in the same shape as FLOORS ({ floor, stops, to }).
+// Values that are not in FLOORS (G+4, G+7 ...) are built on the fly.
+const buildFloorInfo = (n) => {
+  const stops = n + 1;
+  const match = Array.isArray(FLOORS) ? FLOORS.find((f) => f?.stops === stops) : null;
+  return { ...(match ?? {}), floor: `G+${n}`, stops, to: n };
+};
+
 // same look for every dropdown / field in this bar
 const fieldClass =
   "cursor-pointer rounded-[20px] border-[1px] border-[#E9A60F4D] bg-[#0000004D] px-[20px] py-[10px] font-inter text-[16px] text-white outline-none transition-all duration-300 hover:border-[#E9A60F] focus:border-[#E9A60F] focus:shadow-[0_0_15px_#E9A60F40]";
@@ -20,7 +45,6 @@ const stepButtonClass =
   "flex h-[28px] w-[28px] shrink-0 cursor-pointer items-center justify-center rounded-full border-[1px] border-[#E9A60F4D] bg-[#00000059] font-inter text-[16px] font-bold leading-none text-white transition-all duration-300 hover:border-[#E9A60F] hover:bg-[#E9A60F] hover:text-[#141210] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-[#E9A60F4D] disabled:hover:bg-[#00000059] disabled:hover:text-white";
 
 const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
-  const [activeFloor] = useState(initialConfiguration?.activeFloor ?? 1);
   const [size, setSize] = useState(() => initialConfiguration?.size ?? DEFAULT_SIZE);
   const [elevatorType, setElevatorType] = useState(
     initialConfiguration?.elevatorType ?? DEFAULT_ELEVATOR_TYPE
@@ -39,6 +63,8 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
   const [customText, setCustomText] = useState(() => String(floorCount));
 
   const stops = floorCount + 1;
+  const activeFloor = floorIndexFor(stops); // always follows the dropdown
+  const floorInfo = useMemo(() => buildFloorInfo(floorCount), [floorCount]);
 
   const handleFloorSelect = (e) => {
     const value = e.target.value;
@@ -78,8 +104,16 @@ const Configurator = ({ initialConfiguration, onConfigurationChange }) => {
   );
 
   useEffect(() => {
-    onConfigurationChange?.({ activeFloor, size, elevatorType, floorCount });
-  }, [activeFloor, size, elevatorType, floorCount, onConfigurationChange]);
+    onConfigurationChange?.({
+      activeFloor, // index in FLOORS, kept in step for older consumers
+      size,
+      elevatorType,
+      floorCount, // N in G+N
+      stops, // N + 1
+      floorLabel: `G+${floorCount}`,
+      floor: floorInfo, // { floor, stops, to } for summaries / downloads
+    });
+  }, [activeFloor, size, elevatorType, floorCount, stops, floorInfo, onConfigurationChange]);
 
   return (
     <div className="mt-5 w-full">
