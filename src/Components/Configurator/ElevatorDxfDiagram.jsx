@@ -5,16 +5,57 @@ import {
   resolveColor,
   insertMatrix,
 } from "../../utils/dxfRender";
-import { calculateElevatorLayout, DRAWING } from "../elevatorCalculation";
+import { DRAWING } from "../elevatorCalculation";
 
 import "./ElevatorDxfDiagram.css";
 
-const DXF_URL = "/cad/elevator-shaft.dxf";
+/* =====================================================================
+   DIAGRAM REGISTRY
+   To add a new diagram: copy one entry, change the key, url and the
+   numbers measured from that DXF. Then use <ElevatorDxfDiagram diagram="yourKey" />
+   ===================================================================== */
+export const DIAGRAMS = {
+  default: {
+    url: "/cad/elevator-shaft.dxf",
+    // numbers measured from the DXF
+    car: { left: 6186, right: 7232, bottom: 5634, top: 7241 },
+    shaft: { innerLeft: 6031, innerRight: 7387, outerRight: 7454, bottom: 5362, top: 7602 },
+    small: 400, // parts smaller than this move as a whole
+    // size of the drawing at its original state
+    drawing: DRAWING,
+  },
 
-/* ---------- numbers measured from your DXF ---------- */
-const CAR = { left: 6186, right: 7232, bottom: 5634, top: 7241 };
-const SHAFT = { innerLeft: 6031, innerRight: 7387, outerRight: 7454, bottom: 5362, top: 7602 };
-const SMALL = 400; // parts smaller than this move as a whole
+  // Example for a future diagram (fill with the numbers of that DXF):
+  // second: {
+  //   url: "/cad/elevator-shaft-2.dxf",
+  //   car: { left: 0, right: 0, bottom: 0, top: 0 },
+  //   shaft: { innerLeft: 0, innerRight: 0, outerRight: 0, bottom: 0, top: 0 },
+  //   small: 400,
+  //   drawing: {
+  //     shaftWidth: 0, shaftDepth: 0, carWidth: 0, carDepth: 0,
+  //     leftBracket: 160, rightBracket: 160, backGap: 365, frontGap: 120,
+  //   },
+  // },
+};
+
+/* ---------- layout calculation (uses the selected diagram's own numbers) ---------- */
+function calculateLayout(d, { shaftWidth, shaftDepth, leftBracket, rightBracket, backGap, frontGap }) {
+  const cabinWidth = Math.max(
+    d.carWidth +
+      (shaftWidth - d.shaftWidth) -
+      (leftBracket - d.leftBracket) -
+      (rightBracket - d.rightBracket),
+    300
+  );
+  const cabinDepth = Math.max(
+    d.carDepth +
+      (shaftDepth - d.shaftDepth) -
+      (backGap - d.backGap) -
+      (frontGap - d.frontGap),
+    300
+  );
+  return { shaftWidth, shaftDepth, leftBracket, rightBracket, backGap, frontGap, cabinWidth, cabinDepth };
+}
 
 /* ---------- piecewise-linear mapping ---------- */
 function pw(v, from, to) {
@@ -31,11 +72,13 @@ function pw(v, from, to) {
 }
 
 // Where the walls and the cabin sit for the current values
-function buildGeometry(layout) {
-  const gapL = Math.max(CAR.left - SHAFT.innerLeft + (layout.leftBracket - DRAWING.leftBracket), 10);
-  const gapR = Math.max(SHAFT.innerRight - CAR.right + (layout.rightBracket - DRAWING.rightBracket), 10);
-  const front = Math.max(CAR.bottom - SHAFT.bottom + (layout.frontGap - DRAWING.frontGap), 10);
-  const back = Math.max(SHAFT.top - CAR.top + (layout.backGap - DRAWING.backGap), 10);
+function buildGeometry(cfg, layout) {
+  const { car: CAR, shaft: SHAFT, drawing: D } = cfg;
+
+  const gapL = Math.max(CAR.left - SHAFT.innerLeft + (layout.leftBracket - D.leftBracket), 10);
+  const gapR = Math.max(SHAFT.innerRight - CAR.right + (layout.rightBracket - D.rightBracket), 10);
+  const front = Math.max(CAR.bottom - SHAFT.bottom + (layout.frontGap - D.frontGap), 10);
+  const back = Math.max(SHAFT.top - CAR.top + (layout.backGap - D.backGap), 10);
 
   const carL = SHAFT.innerLeft + gapL;
   const carR = carL + layout.cabinWidth;
@@ -60,7 +103,7 @@ function buildGeometry(layout) {
 
 const isOk = (p) => p && Number.isFinite(p.x) && Number.isFinite(p.y);
 
-function transformEntity(e, g) {
+function transformEntity(e, g, small) {
   switch (e.type) {
     case "LINE":
     case "LWPOLYLINE":
@@ -72,7 +115,7 @@ function transformEntity(e, g) {
       const minX = Math.min(...xs), maxX = Math.max(...xs);
       const minY = Math.min(...ys), maxY = Math.max(...ys);
 
-      if (maxX - minX <= SMALL && maxY - minY <= SMALL) {
+      if (maxX - minX <= small && maxY - minY <= small) {
         const cx = (minX + maxX) / 2;
         const cy = (minY + maxY) / 2;
         const sx = g.mapX(cx) - cx;
@@ -200,6 +243,7 @@ function DimLine({ x1, y1, x2, y2, label, fs, color = "#ffffff", vertical = fals
 }
 
 export default function ElevatorDxfDiagram({
+  diagram = "default", // key from DIAGRAMS
   breadth,
   length,
   bracketLeft = 160,
@@ -207,16 +251,23 @@ export default function ElevatorDxfDiagram({
   backGap = 365,
   frontGap = 120,
 }) {
+  // Unknown key -> fall back to the default diagram
+  const cfg = DIAGRAMS[diagram] || DIAGRAMS.default;
+
   const [drawing, setDrawing] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
 
+  // (re)load whenever the selected diagram's file changes
   useEffect(() => {
     let cancelled = false;
+    setLoading(true);
+    setError("");
+    setDrawing(null);
 
     const fetchDrawing = async () => {
       try {
-        const data = await loadDxf(DXF_URL);
+        const data = await loadDxf(cfg.url);
         if (!cancelled) setDrawing(data);
       } catch (err) {
         console.error("DXF loading error:", err);
@@ -230,7 +281,7 @@ export default function ElevatorDxfDiagram({
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [cfg.url]);
 
   const model = useMemo(() => {
     if (!drawing) return null;
@@ -238,10 +289,10 @@ export default function ElevatorDxfDiagram({
     const layers = drawing.tables?.layer?.layers || {};
     const blocks = drawing.blocks || {};
 
-    const W = Number(breadth) > 0 ? Number(breadth) : DRAWING.shaftWidth;
-    const L = Number(length) > 0 ? Number(length) : DRAWING.shaftDepth;
+    const W = Number(breadth) > 0 ? Number(breadth) : cfg.drawing.shaftWidth;
+    const L = Number(length) > 0 ? Number(length) : cfg.drawing.shaftDepth;
 
-    const layout = calculateElevatorLayout({
+    const layout = calculateLayout(cfg.drawing, {
       shaftWidth: W,
       shaftDepth: L,
       leftBracket: Number(bracketLeft),
@@ -249,13 +300,13 @@ export default function ElevatorDxfDiagram({
       backGap: Number(backGap),
       frontGap: Number(frontGap),
     });
-    const g = buildGeometry(layout);
+    const g = buildGeometry(cfg, layout);
 
     // Remove: PDF page-border INSERTs, and the old static dimension text
     // (we draw live dimensions instead)
     const items = drawing.entities
       .filter((e) => !["INSERT", "TEXT", "MTEXT", "DIMENSION"].includes(e.type))
-      .map((e) => transformEntity(e, g));
+      .map((e) => transformEntity(e, g, cfg.small));
 
     const b = getDxfBounds(items, blocks);
     if (!b) return null;
@@ -271,13 +322,14 @@ export default function ElevatorDxfDiagram({
     view.height = view.maxY - view.minY;
 
     return { layers, blocks, items, g, layout, view, fs };
-  }, [drawing, breadth, length, bracketLeft, bracketRight, backGap, frontGap]);
+  }, [drawing, cfg, breadth, length, bracketLeft, bracketRight, backGap, frontGap]);
 
   if (loading) return <div className="dxf-message">Loading CAD drawing...</div>;
   if (error) return <div className="dxf-message dxf-error">{error}</div>;
   if (!model) return <div className="dxf-message">No supported DXF geometry found.</div>;
 
   const { view, layers, blocks, items, g, layout, fs } = model;
+  const SHAFT = cfg.shaft;
   const pad = Math.max(view.width, view.height) * 0.05;
   const GOLD = "#E9A60F";
 

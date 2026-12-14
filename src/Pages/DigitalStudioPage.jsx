@@ -273,7 +273,7 @@ const DigitalStudioPage = () => {
                 type="button"
                 aria-pressed={activeTab === id}
                 onClick={() => setActiveTab(id)}
-                className={`min-h-11 flex-1 rounded-full px-4 font-inter text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A60F] sm:text-base ${
+                className={`min-h-11 flex-1 cursor-pointer rounded-full px-4 font-inter text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E9A60F] sm:text-base ${
                   activeTab === id
                     ? "bg-[#E9A60F] text-[#141210]"
                     : "text-[#D8D2C6] hover:text-white"

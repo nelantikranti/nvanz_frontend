@@ -4,7 +4,7 @@ import { Canvas } from "@react-three/fiber";
 import { OrbitControls, useGLTF, Center, Environment } from "@react-three/drei";
 
 const ElevatorModel = () => {
-  const { scene } = useGLTF("/models/MRL.glb");
+  const { scene } = useGLTF("/models/hydraulic elevator.glb");
 
   return (
     <Center>
