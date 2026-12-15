@@ -4,6 +4,10 @@ import aboutUsContent from "../../Content/aboutUsContent.js";
 import AnimatedImageCard from "../AnimatedImageCard.jsx";
 import Button from "../Buttons/Button.jsx";
 import { useNavigate } from "react-router-dom";
+
+import video from '../../../src/assets/Images/about-us-hero-section.mp4'
+
+
 const AboutUsHeroSection = () => {
 
     const navigate = useNavigate();
@@ -73,7 +77,7 @@ const AboutUsHeroSection = () => {
     {/* narrower video on md, 380px from lg */}
     <div className="mx-auto w-full max-w-[380px] md:mx-0 md:h-full md:w-[280px] md:shrink-0 lg:w-[380px]">
         <video
-            src={images?.aboutUsHeroSectionVideo}
+            src={video}
             autoPlay
             muted
             loop

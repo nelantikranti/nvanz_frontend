@@ -105,7 +105,7 @@ import ElderMan from './Elder-Man-Enteries.webp'
 import LuxuryNvanzGlass from './Luxury-Nvanz-Glass.webp'
 
 
-import aboutUsHeroSectionVideo from './About-us-hero-section.mp4'
+import aboutUsHeroSectionVideo from './about-us-hero-section.mp4'
 
 
 import productBannerImg from './product-page-banner-img.webp'

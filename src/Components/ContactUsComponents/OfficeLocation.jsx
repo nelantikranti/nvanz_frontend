@@ -1,44 +1,10 @@
 
-
-// const OfficeLocation = () => {
-//      const mapUrl = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.751808548339!2d78.45989201053648!3d17.42369450168951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90b55806837b%3A0x4dc1b70683fc260!2sApeejay%20Business%20Centre!5e0!3m2!1sen!2sin!4v1795154606224!5m2!1sen!2sin";
-//     return (
-//         <div className="bg-[linear-gradient(180deg,#141210_0%,#2A1D08_100%)] py-[50px]">
-
-//             <div className="w-[90%] mx-auto">
-
-//                 <p className="text-[78px] font-bebas text-white">
-//                     VISIT OUR <span className="text-[#E9A60F]">OFFICE</span>
-//                 </p>
-
-//                 <div className="border-[2px] border-[#E9A60F80] rounded-[20px] w-full h-[420px] overflow-hidden">
-
-//                 <iframe
-//         src={mapUrl}
-//         title="NVANZ Elevators Location"
-//         width="100%"
-//         height="100%"
-//         style={{ border: 0 }}
-//         loading="lazy"
-//         allowFullScreen
-//         referrerPolicy="no-referrer-when-downgrade"
-//       />    
-//                 </div>
-
-//             </div>
-
-//         </div>
-//     );
-// };
-
-// export default OfficeLocation;
-
-
-
-
 const OfficeLocation = () => {
-  const mapUrl =
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.751808548339!2d78.45989201053648!3d17.42369450168951!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb90b55806837b%3A0x4dc1b70683fc260!2sApeejay%20Business%20Centre!5e0!3m2!1sen!2sin!4v1795154606224!5m2!1sen!2sin";
+
+   const businessId = "6228507998527718949";
+const mapUrl =
+  "https://www.google.com/maps?q=NVANZ+Elevators,+Apeejay+Business+Centre,+Raj+Bhavan+Road,+Somajiguda,+Hyderabad,+Telangana+500082&output=embed";
+
 
   return (
     <section className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#141210_0%,#2A1D08_100%)] py-[40px] sm:py-[50px] lg:py-[65px]">
@@ -118,7 +84,7 @@ const OfficeLocation = () => {
           </div>
 
           <a
-            href="https://www.google.com/maps/search/?api=1&query=Apeejay+Business+Centre+Hyderabad"
+            href="https://share.google/wi8gJgoSq0YXG93y8"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-[8px] rounded-full border border-[#E9A60F] px-[18px] py-[9px] font-inter text-[11px] font-bold text-[#E9A60F] transition-all duration-300 hover:bg-[#E9A60F] hover:text-[#141210] sm:text-[12px]"
