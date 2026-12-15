@@ -94,7 +94,6 @@ const mapUrl =
           </a>
 
         </div>
-
       </div>
     </section>
   );
