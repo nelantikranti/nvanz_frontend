@@ -30,32 +30,6 @@ const Studio = ({ initialConfiguration, onConfigurationChange }) => {
 
 
 
-//   const walls=[
-//     {   option:"A",
-//         wallSide:"Left wall",
-//         color:"#C9A46A",
-//     },
-//      {
-//         option:"B",
-//         wallSide:"Back wall",
-//         color:"#3A3836",
-//     },
-//     {
-//         option:"C",
-//         wallSide:"Right wall",
-//         color:"#C9A46A",
-//     },{
-//         option:"D",
-//         wallSide:"Top panel",
-//         color:"#ECE3D0",
-//     },{
-//         option:"E",
-//         wallSide:"Lower panel",
-//         color:"#16130F",
-//     },
-//   ]
-
-
 
 const ROWS = [
   { key: "A", label: "Left wall" },
@@ -65,23 +39,32 @@ const ROWS = [
 const EXTRA = [{ id: "CEIL", label: "Ceiling" }, { id: "FLOOR", label: "Floor" }];
 
 const base = { finish: "Matte", material: "HPL laminate" };
-const initialSection = initialConfiguration?.activeSection ?? "A2";
-const [panels, setPanels] = useState(() => {
-  if (initialConfiguration?.panels) return initialConfiguration.panels;
 
+
+const DEFAULT_SECTION = "A2";
+
+const buildDefaultPanels = () => {
   const p = {};
   ROWS.forEach(({ key }) =>
     [1, 2, 3].forEach((n) => {
       p[`${key}${n}`] =
         n === 2
-          ? { ...base, type: "Blur glass", surface: "Frosted", color: "#ffffff" } // A2 B2 C2 = glass
+          ? { ...base, type: "Blur glass", surface: "Frosted", color: "#ffffff" }
           : { ...base, type: "Color", surface: "", color: key === "B" ? "#3A3836" : "#C9A46A" };
     })
   );
   p.CEIL = { ...base, type: "Color", surface: "", color: "#ECE3D0" };
   p.FLOOR = { ...base, type: "Color", surface: "", color: "#16130F" };
   return p;
-});
+};
+
+const initialSection = initialConfiguration?.activeSection ?? DEFAULT_SECTION;
+
+const [panels, setPanels] = useState(
+  () => initialConfiguration?.panels ?? buildDefaultPanels()
+);
+
+
 
 const [activeSection, setActiveSection] = useState(initialSection);
 const selectedPanel = panels[activeSection] ?? panels.A2;
@@ -218,6 +201,30 @@ const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
 useEffect(() => {
   onConfigurationChange?.({ panels, activeSection });
 }, [panels, activeSection, onConfigurationChange]);
+
+
+
+const clearAll = () => {
+  const defaults = buildDefaultPanels();
+  const first = defaults[DEFAULT_SECTION];
+
+  setPanels(defaults);
+  setActiveSection(DEFAULT_SECTION);
+
+  // reset the right-hand controls
+  setActiveType(first.type);          
+  setSelectedColor(first.color);
+  setSelectedSurface({
+    Texture: "Brushed",
+    "Wood glass": "Oak",
+    "Blur glass": first.surface,      
+  });
+  SetFinish(first.finish);
+  SetMaterial(first.material);
+  SetColorType("All");
+  setActiveSide(sidesButton[0]);     
+};
+
 
   return (
     <div className="mt-5 w-full">
@@ -566,6 +573,13 @@ useEffect(() => {
   {isWallSection ? `Apply to ${["A","B","C"].map((r) => r + activeSection.slice(1)).join(", ")}` : "Select a wall section"}
 </button>
 
+<button
+  type="button"
+  onClick={clearAll}
+  className="border-[2px] border-[#E9A60F] px-[20px] py-[10px] w-[100%] text-center mt-[10px] rounded-full text-[15px] font-bold text-[#E9A60F] hover:bg-[#E9A60F] hover:text-[#141210] transition-all duration-300 cursor-pointer"
+>
+  Clear All
+</button>
 
    
   </div>

@@ -219,19 +219,27 @@ const selectedLocation = locations.find((l) => l.id === selectedId) ?? locations
               defaultValue=""
               className="w-full cursor-pointer rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-[#A79F90] outline-none focus:border-[#E9A60F] sm:px-[20px] sm:py-[12px] sm:text-[14px]"
             >
-              <option value="" disabled>
-                What do you need?
-              </option>
-              <option value="Home Lift">Home Lift</option>
-              <option value="Apartment Lift">Apartment Lift</option>
-              <option value="Office/Commercial Lift">
-                Office/Commercial Lift
-              </option>
-              <option value="Hospital Lift">Hospital Lift</option>
-              <option value="Maintenance/Repair">
-                Maintenance/Repair
-              </option>
-              <option value="Other">Other</option>
+              <option value="" disabled className="bg-black text-white">
+  What do you need?
+</option>
+<option value="Home Lift" className="bg-black text-white">
+  Home Lift
+</option>
+<option value="Apartment Lift" className="bg-black text-white">
+  Apartment Lift
+</option>
+<option value="Office/Commercial Lift" className="bg-black text-white">
+  Office/Commercial Lift
+</option>
+<option value="Hospital Lift" className="bg-black text-white">
+  Hospital Lift
+</option>
+<option value="Maintenance/Repair" className="bg-black text-white">
+  Maintenance/Repair
+</option>
+<option value="Other" className="bg-black text-white">
+  Other
+</option>
             </select>
 
             {/* Submit Button */}

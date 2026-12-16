@@ -137,10 +137,10 @@ const HomePageHeroSectionNew=()=>{
 
 <div className="absolute top-[60%] -translate-y-1/2  z-20">
   
-  <p className="flex w-fit items-center gap-2 border-b-[3px] border-[#E8A817] pb-1 font-inter text-[18px] font-bold text-[#111111] sm:gap-[10px] sm:text-[20px] xl:text-[22px]">
+  <button onClick={() => navigate("/contact-us")} className="flex cursor-pointer w-fit items-center gap-2 border-b-[3px] border-[#E8A817] pb-1 font-inter text-[18px] font-bold text-[#111111] sm:gap-[10px] sm:text-[20px] xl:text-[22px]">
     Book a Free Site Visit
     <IoMdAdd className="text-[#C28A0A] w-[30px] h-[30px] [stroke-width:2px]" />
-  </p>
+  </button>
 
  <button
     onClick={() => navigate("/products")}
