@@ -1,6 +1,6 @@
 // import { useRef, useState } from "react";
 
-
+import toast from "react-hot-toast";
 import IndiaGlobe,{LOCATIONS} from "../IndiaGlobe/IndiaGlobe";
 import { useEffect, useRef, useState } from "react";
 
@@ -66,6 +66,142 @@ const selectedLocation = locations.find((l) => l.id === selectedId) ?? locations
   el?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
 }, [selectedId]);
 
+
+const getDeviceInfo = () => {
+  const ua = navigator.userAgent;
+
+  let deviceType = "Desktop";
+  let deviceName = "Unknown Device";
+
+  if (/iPad|Tablet|PlayBook|Silk/i.test(ua)) {
+    deviceType = "Tablet";
+    deviceName = "Tablet";
+  } else if (
+    /Android/i.test(ua) ||
+    /iPhone|iPod|Mobile/i.test(ua)
+  ) {
+    deviceType = "Mobile";
+
+    if (/iPhone/i.test(ua)) {
+      deviceName = "iPhone";
+    } else if (/Android/i.test(ua)) {
+      deviceName = "Android Device";
+    } else {
+      deviceName = "Mobile Device";
+    }
+  } else if (/Windows/i.test(ua)) {
+    deviceName = "Windows PC";
+  } else if (/Macintosh|Mac OS/i.test(ua)) {
+    deviceName = "Mac";
+  } else if (/Linux/i.test(ua)) {
+    deviceName = "Linux PC";
+  }
+
+  return {
+    deviceType,
+    deviceName,
+  };
+};
+
+
+
+const [isSubmitting, setIsSubmitting] = useState(false);
+
+const [formData, setFormData] = useState({
+  name: "",
+  email: "",
+  liftType: "",
+});
+
+const handleInputChange = (e) => {
+  const { name, value } = e.target;
+
+  setFormData((prev) => ({
+    ...prev,
+    [name]: value,
+  }));
+};
+
+const handleSubmit = async (e) => {
+  e.preventDefault();
+
+  if (isSubmitting) return;
+
+  const name = formData.name.trim();
+  const email = formData.email.trim().toLowerCase();
+
+  if (!name || !email || !formData.liftType) {
+    toast.error("Please fill in all required fields.");
+    return;
+  }
+
+  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!emailRegex.test(email)) {
+    toast.error("Please enter a valid email address.");
+    return;
+  }
+
+  const { deviceType, deviceName } = getDeviceInfo();
+
+  const payload = {
+    name,
+    email,
+    deviceType,
+    deviceName,
+    liftType: formData.liftType,
+  };
+
+  setIsSubmitting(true);
+
+  const loadingToast = toast.loading("Submitting your enquiry...");
+
+  try {
+    const response = await fetch(
+      "http://localhost:5000/api/contact",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+      }
+    );
+
+    const result = await response.json().catch(() => ({}));
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || "Unable to submit your enquiry."
+      );
+    }
+
+    toast.dismiss(loadingToast);
+
+    toast.success(
+      "Your enquiry has been submitted successfully! Our team will contact you soon."
+    );
+
+    setFormData({
+      name: "",
+      email: "",
+      liftType: "",
+    });
+
+  } catch (error) {
+    toast.dismiss(loadingToast);
+
+    console.error("Contact form submission error:", error);
+
+    toast.error(
+      error.message ||
+      "Something went wrong. Please try again later."
+    );
+
+  } finally {
+    setIsSubmitting(false);
+  }
+};
 
   return (
     <div className="w-full bg-[linear-gradient(135deg,#0D0B09_0%,#1C1610_60%,#2A1D08_100%)] py-[35px] sm:py-[45px] lg:py-[50px]">
@@ -201,61 +337,110 @@ const selectedLocation = locations.find((l) => l.id === selectedId) ?? locations
           </p>
 
           {/* Form Inputs */}
-          <form className="mt-[20px] flex flex-col gap-[10px] sm:mt-[22px]">
+          
+<form
+  onSubmit={handleSubmit}
+  className="mt-[20px] flex flex-col gap-[10px] sm:mt-[22px]"
+>
+  {/* Name */}
+  <input
+    type="text"
+    name="name"
+    value={formData.name}
+    onChange={handleInputChange}
+    placeholder="Your Name"
+    autoComplete="name"
+    required
+    minLength={2}
+    maxLength={100}
+    disabled={isSubmitting}
+    className="w-full rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-white outline-none placeholder:text-[#A79F90] focus:border-[#E9A60F] disabled:opacity-60 sm:px-[20px] sm:py-[12px] sm:text-[14px]"
+  />
 
-            <input
-              type="text"
-              placeholder="Your Name"
-              className="w-full rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-white outline-none placeholder:text-[#A79F90] focus:border-[#E9A60F] sm:px-[20px] sm:py-[12px] sm:text-[14px]"
-            />
+  {/* Email */}
+  <input
+    type="email"
+    name="email"
+    value={formData.email}
+    onChange={handleInputChange}
+    placeholder="Your Email Address"
+    autoComplete="email"
+    required
+    maxLength={254}
+    disabled={isSubmitting}
+    className="w-full rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-white outline-none placeholder:text-[#A79F90] focus:border-[#E9A60F] disabled:opacity-60 sm:px-[20px] sm:py-[12px] sm:text-[14px]"
+  />
 
-            <input
-              type="tel"
-              placeholder="Phone Number"
-              className="w-full rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-white outline-none placeholder:text-[#A79F90] focus:border-[#E9A60F] sm:px-[20px] sm:py-[12px] sm:text-[14px]"
-            />
+  {/* Lift Type */}
+  <select
+    name="liftType"
+    value={formData.liftType}
+    onChange={handleInputChange}
+    required
+    disabled={isSubmitting}
+    className={`w-full cursor-pointer rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] outline-none focus:border-[#E9A60F] disabled:opacity-60 sm:px-[20px] sm:py-[12px] sm:text-[14px] ${
+      formData.liftType ? "text-white" : "text-[#A79F90]"
+    }`}
+  >
+    <option value="" disabled className="bg-black text-white">
+      What do you need?
+    </option>
 
-            <select
-              defaultValue=""
-              className="w-full cursor-pointer rounded-[10px] border border-[#E9A60F66] bg-[#00000073] px-[15px] py-[11px] font-inter text-[13px] text-[#A79F90] outline-none focus:border-[#E9A60F] sm:px-[20px] sm:py-[12px] sm:text-[14px]"
-            >
-              <option value="" disabled className="bg-black text-white">
-  What do you need?
-</option>
-<option value="Home Lift" className="bg-black text-white">
-  Home Lift
-</option>
-<option value="Apartment Lift" className="bg-black text-white">
-  Apartment Lift
-</option>
-<option value="Office/Commercial Lift" className="bg-black text-white">
-  Office/Commercial Lift
-</option>
-<option value="Hospital Lift" className="bg-black text-white">
-  Hospital Lift
-</option>
-<option value="Maintenance/Repair" className="bg-black text-white">
-  Maintenance/Repair
-</option>
-<option value="Other" className="bg-black text-white">
-  Other
-</option>
-            </select>
+    <option value="Home Elevator" className="bg-black text-white">
+      Home Elevator
+    </option>
 
-            {/* Submit Button */}
-            <button
-              type="submit"
-              className="w-full cursor-pointer rounded-full bg-[#E9A60F] py-[12px] font-inter text-[13px] font-bold text-[#141210] transition-all duration-300 hover:bg-white sm:py-[14px] sm:text-[14px] md:text-[15px]"
-            >
-              Get My Free Quote
-            </button>
+    <option value="Commercial Elevator" className="bg-black text-white">
+      Commercial Elevator
+    </option>
+     <option value="Passenger Elevator" className="bg-black text-white">
+      Passenger Elevator
+    </option>
 
-            {/* Privacy Text */}
-            <p className="text-center font-inter text-[10px] leading-[1.6] text-[#A79F90] sm:text-[11px] md:text-[12px]">
-              We respect your privacy. We will use your details only to respond to your enquiry.
-            </p>
+    <option value="Hospital Elevator" className="bg-black text-white">
+      Hospital Elevator
+    </option>
 
-          </form>
+    <option value="Goods Elevator" className="bg-black text-white">
+      Goods Elevator
+    </option>
+
+    <option value="Car Parking Elevator" className="bg-black text-white">
+     Car Parking Elevator
+    </option>
+
+     <option value="Maintenance/Repair" className="bg-black text-white">
+     Maintenance/Repair
+    </option>
+
+    <option value="Other" className="bg-black text-white">
+      Other
+    </option>
+  </select>
+
+  {/* Submit Button */}
+  <button
+    type="submit"
+    disabled={isSubmitting}
+    className="flex w-full cursor-pointer items-center justify-center gap-[8px] rounded-full bg-[#E9A60F] py-[12px] font-inter text-[13px] font-bold text-[#141210] transition-all duration-300 hover:bg-white disabled:cursor-not-allowed disabled:opacity-60 sm:py-[14px] sm:text-[14px] md:text-[15px]"
+  >
+    {isSubmitting ? (
+      <>
+        <span className="size-[16px] animate-spin rounded-full border-2 border-[#141210] border-t-transparent" />
+        Submitting...
+      </>
+    ) : (
+      "Get My Free Quote"
+    )}
+  </button>
+
+  {/* Privacy Text */}
+  <p className="text-center font-inter text-[10px] leading-[1.6] text-[#A79F90] sm:text-[11px] md:text-[12px]">
+    We respect your privacy. Your details will only be used
+    to respond to your enquiry.
+  </p>
+</form>
+
         </div>
 
       </div>

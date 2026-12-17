@@ -1,7 +1,7 @@
 
 import { lazy, Suspense, useEffect } from "react";
 
-
+import { Toaster } from "react-hot-toast";
 import {
   Routes,
   Route,
@@ -151,6 +151,35 @@ function App() {
 
         </Routes>
       {/* </Suspense> */}
+
+<Toaster
+  position="top-right"
+  reverseOrder={false}
+  toastOptions={{
+    duration: 4000,
+    style: {
+      background: "#141210",
+      color: "#FFFFFF",
+      border: "1px solid #E9A60F",
+      borderRadius: "12px",
+      fontFamily: "Inter, sans-serif",
+      fontSize: "13px",
+      padding: "14px 18px",
+    },
+    success: {
+      iconTheme: {
+        primary: "#E9A60F",
+        secondary: "#141210",
+      },
+    },
+    error: {
+      iconTheme: {
+        primary: "#EF4444",
+        secondary: "#FFFFFF",
+      },
+    },
+  }}
+/>
 
       <Footer />
 
