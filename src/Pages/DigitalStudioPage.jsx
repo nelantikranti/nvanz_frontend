@@ -6,6 +6,81 @@ import Studio from "../Components/Studio/Studio.jsx"
 import { downloadDesignReport } from "../Components/Studio/designReport.js"
 import { DEFAULT_SIZE, FLOORS } from "../Content/liftConfig.js"
 
+
+const colorNames = {
+  "#5B2A4A": "Amethyst Copper",
+  "#C9A46A": "Champagne Classic",
+  "#16130F": "Midnight Gold",
+  "#5A3A24": "Walnut Lounge",
+  "#CFD9DC": "Frost Pearl",
+  "#3A3836": "Graphite",
+  "#ECE3D0": "Ivory",
+  "#FFFFFF": "White",
+  "#ffffff": "White",
+}
+
+const EMPTY_FINISH = {
+  material: "Not selected",
+  finish: "Not selected",
+  surface: "Not selected",
+}
+
+// Converts one studio panel into the { material, finish, surface } shape of your schema
+const toFinish = (panel) => {
+  if (!panel) return EMPTY_FINISH
+
+  return {
+    material: panel.material || EMPTY_FINISH.material,
+    finish: panel.finish || EMPTY_FINISH.finish,
+    surface:
+      panel.type === "Color"
+        ? colorNames[panel.color] ?? panel.color
+        : panel.surface || panel.type || EMPTY_FINISH.surface,
+  }
+}
+
+const getTotalShaftHeight = (size, stops) =>
+  size.pit + (stops - 1) * size.floorHeight + size.overhead
+
+const buildElevatorPayload = (configuratorConfiguration) => {
+  const { activeFloor, size } = configuratorConfiguration
+  const floor = FLOORS[activeFloor]
+
+  return {
+    floors: floor.floor,
+    totalStops: floor.stops,
+    cabinSize: {
+      length: size.length,
+      breadth: size.breadth,
+      height: size.cabinHeight,
+    },
+    loadCapacity: size.capacity,
+    floorToFloorHeight: size.floorHeight,
+    pitDepth: size.pit,
+    overheadHeight: size.overhead,
+    shaftHeight: getTotalShaftHeight(size, floor.stops),
+    shaftHeightConfirmed: false,
+  }
+}
+
+const buildCabinFinishesPayload = (studioConfiguration) => {
+  const panels = studioConfiguration?.panels ?? {}
+
+  return {
+    panels: [
+      { key: "A", panelName: "Panel A", wall: "Left wall" },
+      { key: "B", panelName: "Panel B", wall: "Back wall" },
+      { key: "C", panelName: "Panel C", wall: "Right wall" },
+    ].map(({ key, panelName, wall }) => ({
+      panelName,
+      wall,
+      sections: [1, 2, 3].map((number) => toFinish(panels[`${key}${number}`])),
+    })),
+    ceiling: toFinish(panels.CEIL),
+    floor: toFinish(panels.FLOOR),
+  }
+}
+
 const getStudioDetails = (configuration) => {
   if (!configuration?.panels) return ["No cabin finish selections have been made."]
 
@@ -14,17 +89,7 @@ const getStudioDetails = (configuration) => {
     { key: "B", label: "Back wall" },
     { key: "C", label: "Right wall" },
   ]
-  const colorNames = {
-    "#5B2A4A": "Amethyst Copper",
-    "#C9A46A": "Champagne Classic",
-    "#16130F": "Midnight Gold",
-    "#5A3A24": "Walnut Lounge",
-    "#CFD9DC": "Frost Pearl",
-    "#3A3836": "Graphite",
-    "#ECE3D0": "Ivory",
-    "#FFFFFF": "White",
-    "#ffffff": "White",
-  }
+  
 
   const describePanel = (panel) => {
     const appearance =
@@ -297,7 +362,11 @@ const DigitalStudioPage = () => {
           )}
         </div>
 
-        <DesignQuoteBar
+        <DesignQuoteBar   apiUrl="/api/elevator-configurations"
+  configuration={{
+    elevator: buildElevatorPayload(configuratorConfiguration),
+    cabinFinishes: buildCabinFinishesPayload(studioConfiguration),
+  }}
           activeTab={activeTab}
           badges={badges}
           quoteDetails={quoteDetails}
