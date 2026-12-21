@@ -2,20 +2,17 @@
 import { lazy, Suspense, useEffect } from "react";
 
 import { Toaster } from "react-hot-toast";
-import {
-  Routes,
-  Route,
-  Navigate,
-  useLocation,
-} from "react-router-dom";
+import {Routes,Route,Navigate,useLocation,} from "react-router-dom";
 
 import NavBar from "./Components/NavBar.jsx";
 import Footer from "./Components/Footer/Footer.jsx";
 import CanonicalURL from "./Components/CononicalURL.jsx";
 
 // Lazy-loaded components
-const Home = lazy(() => import("./Pages/Home.jsx"));
-const ElevatorIntro = lazy(() => import("./Components/ElevatorIntro.jsx"));
+import Home from "./Pages/Home.jsx";
+import ElevatorIntro from "./Components/ElevatorIntro.jsx";
+
+// Keep other pages lazy-loaded
 const AboutPage = lazy(() => import("./Pages/AboutPage.jsx"));
 const DigitalStudioPage = lazy(() => import("./Pages/DigitalStudioPage.jsx"));
 
@@ -64,7 +61,7 @@ function App() {
       <CanonicalURL />
       <NavBar />
 
-      {/* <Suspense
+      <Suspense
         fallback={
           <main className="flex min-h-[40vh] items-center justify-center bg-[#141210]">
             <span
@@ -73,14 +70,14 @@ function App() {
             />
           </main>
         }
-      > */}
+      >
         <Routes>
 
           <Route
             path="/"
             element={
               <>
-                {/* <ElevatorIntro /> */}
+                <ElevatorIntro />
                 <Home />
               </>
             }
@@ -150,7 +147,7 @@ function App() {
           <Route path="*" element={<ErrorPage />} />
 
         </Routes>
-      {/* </Suspense> */}
+      </Suspense>
 
 <Toaster
   position="top-right"

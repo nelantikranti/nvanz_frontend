@@ -15,7 +15,7 @@ const ElevatorIntro = () => {
 
         const timeout = window.setTimeout(
             () => setIsVisible(false),
-            prefersReducedMotion ? 50 : 1900
+            prefersReducedMotion ? 50 : 900
         )
 
         return () => window.clearTimeout(timeout)
