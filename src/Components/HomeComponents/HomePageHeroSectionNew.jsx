@@ -154,10 +154,14 @@ const HomePageHeroSectionNew=()=>{
          
            {/* Remove this if the person image is not required */}
 <img
-    src={images.person}
-    title="Person standing"
-    alt="Person standing"
-    className="pointer-events-none absolute bottom-[40%] right-[8%] z-0 h-[120px] w-[42px] object-contain object-bottom md:bottom-[38%] md:right-[10%] md:h-[190px] md:w-[64px]"
+  src={images.person}
+  title="Person standing"
+  alt="Person standing"
+  width="64"
+  height="190"
+  loading="lazy"
+  decoding="async"
+  className="pointer-events-none absolute bottom-[40%] right-[8%] z-0 h-[120px] w-[42px] object-contain object-bottom md:bottom-[38%] md:right-[10%] md:h-[190px] md:w-[64px]"
 />
             <ProductJourneyMap
                 className="relative z-10 mt-auto translate-y-10"

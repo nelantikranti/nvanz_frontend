@@ -83,7 +83,11 @@ const HeroImageCarousel = ({
         leaving: null,
     }));
 
-    const [reduced, setReduced] = useState(false);
+    const [reduced, setReduced] = useState(
+    () =>
+        typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches
+);
 
     // Respect reduced-motion preferences.
     useEffect(() => {
@@ -189,7 +193,7 @@ const HeroImageCarousel = ({
                         className="absolute inset-0"
                         style={{
                             animation: getAnimation(role, reduced),
-                            willChange: reduced ? "opacity" : "transform",
+                           willChange: "auto",
                         }}
                     >
                         {/* Main elevator image */}
