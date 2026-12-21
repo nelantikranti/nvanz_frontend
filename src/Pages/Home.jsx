@@ -3,9 +3,6 @@ import CommonFAQ from "../Components/CommonFAQ"
 import HomePageSection2 from "../Components/HomeComponents/HomePageSection2"
 import HomePageSection3 from "../Components/HomeComponents/HomePageSection3"
 import HomePageSection4 from "../Components/HomeComponents/HomePageSection4"
-import HomePageSection5 from "../Components/HomeComponents/HomePageSection5"
-import HomeSection2 from "../Components/HomeComponents/HomeSection2"
-import HomePageHeroSection from "../Components/HomePageHeroSection"
 import { contactDetails, faqQuestions } from "../Content/homeContent"
 import ContactCTASection from "../Components/ContactCTASection"
 import HowItWorks from "../Components/HomeComponents/HowItWorks"
@@ -22,7 +19,7 @@ const Home=()=>{
         const page = pageRef.current
         if (
             !page ||
-            window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+           window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches ||
             !("IntersectionObserver" in window)
         ) {
             return

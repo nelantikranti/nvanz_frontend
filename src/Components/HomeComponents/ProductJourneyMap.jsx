@@ -4,7 +4,7 @@ import { homeElevatroContent } from "../../Content/homeElevatorContent";
 
 const curveYPositions = [54, 132, 184, 104, 158, 66];
 const emptyStops = [];
-const AUTO_PLAY_DELAY = 3000;
+const AUTO_PLAY_DELAY = 1000;
 
 const defaultStops = [
     { eyebrow: "NVANZ", label: "NVANZ" },
@@ -165,8 +165,8 @@ const ProductJourneyMap = ({
 
             const steps = Math.abs(nextIndex - from);
             const duration = Math.min(
-                1100 + (steps - 1) * 350,
-                2400
+                1000 + (steps - 1) * 250,
+                1500
             );
 
             let startTime = null;

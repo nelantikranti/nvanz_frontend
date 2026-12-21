@@ -4,7 +4,9 @@ import images from "../assets/Images"
 const DURATION = 1600 // ms: increase to open more slowly
 
 const ElevatorIntro = () => {
-    const [isVisible, setIsVisible] = useState(true)
+    const [isVisible, setIsVisible] = useState(
+    () => !window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches
+)
     const [isReady, setIsReady] = useState(false)
     const loadedCount = useRef(0)
 
@@ -32,7 +34,13 @@ const ElevatorIntro = () => {
         return () => window.clearTimeout(timeout)
     }, [isReady])
 
-    if (!isVisible) return null
+    useEffect(() => {
+    if (!isVisible) return
+    const fallback = window.setTimeout(() => setIsReady(true), 2500)
+    return () => window.clearTimeout(fallback)
+}, [isVisible])
+
+
 
     const animationStyle = {
         animationDuration: `${DURATION}ms`,
