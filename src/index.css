@@ -11,8 +11,8 @@
   --animate-section-rise: section-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-option-progress: option-progress 5s linear forwards;
   --animate-content-change: content-change 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-elevator-door-left: elevator-door-left 1000ms cubic-bezier(0.76, 0, 0.24, 1) 300ms both;
-  --animate-elevator-door-right: elevator-door-right 1000ms cubic-bezier(0.76, 0, 0.24, 1) 300ms both;
+  --animate-elevator-door-left: elevator-door-left 700ms cubic-bezier(0.76, 0, 0.24, 1) 100ms both;
+  --animate-elevator-door-right: elevator-door-right 700ms cubic-bezier(0.76, 0, 0.24, 1) 100ms both;
   --animate-elevator-brand: elevator-brand 450ms ease-in 400ms both;
   --animate-elevator-bounce: elevator-bounce 3.2s ease-in-out infinite;
   --animate-section-flash: section-flash 4.4s linear infinite;
