@@ -165,7 +165,7 @@ const ProductJourneyMap = ({
 
             const steps = Math.abs(nextIndex - from);
             const duration = Math.min(
-                1000 + (steps - 1) * 250,
+                900 + (steps - 1) * 250,
                 1500
             );
 

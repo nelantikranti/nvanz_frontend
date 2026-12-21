@@ -1,11 +1,13 @@
-import { useCallback, useRef, useState } from "react"
+import { lazy, Suspense, useCallback, useRef, useState } from "react"
 import { Helmet } from "react-helmet-async"
-import Configurator from "../Components/Configurator/Configurator.jsx"
 import DesignQuoteBar from "../Components/Studio/DesignQuoteBar.jsx"
 import Studio from "../Components/Studio/Studio.jsx"
 import { downloadDesignReport } from "../Components/Studio/designReport.js"
 import { DEFAULT_SIZE, FLOORS } from "../Content/liftConfig.js"
 
+const Configurator = lazy(() =>
+  import("../Components/Configurator/Configurator.jsx")
+)
 
 const colorNames = {
   "#5B2A4A": "Amethyst Copper",
@@ -355,10 +357,21 @@ const DigitalStudioPage = () => {
               onConfigurationChange={handleStudioChange}
             />
           ) : (
-            <Configurator
-              initialConfiguration={configuratorConfiguration}
-              onConfigurationChange={handleConfiguratorChange}
-            />
+            <Suspense
+              fallback={
+                <div
+                  className="mt-5 flex min-h-[50vh] items-center justify-center rounded-[20px] border border-[#E9A60F4D] bg-[#0000004D] text-sm text-[#D8D2C6]"
+                  role="status"
+                >
+                  Loading configurator...
+                </div>
+              }
+            >
+              <Configurator
+                initialConfiguration={configuratorConfiguration}
+                onConfigurationChange={handleConfiguratorChange}
+              />
+            </Suspense>
           )}
         </div>
 

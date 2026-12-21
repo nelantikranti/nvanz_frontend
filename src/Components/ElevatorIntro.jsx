@@ -1,51 +1,24 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useState } from "react"
 import images from "../assets/Images"
 
-const DURATION = 1600 // ms: increase to open more slowly
+const DURATION = 900
 
 const ElevatorIntro = () => {
     const [isVisible, setIsVisible] = useState(
     () => !window.matchMedia("(max-width: 767px), (prefers-reduced-motion: reduce)").matches
 )
-    const [isReady, setIsReady] = useState(false)
-    const loadedCount = useRef(0)
-
-    const handleImageDone = () => {
-        loadedCount.current += 1
-        if (loadedCount.current >= 2) setIsReady(true)
-    }
-
     useEffect(() => {
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-            const timeout = window.setTimeout(() => setIsVisible(false), 50)
-            return () => window.clearTimeout(timeout)
-        }
+        if (!isVisible) return
 
-        // start anyway if the images are very slow
-        const fallback = window.setTimeout(() => setIsReady(true), 2500)
-        return () => window.clearTimeout(fallback)
-    }, [])
-
-    useEffect(() => {
-        if (!isReady) return
-
-        // safety net in case animationend never fires
-        const timeout = window.setTimeout(() => setIsVisible(false), DURATION + 800)
+        const timeout = window.setTimeout(() => setIsVisible(false), DURATION + 500)
         return () => window.clearTimeout(timeout)
-    }, [isReady])
-
-    useEffect(() => {
-    if (!isVisible) return
-    const fallback = window.setTimeout(() => setIsReady(true), 2500)
-    return () => window.clearTimeout(fallback)
-}, [isVisible])
-
-
+    }, [isVisible])
 
     const animationStyle = {
         animationDuration: `${DURATION}ms`,
-        animationPlayState: isReady ? "running" : "paused",
     }
+
+    if (!isVisible) return null
 
     return (
         <div className="fixed inset-0 z-[100] overflow-hidden" aria-hidden="true">
@@ -57,8 +30,7 @@ const ElevatorIntro = () => {
                 <img
                     src={images?.leftDoor2}
                     alt=""
-                    onLoad={handleImageDone}
-                    onError={handleImageDone}
+                    decoding="async"
                     className="block h-full w-full object-cover object-right"
                 />
             </div>
@@ -70,8 +42,7 @@ const ElevatorIntro = () => {
                 <img
                     src={images?.rightDoor2}
                     alt=""
-                    onLoad={handleImageDone}
-                    onError={handleImageDone}
+                    decoding="async"
                     className="block h-full w-full object-cover object-left"
                 />
             </div>
