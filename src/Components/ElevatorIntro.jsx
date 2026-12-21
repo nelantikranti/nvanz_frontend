@@ -60,11 +60,11 @@ const ElevatorIntro = () => {
             <div className="absolute inset-y-0 left-1/2 z-10 w-[1px] -translate-x-1/2 bg-[#141210]/50 animate-elevator-line motion-reduce:animate-none" />
 
             {/* Branding */}
-            <div className="absolute inset-0 z-20 flex items-center justify-center animate-elevator-brand motion-reduce:animate-none">
+            {/* <div className="absolute inset-0 z-20 flex items-center justify-center animate-elevator-brand motion-reduce:animate-none">
                 <span className="text-[clamp(2rem,7vw,5rem)] font-bold tracking-[0.18em] text-[#141210]">
                     NVANZ
                 </span>
-            </div>
+            </div> */}
         </div>
     )
 }
