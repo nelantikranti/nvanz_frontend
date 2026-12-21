@@ -80,7 +80,7 @@ function App() {
             path="/"
             element={
               <>
-                <ElevatorIntro />
+                {/* <ElevatorIntro /> */}
                 <Home />
               </>
             }
