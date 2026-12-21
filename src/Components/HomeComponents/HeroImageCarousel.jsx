@@ -199,7 +199,9 @@ const HeroImageCarousel = ({
                             title={alt || "NVANZ home elevator"}
                             loading={isCurrent ? "eager" : "lazy"}
                             fetchPriority={
-                                isCurrent && uid === 0 ? "high" : "auto"
+                                isCurrent && !slides.leaving?.src
+                                    ? "high"
+                                    : "auto"
                             }
                             decoding="async"
                             draggable={false}

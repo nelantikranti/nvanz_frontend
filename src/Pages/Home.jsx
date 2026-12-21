@@ -9,6 +9,7 @@ import HowItWorks from "../Components/HomeComponents/HowItWorks"
 import HomePageHeroSectionNew from "../Components/HomeComponents/HomePageHeroSectionNew"
 import { useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet-async"
+import images from "../assets/Images"
 const Home=()=>{
     const pageRef = useRef(null)
 
@@ -66,6 +67,7 @@ const Home=()=>{
         
        <Helmet>
   <title>Premium Home Elevator Manufacturer in India| NVANZ Elevators</title>
+  <link rel="preload" as="image" href={images.signatureImg} fetchPriority="high" />
 
   <meta
     name="description"

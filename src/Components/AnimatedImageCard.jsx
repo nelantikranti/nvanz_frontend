@@ -17,6 +17,7 @@ const AnimatedImageCard = ({
   hoverZoom = true,
   className = "",
   imageClassName = "",
+  loading = "eager",
 }) => {
   return (
     <div
@@ -38,6 +39,8 @@ const AnimatedImageCard = ({
       <img
         src={src}
         alt={alt}
+        loading={loading}
+        decoding="async"
         className={`
           h-full w-full
           ${hoverZoom

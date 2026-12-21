@@ -80,10 +80,13 @@ const HomePageSection3 = () => {
                 className="h-[240px] w-full max-w-[220px] rounded-[10px] border-2 border-[#E9A60F] object-contain sm:h-[280px] sm:max-w-[240px] lg:h-[320px]"
             /> */}
 
-            <AnimatedImageCard src={selectedElevator.img ?? images.liftImag}
+            <AnimatedImageCard
+                src={selectedElevator.img ?? images.liftImag}
                 alt={selectedElevator.heading}
-  width="240px"
-  height="320px" />
+                width="240px"
+                height="320px"
+                loading="lazy"
+            />
 
         </div>
     </div>
