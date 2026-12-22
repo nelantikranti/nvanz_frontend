@@ -76,7 +76,7 @@ const Home = () => {
         <>
             <Helmet>
                 <title>Premium Home Elevator Manufacturer in India | NVANZ Elevators</title>
-                {/* <link rel="preload" as="image" href={images.signatureImg} fetchPriority="high" /> */}
+                <link rel="preload" as="image" href={images.signatureImg} fetchPriority="high" />
 
                 <meta name="description" content="Explore premium NVANZ home elevators: hydraulic, traction, MRL and panoramic lifts built for comfort, safety and modern living." />
                 <meta name="robots" content="index, follow, max-image-preview:large" />
