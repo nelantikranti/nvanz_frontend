@@ -82,7 +82,6 @@ function App() {
               </>
             }
           />
-
           <Route path="/about-us" element={<AboutPage />} />
 
           <Route path="/design-studio" element={<DigitalStudioPage />} />
