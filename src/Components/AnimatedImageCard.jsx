@@ -37,20 +37,22 @@ const AnimatedImageCard = ({
       }}
     >
       <img
-        src={src}
-        alt={alt}
-        loading={loading}
-        decoding="async"
-        className={`
-          h-full w-full
-          ${hoverZoom
+    src={src}
+    alt={alt}
+    title={alt}
+    width="1000"
+    height="1000"
+    loading={loading}
+    decoding="async"
+    className={`
+        h-full w-full
+        ${hoverZoom
             ? "transition-transform duration-[2500ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-110"
             : ""}
-          ${imageClassName}
-        `}
-        style={{ objectFit }}
-        title={alt}
-      />
+        ${imageClassName}
+    `}
+    style={{ objectFit }}
+/>
 
       {flashAnimation && (
         <span

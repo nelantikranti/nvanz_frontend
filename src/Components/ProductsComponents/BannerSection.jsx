@@ -10,12 +10,16 @@ const BannerSection = ({ content, backgroundImage,alt }) => {
             {backgroundImage ? (
                 <>
                     <img
-                        src={backgroundImage}
-                        alt={alt}
-                        title={alt}
-                        aria-hidden="true"
-                        className="absolute inset-0 h-full w-full object-cover object-center"
-                    />
+    src={backgroundImage}
+    alt={alt}
+    title={alt}
+    aria-hidden="true"
+    width="1920"
+    height="1080"
+    loading="lazy"
+    decoding="async"
+    className="absolute inset-0 h-full w-full object-cover object-center"
+/>
 
                     {/* Image Overlay */}
                     <div

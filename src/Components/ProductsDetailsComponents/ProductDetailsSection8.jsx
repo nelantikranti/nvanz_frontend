@@ -43,11 +43,15 @@ const ProductDetailsSection8 = ({productGallery}) => {
        group-hover:shadow-[0_20px_60px_rgba(233,166,15,0.28),0_0_110px_rgba(233,166,15,0.20)]
     ">
         <img
-            className="object-cover w-full h-full rounded-[10px]"
-            src={data?.img}
-            alt={data?.alt || data?.title || "Elevator product detail"}
-            title={data?.alt || data?.title || "Elevator product detail"}
-        />
+    className="object-cover w-full h-full rounded-[10px]"
+    src={data?.img}
+    alt={data?.alt || data?.title || "Elevator product detail"}
+    title={data?.alt || data?.title || "Elevator product detail"}
+    width="1000"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+/>
     </div>
 
 </div>

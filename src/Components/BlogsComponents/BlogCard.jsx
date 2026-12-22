@@ -13,11 +13,15 @@ const BlogCard=({data})=>{
             <article className="group flex h-full flex-col overflow-hidden rounded-[16px] border border-[#E9A60F33] bg-[#1E1B17] p-[12px] transition-all duration-500 hover:-translate-y-2 hover:border-[#E9A60F] hover:shadow-[0_18px_45px_rgba(0,0,0,0.28)]">
                 <div className="h-[clamp(160px,58vw,220px)] overflow-hidden rounded-[10px] sm:h-[220px]">
                     <img
-                        src={data?.image}
-                        title={data?.imageAlt}
-                        alt={data?.imageAlt || data?.title || "Elevator article image"}
-                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
+    src={data?.image}
+    title={data?.imageAlt || data?.title}
+    alt={data?.imageAlt || data?.title || "Elevator article image"}
+    width="1000"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+/>
                 </div>
 
                 <div className="flex flex-1 flex-col p-[12px]">

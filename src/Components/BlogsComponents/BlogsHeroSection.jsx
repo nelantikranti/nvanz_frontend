@@ -15,11 +15,15 @@ const BlogHeroSection = ({
         >
             {backgroundImage && (
                 <img
-                    src={backgroundImage}
-                    alt={imageAlt}
-                    title={imageAlt}
-                    className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
-                />
+    src={backgroundImage}
+    alt={imageAlt}
+    title={imageAlt}
+    width="1920"
+    height="1080"
+    loading="lazy"
+    decoding="async"
+    className="absolute inset-0 -z-10 h-full w-full object-cover object-center"
+/>
             )}
             <div className="mx-auto w-[90%]">
 
