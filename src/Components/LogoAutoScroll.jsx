@@ -47,14 +47,16 @@ const LogoAutoScroll = () => {
                         >
                             {marqueeLogos.map((logo, index) => (
                                 <img
-                                    className="h-[50px] w-[100px] shrink-0 object-contain"
-                                    src={logo}
-                                    alt="Nvanz Elevator Logo"
-                                    title="Nvanz Elevator Logo"
-                                    loading="lazy"
-                                    decoding="async"
-                                    key={`${copy}-${index}`}
-                                />
+    className="h-[50px] w-[100px] shrink-0 object-contain"
+    src={logo}
+    alt="NVANZ Elevator Logo"
+    title="NVANZ Elevator Logo"
+    width="100"
+    height="50"
+    loading="lazy"
+    decoding="async"
+    key={`${copy}-${index}`}
+/>
                             ))}
                         </div>
                     ))}

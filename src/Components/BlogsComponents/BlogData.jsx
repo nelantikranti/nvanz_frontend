@@ -31,13 +31,16 @@ const BlogData=({data, index, sectionId})=>{
 
             {hasContent(data?.img) && (
                 <div className="bg-[#000] rounded-[20px]">
- <img
-                    src={data.img || images?.blogDataImg}
-     alt={data?.alt || data?.heading || "Elevator blog image"}
-                    className="mt-5 max-h-[360px] w-full rounded-[16px] object-cover"
-                    loading="lazy"
-                    title={data?.alt}
-                />
+<img
+    src={data.img || images?.blogDataImg}
+    alt={data?.alt || data?.heading || "Elevator blog image"}
+    title={data?.alt || data?.heading || "Elevator blog image"}
+    width="1200"
+    height="360"
+    loading="lazy"
+    decoding="async"
+    className="mt-5 max-h-[360px] w-full rounded-[16px] object-cover"
+/>
                 </div>
                
             )}
