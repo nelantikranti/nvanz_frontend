@@ -141,16 +141,18 @@ const HeroImageCarousel = ({ activeSrc, activeAlt = "", activeKey }) => {
                         }}
                     >
                         {/* Main elevator image */}
-                        <img
-                            src={src}
-                            alt={alt || "NVANZ home elevator"}
-                            title={alt || "NVANZ home elevator"}
-                            loading="eager"
-                            fetchPriority={isCurrent ? "high" : "auto"}
-                            decoding="async"
-                            draggable={false}
-                            className="block h-full w-full object-contain object-bottom"
-                        />
+                       <img
+    src={src}
+    alt={alt || "NVANZ home elevator"}
+    title={alt || "NVANZ home elevator"}
+    width="1000"
+    height="1000"
+    loading="eager"
+    fetchPriority={isCurrent ? "high" : "auto"}
+    decoding="async"
+    draggable={false}
+    className="block h-full w-full object-contain object-bottom"
+/>
 
                         {/* Mirror reflection: tablet and desktop only */}
                         <div
