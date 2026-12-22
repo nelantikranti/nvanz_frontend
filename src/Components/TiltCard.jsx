@@ -123,12 +123,23 @@ const TiltCard = ({ data, index }) => {
   {/* IMAGE - FULL HEIGHT OVERLAY */}
   {data?.img && (
   <div className="absolute inset-0 z-20 flex items-end justify-center pointer-events-none">
-    <img
+    {/* <img
       src={data?.img}
       alt={data?.alt || data?.title || "Elevator"}
       title={data?.alt}
       className="h-[90%] w-full object-contain object-bottom"
-    />
+    /> */}
+
+    <img
+    src={data?.img}
+    alt={data?.alt || data?.title || "Elevator"}
+    title={data?.alt || data?.title || "Elevator"}
+    width="1000"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+    className="h-[90%] w-full object-contain object-bottom"
+/>
 
     
     {/* <AnimatedImageCard

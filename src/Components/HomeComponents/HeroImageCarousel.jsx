@@ -10,44 +10,24 @@ const REFLECTION_GAP = "1px";
 
 const KEYFRAMES = `
 @keyframes heroSlideIn {
-    from {
-        transform: translate3d(160%, 0, 0);
-    }
-    to {
-        transform: translate3d(0, 0, 0);
-    }
+    from { transform: translate3d(160%, 0, 0); }
+    to { transform: translate3d(0, 0, 0); }
 }
 
 @keyframes heroSlideOut {
-    0% {
-        transform: translate3d(0, 0, 0);
-        opacity: 1;
-    }
-    70% {
-        opacity: 0;
-    }
-    100% {
-        transform: translate3d(-250%, 0, 0);
-        opacity: 0;
-    }
+    0% { transform: translate3d(0, 0, 0); opacity: 1; }
+    70% { opacity: 0; }
+    100% { transform: translate3d(-250%, 0, 0); opacity: 0; }
 }
 
 @keyframes heroFadeIn {
-    from {
-        opacity: 0;
-    }
-    to {
-        opacity: 1;
-    }
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 @keyframes heroFadeOut {
-    from {
-        opacity: 1;
-    }
-    to {
-        opacity: 0;
-    }
+    from { opacity: 1; }
+    to { opacity: 0; }
 }
 `;
 
@@ -68,44 +48,25 @@ const getAnimation = (role, reduced) => {
 
 /* -------------------------------- Component -------------------------------- */
 
-const HeroImageCarousel = ({
-    activeSrc,
-    activeAlt = "",
-    activeKey,
-}) => {
+const HeroImageCarousel = ({ activeSrc, activeAlt = "", activeKey }) => {
     const [slides, setSlides] = useState(() => ({
-        current: {
-            uid: 0,
-            activeKey,
-            src: activeSrc,
-            alt: activeAlt,
-        },
+        current: { uid: 0, activeKey, src: activeSrc, alt: activeAlt },
         leaving: null,
     }));
 
     const [reduced, setReduced] = useState(
-    () =>
-        typeof window !== "undefined" &&
-        window.matchMedia("(prefers-reduced-motion: reduce)").matches
-);
+        () =>
+            typeof window !== "undefined" &&
+            window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    );
 
     // Respect reduced-motion preferences.
     useEffect(() => {
-        const mediaQuery = window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        );
-
-        setReduced(mediaQuery.matches);
-
-        const handleChange = (event) => {
-            setReduced(event.matches);
-        };
+        const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+        const handleChange = (event) => setReduced(event.matches);
 
         mediaQuery.addEventListener?.("change", handleChange);
-
-        return () => {
-            mediaQuery.removeEventListener?.("change", handleChange);
-        };
+        return () => mediaQuery.removeEventListener?.("change", handleChange);
     }, []);
 
     // Change slides only when the active product changes.
@@ -147,21 +108,14 @@ const HeroImageCarousel = ({
         return () => window.clearTimeout(timeoutId);
     }, [leavingUid]);
 
-    // Prepare only the slides that need to be rendered.
     const rendered = [];
 
     if (slides.leaving?.src) {
-        rendered.push({
-            ...slides.leaving,
-            role: "out",
-        });
+        rendered.push({ ...slides.leaving, role: "out" });
     }
 
     if (slides.current.src) {
-        rendered.push({
-            ...slides.current,
-            role: "in",
-        });
+        rendered.push({ ...slides.current, role: "in" });
     }
 
     if (rendered.length === 0) return null;
@@ -169,31 +123,21 @@ const HeroImageCarousel = ({
     return (
         <div
             aria-hidden="true"
-            className="
-                pointer-events-none
-                absolute
-                right-[4%]
-                top-[10px]
-                -z-10
-                h-[calc(60%-10px)]
-                w-[68%]
-                sm:w-[52%]
-                md:w-[44%]
-                lg:w-[38%]
-            "
+            className="pointer-events-none absolute right-[4%] top-[10px] -z-10 h-[calc(60%-10px)] w-[68%] sm:w-[52%] md:w-[44%] lg:w-[38%]"
         >
             <style>{KEYFRAMES}</style>
 
             {rendered.map(({ uid, src, alt, role }) => {
                 const isCurrent = role === "in";
+                // The first image appears immediately; only slide changes animate
+                const animate = !isCurrent || Boolean(slides.leaving?.src);
 
                 return (
                     <div
                         key={uid}
                         className="absolute inset-0"
                         style={{
-                            animation: getAnimation(role, reduced),
-                           willChange: "auto",
+                            animation: animate ? getAnimation(role, reduced) : "none",
                         }}
                     >
                         {/* Main elevator image */}
@@ -201,32 +145,16 @@ const HeroImageCarousel = ({
                             src={src}
                             alt={alt || "NVANZ home elevator"}
                             title={alt || "NVANZ home elevator"}
-                            loading={isCurrent ? "eager" : "lazy"}
-                            fetchPriority={
-                                isCurrent && !slides.leaving?.src
-                                    ? "high"
-                                    : "auto"
-                            }
+                            loading="eager"
+                            fetchPriority={isCurrent ? "high" : "auto"}
                             decoding="async"
                             draggable={false}
-                            className="
-                                block
-                                h-full
-                                w-full
-                                object-contain
-                                object-bottom
-                            "
+                            className="block h-full w-full object-contain object-bottom"
                         />
 
-                        {/* Mirror reflection */}
+                        {/* Mirror reflection: tablet and desktop only */}
                         <div
-                            className="
-                                absolute
-                                left-0
-                                w-full
-                                overflow-hidden
-                                opacity-50
-                            "
+                            className="absolute left-0 hidden w-full overflow-hidden opacity-50 md:block"
                             style={{
                                 top: `calc(100% + ${REFLECTION_GAP})`,
                                 height: `${REFLECTION_RATIO * 100}%`,
@@ -234,24 +162,37 @@ const HeroImageCarousel = ({
                                 maskImage: REFLECTION_MASK,
                             }}
                         >
-                            <img
+                            {/* <img
                                 src={src}
                                 alt=""
                                 aria-hidden="true"
                                 loading="lazy"
                                 decoding="async"
                                 draggable={false}
-                                className="
-                                    block
-                                    w-full
-                                    -scale-y-100
-                                    object-contain
-                                    object-bottom
-                                "
-                                style={{
-                                    height: `${100 / REFLECTION_RATIO}%`,
-                                }}
-                            />
+                                className="block w-full -scale-y-100 object-contain object-bottom"
+                                style={{ height: `${100 / REFLECTION_RATIO}%` }}
+                            /> */}
+
+                            <img
+    src={src}
+    alt=""
+    aria-hidden="true"
+    width="1000"
+    height="450"
+    loading="lazy"
+    decoding="async"
+    draggable={false}
+    className="
+        block
+        w-full
+        -scale-y-100
+        object-contain
+        object-bottom
+    "
+    style={{
+        height: `${100 / REFLECTION_RATIO}%`,
+    }}
+/>
                         </div>
                     </div>
                 );
