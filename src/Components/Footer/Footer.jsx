@@ -104,13 +104,15 @@ const Footer = () => {
                     {/* Brand */}
                     <div className="sm:col-span-2 lg:col-span-1">
                         <img
-                            src={images.logo}
-                            alt="NVANZ Elevator Logo"
-                            title="NVANZ Elevator Logo"
-                            loading="lazy"
-                            decoding="async"
-                            className="h-[66px] w-[220px] object-contain object-left"
-                        />
+    src={images.logo}
+    alt="NVANZ Elevator Logo"
+    title="NVANZ Elevator Logo"
+    width="220"
+    height="66"
+    loading="lazy"
+    decoding="async"
+    className="h-[66px] w-[220px] object-contain object-left"
+/>
                         <p className="mt-5 font-inter text-[18px] font-bold text-[#E9A60F]">
                             A Modern Vantage
                         </p>

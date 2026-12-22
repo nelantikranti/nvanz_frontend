@@ -39,12 +39,16 @@ const CommercialElevatorSection2=()=>{
       sm:h-[220px] sm:aspect-auto
     "
   >
-    <img
-      src={data?.images[0]}
-      alt={`${data?.title ?? "Commercial"} elevator`}
-      title={`${data?.title ?? "Commercial"} elevator`}
-      className="w-full h-full object-cover rounded-[8px]"
-    />
+   <img
+    src={data?.images[0]}
+    alt={`${data?.title ?? "Commercial"} elevator`}
+    title={`${data?.title ?? "Commercial"} elevator`}
+    width="1000"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+    className="w-full h-full object-cover rounded-[8px]"
+/>
   </div>
 
   <p className="text-[clamp(2rem,7.2vw,46px)] text-white font-bebas">

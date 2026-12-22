@@ -629,11 +629,15 @@ function NavBar() {
     <div className="mx-auto grid h-full w-[90%] grid-cols-[1fr_auto] items-center gap-4 lg:grid-cols-[1fr_auto_1fr]">
         <Link to="/" aria-label="NVANZ home" className="w-fit">
           <img
-            className="block h-auto w-36"
-            src={images.logo}
-            title="NVANZ Elevators logo"
-            alt="NVANZ Elevators logo"
-          />
+    className="block h-auto w-36"
+    src={images.logo}
+    title="NVANZ Elevators logo"
+    alt="NVANZ Elevators logo"
+    width="220"
+    height="66"
+    loading="lazy"
+    decoding="async"
+/>
         </Link>
 
        <nav
