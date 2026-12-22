@@ -2,74 +2,51 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-<meta name="business-profile-verification" content="-lb5OsCClnTscr1ak0whn4OmvDsWHqupHxipaG_TE8E">
+    <meta name="business-profile-verification" content="-lb5OsCClnTscr1ak0whn4OmvDsWHqupHxipaG_TE8E">
 
-  <link rel="icon" type="image/png" href="/NVANZLOGO.png" sizes="96x96" />
-<link rel="shortcut icon" href="/NVANZLOGO.png" />
-
- <link
-    rel="preload"
-    href="/fonts/inter-regular.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin
-  />
+    <link rel="icon" type="image/png" href="/NVANZLOGO.png" sizes="96x96" />
+    <link rel="shortcut icon" href="/NVANZLOGO.png" />
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- <title>NVANZ Elevators | Premium Home Elevators in India</title> -->
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap"
-      />
-    </noscript>
+    <link rel="preload" as="image" href="/assets/elevator_left_door.webp" type="image/webp" fetchpriority="high" />
+    <link rel="preload" as="image" href="/assets/elevator_right_door.webp" type="image/webp" fetchpriority="high" />
+
+    <!-- <link rel="preload" href="/fonts/inter-regular.woff2" as="font" type="font/woff2" crossorigin /> -->
+    <link rel="preload" href="/fonts/bebas-neue.woff2" as="font" type="font/woff2" crossorigin />
 
     <meta name="google-site-verification" content="r4dQQMRit2kpIdhNqptG7PN55rj7-S7diER8LJSlZso" />
-  <meta name="msvalidate.01" content="04049D2FCC528363FF11B70C44278232" />
-      <script>
-      (function(w,d,s,l,i){
-        w[l]=w[l]||[];
-        w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-        var f=d.getElementsByTagName(s)[0],
-        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';
-        j.async=true;
-        j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;
-        f.parentNode.insertBefore(j,f);
-      })(window,document,'script','dataLayer','GTM-523T42FT');
+    <meta name="msvalidate.01" content="04049D2FCC528363FF11B70C44278232" />
+
+    <!-- Tracking starts after the page is idle or on first interaction -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function loadTags() {
+        if (window.__tagsLoaded) return;
+        window.__tagsLoaded = true;
+
+        window.dataLayer.push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+        var g = document.createElement("script");
+        g.async = true;
+        g.src = "https://www.googletagmanager.com/gtm.js?id=GTM-523T42FT";
+        document.head.appendChild(g);
+
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i + "?ref=bwt";
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zn651r2d00");
+      }
+      window.addEventListener("load", function () { setTimeout(loadTags, 2500); });
+      ["scroll", "touchstart", "click"].forEach(function (e) {
+        window.addEventListener(e, loadTags, { once: true, passive: true });
+      });
     </script>
-
-    <!-- Clarity tracking code for https://nvanzelevators.com/ -->
-<script>
-    (function(c,l,a,r,i,t,y){
-        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-    })(window, document, "clarity", "script", "zn651r2d00");
-</script>
-
-     
   </head>
   <body>
-
-
     <noscript>
-  <iframe
-    src="https://www.googletagmanager.com/ns.html?id=GTM-523T42FT"
-    height="0"
-    width="0"
-    style="display:none;visibility:hidden"
-  ></iframe>
-</noscript>
-
+      <iframe src="https://www.googletagmanager.com/ns.html?id=GTM-523T42FT" height="0" width="0" style="display:none;visibility:hidden"></iframe>
+    </noscript>
 
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>

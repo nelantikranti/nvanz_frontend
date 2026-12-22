@@ -1,12 +1,12 @@
 
 import logo from "./nvanz-logo.png";
 import logo2 from './NVANZ_logo_white.png'
-import HomePageBanner from "./Charcoal backdrop with golden glow.png"
+import HomePageBanner from "./Charcoal backdrop with golden glow.webp"
 import logo3 from './NVANZ_logo_black.png'
 import aboutUsHeroRight from './about-us-hero-img.jpg'
 import aboutUsSection2 from './aboutsection-2.png'
-import about7elevatorImage from './about-7-ElevatorImage.png'
-import liftImag from './productImg-1.png'
+import about7elevatorImage from './about-7-ElevatorImage.webp'
+import liftImag from './productImg-1.webp'
 import productImg2 from './productImg-2.jpg'
 import productImg3  from './productImg-3.jpg'
 
@@ -60,10 +60,10 @@ import carelevatorImg4 from './car-elevatorImg44.jpg'
 
 
 import signature1101 from './Signature1101.webp'
-import prestige1110 from './Prestige1110.png'
-import ground1506 from './Ground1506.png'
+import prestige1110 from './Prestige1110.webp'
+import ground1506 from './Ground1506.webp'
 import Panorama1805 from './Panorama1805.jpg'
-import compact1805 from './Compact1805.png'
+import compact1805 from './Compact1805.webp'
 
 
 
@@ -71,15 +71,14 @@ import compact1805 from './Compact1805.png'
 
 
 // import BlogHeroBg from './blog-hero-bg.webp'
-import leftDoor from './LEFT-DOOR.png'
-import rightDoor from './RIGHT-DOOR.png'
+import leftDoor from './LEFT-DOOR.webp'
+import rightDoor from './RIGHT-DOOR.webp'
 
-import Technical from './Technical.png'
-import NonTechnical from './Non-Technical.png'
+import Technical from './Technical.webp'
+import NonTechnical from './Non-Technical.webp'
 
 
-import RIGHTDOOR4K from './RIGHT-DOOR-4K.png'
-import LEFTDOOR4K from './LEFT-DOOR-4K.png'
+
 
 import blogLeftImg  from './blog-left-img.webp'
 
@@ -272,8 +271,7 @@ const images = {
     Panorama1805,
     compact1805,
 
-    LEFTDOOR4K,
-    RIGHTDOOR4K,
+   
 
     // BlogHeroBg,
     Technical,

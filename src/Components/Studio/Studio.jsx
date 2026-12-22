@@ -255,67 +255,6 @@ const clearAll = () => {
   <p className="text-[#E9A60F] font-inter  text-[28px] ">
     CABIN PANELS
   </p>
-
-  {/* <div className="flex flex-col gap-[12px]">
-    {walls.map((wall) => {
-        const isActive = activeWall === wall.option;
-
-        return (
-          <button
-            key={wall.option}
-            onClick={() => setActiveWall(wall.option)}
-            className={`w-full flex justify-between items-center gap-[10px] 
-              border-[1px] cursor-pointer rounded-[20px] py-[10px] px-[20px]
-              transition-all duration-300 ease-in-out
-              ${
-                isActive
-                  ? "bg-[#E9A60F] border-[#E9A60F] "
-                  : "bg-[#0000004D] border-[#E9A60F40] translate-x-0"
-              }
-              
-              `}
-          >
-
-            <div className="flex items-center gap-[30px]">
-
-              <p
-                className={`font-bebas text-[30px] font-[700] transition-colors duration-300
-                  ${isActive ? "text-[#141210]" : "text-white"}`}
-              >
-                {wall.option}
-              </p>
-
-              <div className="text-left">
-
-                <p
-                  className={`font-inter text-[13px] font-[700] transition-colors duration-300
-                    ${isActive ? "text-[#141210]" : "text-white"}`}
-                >
-                  {wall.wallSide}
-                </p>
-
-                <p
-                  className={`font-inter text-[10px] transition-colors duration-300
-                    ${isActive ? "text-[#141210]" : "text-white"}`}
-                >
-                  {wall.description}
-                </p>
-
-              </div>
-
-            </div>
-
-            <div
-              style={{ backgroundColor: wall.color }}
-              className="w-[40px] h-[40px] shrink-0 rounded-[10px] border-[1px] border-white"
-            />
-
-          </button>
-        );
-      })}
-
-    </div> */}
-
     <div className="flex flex-col gap-[12px] mt-[10px]">
   {ROWS.map((row) => (
     <div key={row.key}>
@@ -497,10 +436,7 @@ const clearAll = () => {
               : "bg-[#00000059] text-white"
           }`}
           aria-pressed={selectedSurface[activeType] === option}
-        //   onClick={() =>
-        //     setSelectedSurface((current) => ({ ...current, [activeType]: option }))
-        //   }
-
+       
         onClick={() => {
   setSelectedSurface((c) => ({ ...c, [activeType]: option }));
   updateActive({ surface: option });

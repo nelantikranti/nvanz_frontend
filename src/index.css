@@ -10,8 +10,9 @@
   --animate-section-rise: section-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-option-progress: option-progress 5s linear forwards;
   --animate-content-change: content-change 350ms cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-elevator-door-left: elevator-door-left 1000ms cubic-bezier(0.76, 0, 0.24, 1) 200ms both;
-  --animate-elevator-door-right: elevator-door-right 1000ms cubic-bezier(0.76, 0, 0.24, 1) 200ms both;
+  /* CHANGED: removed the 200ms delay */
+  --animate-elevator-door-left: elevator-door-left 1000ms cubic-bezier(0.76, 0, 0.24, 1) both;
+  --animate-elevator-door-right: elevator-door-right 1000ms cubic-bezier(0.76, 0, 0.24, 1) both;
   --animate-elevator-brand: elevator-brand 450ms ease-in 400ms both;
   --animate-elevator-bounce: elevator-bounce 3.2s ease-in-out infinite;
   --animate-section-flash: section-flash 4.4s linear infinite;
@@ -50,25 +51,26 @@
     }
   }
 
+  /* CHANGED: content-change was nested inside option-progress; now separate */
   @keyframes option-progress {
     from {
       transform: scaleX(0);
     }
 
-    @keyframes content-change {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
+    to {
+      transform: scaleX(1);
+    }
+  }
 
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+  @keyframes content-change {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
     }
 
     to {
-      transform: scaleX(1);
+      opacity: 1;
+      transform: translateY(0);
     }
   }
 
@@ -91,14 +93,15 @@
     }
   }
 
+  /* CHANGED: moves with translate instead of left, so it no longer triggers layout */
   @keyframes section-flash {
     from {
-      left: -480px;
+      translate: -480px 0;
     }
 
     31.82%,
     to {
-      left: 100%;
+      translate: 100vw 0;
     }
   }
 
@@ -152,8 +155,18 @@
   font-display: swap;
 }
 
+/* CHANGED: self-hosted Bebas Neue (add the file at /public/fonts/bebas-neue.woff2) */
+@font-face {
+  font-family: "Bebas Neue";
+  src: url("/fonts/bebas-neue.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 
 :root {
+  /* CHANGED: DM Sans was never loaded */
   font-family: 'DM Sans', 'Segoe UI', sans-serif;
   color: #242623;
   background: #f5f5f2;
@@ -172,9 +185,11 @@
 body {
   min-width: min(100%, 320px);
   min-height: 100vh;
+  min-height: 100svh; /* CHANGED: avoids jumps when the phone address bar hides */
   margin: 0;
 }
 
+/* CHANGED: removed will-change from this rule */
 [data-scroll-reveal-ready="true"] [data-scroll-reveal="true"] {
   opacity: 0;
   transform: translate3d(0, 24px, 0);
@@ -186,7 +201,6 @@ body {
     background-color 500ms cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 500ms cubic-bezier(0.16, 1, 0.3, 1),
     color 300ms ease;
-  will-change: opacity, transform;
 }
 
 [data-scroll-reveal-ready="true"] [data-scroll-reveal="true"][data-scroll-revealed="true"] {

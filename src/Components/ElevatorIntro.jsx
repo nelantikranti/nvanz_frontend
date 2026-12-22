@@ -43,12 +43,12 @@ const ElevatorIntro = () => {
                 onAnimationEnd={() => setIsVisible(false)}
                 className="absolute inset-y-0 left-0 z-10 w-1/2 overflow-hidden origin-left bg-[#d89b0e] shadow-[inset_-12px_0_24px_rgba(20,18,16,0.12)] animate-elevator-door-left"
             >
-                <img
+                <img loading="eager"
     src={images?.leftDoor2}
     alt="Left Elevator Door"
     width="1000"
     height="1000"
-    fetchPriority="high"
+   fetchpriority="high"
     decoding="async"
     onLoad={handleImageDone}
     onError={handleImageDone}
@@ -60,12 +60,12 @@ const ElevatorIntro = () => {
                 style={animationStyle}
                 className="absolute inset-y-0 right-0 z-10 w-1/2 overflow-hidden origin-right bg-[#d89b0e] shadow-[inset_12px_0_24px_rgba(20,18,16,0.12)] animate-elevator-door-right"
             >
-                <img
+                <img loading="eager"
     src={images?.rightDoor2}
-    alt=""
+    alt="Right Elevator Door"
     width="1000"
     height="1000"
-    fetchPriority="high"
+   fetchpriority="high"
     decoding="async"
     onLoad={handleImageDone}
     onError={handleImageDone}
