@@ -360,11 +360,15 @@ const clearAll = () => {
     <p className="mt-[10px] text-[#E9A60F] font-inter text-[11px] font-bold " >REFERENCE RENDER</p>
 
     <img
-      className="mt-[10px] h-[160px] w-full rounded-[10px]"
-      src={images?.BlogImg1}
-      alt="Elevator cabin design reference"
-      title="Elevator cabin design reference"
-    />
+    className="mt-[10px] h-[160px] w-full rounded-[10px] object-cover"
+    src={images?.BlogImg1}
+    alt="Elevator cabin design reference"
+    title="Elevator cabin design reference"
+    width="1000"
+    height="160"
+    loading="lazy"
+    decoding="async"
+/>
   </div>
 
 <div className="h-[min(90vw,700px)] w-full shrink-0 self-center rounded-[20px] border-[2px] border-[#E9A60F80] px-[12px] py-[12px] sm:h-[600px] sm:px-[20px] sm:py-[20px] lg:min-w-0 lg:flex-1 xl:h-[700px] xl:w-auto xl:max-w-[700px]">
