@@ -1,536 +1,149 @@
-import { useEffect, useState } from "react";
-import images from "../../assets/Images"
+import { useCallback, useEffect, useMemo, useState } from "react";
 import ElevatorViewer from "../Elevator";
+import { CATEGORIES, fetchCatalog } from "./catalog";
 
+const IDS = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "CEIL", "FLOOR"];
+const LABEL = { CEIL: "Ceiling", FLOOR: "Floor" };
+const WALL = { A: "Left wall", B: "Back wall", C: "Right wall" };
+const VIEW_BUTTONS = ["Front", "Left", "Back", "Right", "Auto-rotate"];
+const PAGE = 24;
 
+const defaultFor = (id) => ({
+  materialId: id[1] === "2" ? "glass-clear" : id === "CEIL" ? "color-ECE3D0" : id === "FLOOR" || id[0] === "B" ? "brushed-steel" : "champagne-gold",
+  finish: "Original",
+  substrate: "HPL laminate",
+});
 
-const Studio = ({ initialConfiguration, onConfigurationChange }) => {
-  const colors = [
-    {
-      name: "Amethyst Copper",
-      color: "#5B2A4A"
-    },
-    {
-      name: "Champagne Classic",
-      color: "#C9A46A"
-    },
-    {
-      name: "Midnight Gold",
-      color: "#16130F"
-    },
-    {
-      name: "Walnut Lounge",
-      color: "#5A3A24"
-    },
-    {
-      name: "Frost Pearl",
-      color: "#CFD9DC"
-    }
-  ];
+const chip = (on) =>
+  `rounded-full border px-3 py-1.5 text-[11px] font-bold transition duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#FFC83D] disabled:opacity-40 ${
+    on ? "border-[#E9A60F] bg-[#E9A60F] text-[#141210]" : "border-[#E9A60F4D] bg-black/40 text-white hover:-translate-y-0.5 hover:border-[#E9A60F]"
+  }`;
+const panelBox = "rounded-[20px] border-2 border-[#E9A60F80] bg-[linear-gradient(180deg,#25201A,#120F0B)] p-4";
 
+const swatchStyle = (m) => ({
+  background: m.metalness > 0.5 ? `linear-gradient(135deg, ${m.color}, #ffffffaa 45%, ${m.color} 60%, #0006)` : m.color,
+});
 
-
-
-const ROWS = [
-  { key: "A", label: "Left wall" },
-  { key: "B", label: "Back wall" },
-  { key: "C", label: "Right wall" },
-];
-const EXTRA = [{ id: "CEIL", label: "Ceiling" }, { id: "FLOOR", label: "Floor" }];
-
-const base = { finish: "Matte", material: "HPL laminate" };
-
-
-const DEFAULT_SECTION = "A2";
-
-const buildDefaultPanels = () => {
-  const p = {};
-  ROWS.forEach(({ key }) =>
-    [1, 2, 3].forEach((n) => {
-      p[`${key}${n}`] =
-        n === 2
-          ? { ...base, type: "Blur glass", surface: "Frosted", color: "#ffffff" }
-          : { ...base, type: "Color", surface: "", color: key === "B" ? "#3A3836" : "#C9A46A" };
-    })
+function Swatch({ item, active, onPick }) {
+  const [broken, setBroken] = useState(false);
+  return (
+    <button type="button" title={item.name} aria-pressed={active} onClick={() => onPick(item.id)} className="group cursor-pointer text-center">
+      <span className={`block aspect-square overflow-hidden rounded-[10px] border transition duration-200 group-hover:scale-105 ${active ? "border-[#FFC83D] ring-2 ring-[#FFC83D]" : "border-white/30"}`}
+        style={item.kind === "texture" ? { background: "#3a342c" } : swatchStyle(item)}>
+        {item.kind === "texture" && !broken && (
+          <img src={item.image} alt="" loading="lazy" decoding="async" onError={() => setBroken(true)} className="h-full w-full object-cover" />
+        )}
+        {broken && <span className="text-[9px] text-white">No image</span>}
+      </span>
+      <span className="mt-1 block truncate text-[10px] text-[#D8D2C6]">{item.name}</span>
+    </button>
   );
-  p.CEIL = { ...base, type: "Color", surface: "", color: "#ECE3D0" };
-  p.FLOOR = { ...base, type: "Color", surface: "", color: "#16130F" };
-  return p;
-};
+}
 
-const initialSection = initialConfiguration?.activeSection ?? DEFAULT_SECTION;
+export default function Studio({ initialConfiguration, onConfigurationChange }) {
+  const list = useMemo(fetchCatalog, []);
+  const catalog = useMemo(() => new Map(list.map((m) => [m.id, m])), [list]);
 
-const [panels, setPanels] = useState(
-  () => initialConfiguration?.panels ?? buildDefaultPanels()
-);
-
-
-
-const [activeSection, setActiveSection] = useState(initialSection);
-const selectedPanel = panels[activeSection] ?? panels.A2;
-
-// edit only the selected section
-const updateActive = (patch) =>
-  setPanels((p) => ({ ...p, [activeSection]: { ...p[activeSection], ...patch } }));
-
-// clicking in 3D or in the list loads that section into the right-hand controls
-const selectSection = (id) => {
-  setActiveSection(id);
-  const p = panels[id];
-  setActiveType(p.type);
-  setSelectedColor(p.color);
-  if (p.type !== "Color") setSelectedSurface((s) => ({ ...s, [p.type]: p.surface }));
-  SetFinish(p.finish);
-  SetMaterial(p.material);
-};
-
-// "Apply to A2, B2, C2" – copies the active section to the same band on all walls
-const isWallSection = /^[ABC]\d$/.test(activeSection);
-const applyToRow = () => {
-  if (!isWallSection) return;
-  const n = activeSection.slice(1);
-  setPanels((p) => {
-    const next = { ...p };
-    ["A", "B", "C"].forEach((r) => (next[`${r}${n}`] = { ...p[activeSection] }));
-    return next;
-  });
-};
-
-
-  const colorTypes=[
-
-    "All",
-    "White",
-    "Beige",
-    "Grey",
-    "Black",
-    "Brown",
-    "Blue",
-    "Green",
-    "Yellow",
-    "Pink"
-
-  ]
-
-  const types=[
-
-    {
-        type:"Color",
-        colors:[
-            "#C9A46A",
-            "#ECE3D0",
-            "#B9B5AC",
-            "#3A3836",
-            "#16130F",
-            "#8D9A82",
-            "#2F6F73",
-            "#B66A4D",
-            "#5B2A4A",
-            "#B87A5D",
-            "#1F2A44",
-            "#D6C19A"
-        ]
-
-    },
-
-    {
-        type:"Texture",
-
-    },
-     {
-        type:"Wood glass",
-
-    },
-
-
-     {
-        type:"Blur glass",
-
-    },
-  ]
-
-  const surfaceOptions = {
-     Texture: ["Brushed", "Stone", "Fabric", "Linear"],
-     "Wood glass": ["Oak", "Walnut", "Ash", "Teak"],
-     "Blur glass": ["Frosted", "Reeded", "Etched", "Gradient"],
-  };
-
-  const finishTypes=[
-    "Matte",
-    "Glossy",
-    "Metallic",
-    "Rustic" 
-  ]
-
-
-  const material=[
-    "HPL laminate",
-    "Acrylic",
-    "Stone veneer",
-    "Solid wood",
-    "Metal sheet"
-  ]
-  const [activeType, setActiveType] = useState(selectedPanel.type);
-
-const [colorType,SetColorType]=useState("All")
-
-  const [selectedColor, setSelectedColor] = useState(selectedPanel.color);
-
-  const [selectedSurface, setSelectedSurface] = useState(() => ({
-    Texture: selectedPanel.type === "Texture" ? selectedPanel.surface : "Brushed",
-    "Wood glass": selectedPanel.type === "Wood glass" ? selectedPanel.surface : "Oak",
-    "Blur glass": selectedPanel.type === "Blur glass" ? selectedPanel.surface : "Frosted",
+  // unknown or old saved values fall back to the default
+  const clean = (saved) => Object.fromEntries(IDS.map((id) => {
+    const c = { ...defaultFor(id), ...saved?.[id] };
+    if (!catalog.has(c.materialId)) c.materialId = defaultFor(id).materialId;
+    if (!catalog.has(c.materialId)) c.materialId = "brushed-steel";
+    return [id, c];
   }));
 
-const [finish,SetFinish]=useState(selectedPanel.finish)
+  const [panels, setPanels] = useState(() => clean(initialConfiguration?.panels));
+  const [active, setActive] = useState(() => (IDS.includes(initialConfiguration?.activeSection) ? initialConfiguration.activeSection : "A1"));
+  const [view, setView] = useState({ name: "Front", nonce: 0 });
+  const [category, setCategory] = useState("Colours");
+  const [query, setQuery] = useState("");
+  const [limit, setLimit] = useState(PAGE);
 
-const [materialType,SetMaterial]=useState(selectedPanel.material)
+  useEffect(() => { onConfigurationChange?.({ panels, activeSection: active }); }, [panels, active, onConfigurationChange]);
 
-const sidesButton = [
-  "Front",
-  "Left wall",
-  "Back wall",
-  "Right wall",
-  "Ceiling",
-  "Floor",
-  "Auto-sway",
-];
+  const show = (name) => setView((v) => ({ name, nonce: v.nonce + 1 }));
+  const select = useCallback((id) => {
+    setActive(id);
+    if (id === "CEIL" || id === "FLOOR") setView((v) => ({ name: LABEL[id], nonce: v.nonce + 1 }));
+  }, []);
+  const update = (patch) => setPanels((p) => ({ ...p, [active]: { ...p[active], ...patch } }));
 
-const [activeSide, setActiveSide] = useState(sidesButton?.[0]);
-
-useEffect(() => {
-  onConfigurationChange?.({ panels, activeSection });
-}, [panels, activeSection, onConfigurationChange]);
-
-
-
-const clearAll = () => {
-  const defaults = buildDefaultPanels();
-  const first = defaults[DEFAULT_SECTION];
-
-  setPanels(defaults);
-  setActiveSection(DEFAULT_SECTION);
-
-  // reset the right-hand controls
-  setActiveType(first.type);          
-  setSelectedColor(first.color);
-  setSelectedSurface({
-    Texture: "Brushed",
-    "Wood glass": "Oak",
-    "Blur glass": first.surface,      
-  });
-  SetFinish(first.finish);
-  SetMaterial(first.material);
-  SetColorType("All");
-  setActiveSide(sidesButton[0]);     
-};
-
+  const config = panels[active];
+  const current = catalog.get(config.materialId);
+  const found = list.filter((m) => m.category === category && m.name.toLowerCase().includes(query.trim().toLowerCase()));
+  const isWall = /^[ABC]\d$/.test(active);
+  const row = ["A", "B", "C"].map((r) => r + active.slice(1));
 
   return (
-    <div className="mt-5 w-full">
-      <div className="flex items-center gap-[10px] flex-wrap">
+    <div className="mt-5 flex w-full flex-col gap-3 lg:flex-row">
+      <aside className={`${panelBox} order-2 lg:order-1 lg:w-[220px]`}>
+        <h2 className="text-[20px] text-[#E9A60F]">Cabin panels</h2>
+        {["A", "B", "C"].map((r) => (
+          <div key={r} className="mt-3">
+            <p className="mb-1 text-[11px] text-[#D8D2C6]">{WALL[r]}</p>
+            <div className="grid grid-cols-3 gap-2">
+              {[1, 2, 3].map((n) => (
+                <button key={n} type="button" onClick={() => select(r + n)} aria-pressed={active === r + n} className={chip(active === r + n)}>{r + n}</button>
+              ))}
+            </div>
+          </div>
+        ))}
+        <div className="mt-3 grid grid-cols-2 gap-2">
+          {["CEIL", "FLOOR"].map((id) => (
+            <button key={id} type="button" onClick={() => select(id)} aria-pressed={active === id} className={chip(active === id)}>{LABEL[id]}</button>
+          ))}
+        </div>
+      </aside>
 
-        {colors.map((color, index) => (
-          <div
-            key={index}
-            className="bg-[#00000059] border-[2px] border-[#E9A60F80] rounded-full flex items-center gap-[5px] p-[5px] w-[230px]"
-          >
-            <div
-              style={{ backgroundColor: color.color }}
-              className="w-[40px] h-[40px] shrink-0 border-[2px] border-[#E9A60F] rounded-full"
-            />
+      <main className="relative order-1 h-[62vh] min-h-[360px] overflow-hidden rounded-[20px] border-2 border-[#D9A526] lg:order-2 lg:h-[700px] lg:flex-1">
+        <ElevatorViewer panels={panels} catalog={catalog} selectedId={active} onSelect={select} view={view.name} nonce={view.nonce} />
+        <nav aria-label="Camera views" className="absolute bottom-4 left-1/2 flex w-max max-w-[95%] -translate-x-1/2 gap-2 overflow-x-auto rounded-full bg-black/60 p-2">
+          {VIEW_BUTTONS.map((b) => (
+            <button key={b} type="button" onClick={() => show(b)} aria-pressed={view.name === b} className={`${chip(view.name === b)} shrink-0`}>{b}</button>
+          ))}
+        </nav>
+      </main>
 
-            <p className="text-[#FFFFFF] font-inter font-[700] text-[13px] text-center">
-              {color.name}
-            </p>
+      <aside className={`${panelBox} order-3 lg:w-[320px]`}>
+        <p className="text-[13px] font-bold text-[#E9A60F]">{WALL[active[0]] && isWall ? `${WALL[active[0]]}, panel ${active}` : LABEL[active]}</p>
+        <p className="text-[12px] text-[#D8D2C6]">{current?.name}</p>
+
+        <div className="mt-3 flex flex-wrap gap-2">
+          {CATEGORIES.map((c) => (
+            <button key={c} type="button" className={chip(category === c)} onClick={() => { setCategory(c); setQuery(""); setLimit(PAGE); }}>{c}</button>
+          ))}
+        </div>
+        <input value={query} onChange={(e) => { setQuery(e.target.value); setLimit(PAGE); }} placeholder="Search by name or code" aria-label="Search materials"
+          className="mt-3 w-full rounded-full border border-[#E9A60F4D] bg-black/40 px-4 py-2 text-[12px] text-white" />
+
+        <div className="mt-3 grid max-h-[280px] grid-cols-4 gap-2 overflow-y-auto p-1">
+          {found.slice(0, limit).map((m) => (
+            <Swatch key={m.id} item={m} active={config.materialId === m.id} onPick={(id) => update({ materialId: id })} />
+          ))}
+        </div>
+        {!found.length && <p className="text-[12px] text-[#D8D2C6]">Nothing found. Try another code or category.</p>}
+        {found.length > limit && <button type="button" className={`${chip(false)} mt-2 w-full`} onClick={() => setLimit(limit + PAGE)}>Show more ({found.length - limit})</button>}
+
+        {[["Finish", "finish", ["Original", "Matte", "Glossy", "Metallic"]], ["Material", "substrate", ["HPL laminate", "Acrylic", "Stone veneer", "Solid wood", "Metal sheet"]]].map(([title, key, options]) => (
+          <div key={key} className="mt-3">
+            <p className="mb-1 text-[11px] text-[#E9A60F]">{title}</p>
+            <div className="flex flex-wrap gap-2">
+              {options.map((o) => (
+                <button key={o} type="button" disabled={current?.kind === "glass"} className={chip(config[key] === o)} onClick={() => update({ [key]: o })}>{o}</button>
+              ))}
+            </div>
           </div>
         ))}
 
-      </div>
-
-
-      <div className="mt-5 flex flex-col items-stretch gap-[10px] lg:flex-row">
-
-        <div className="w-full shrink-0 rounded-[20px] border-[2px] border-[#E9A60F80] bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[20px] lg:w-[280px] xl:w-[320px]">
-  <p className="text-[#E9A60F] font-inter  text-[28px] ">
-    CABIN PANELS
-  </p>
-    <div className="flex flex-col gap-[12px] mt-[10px]">
-  {ROWS.map((row) => (
-    <div key={row.key}>
-      <p className="text-[#D8D2C6] font-inter text-[11px] mb-[5px]">{row.label}</p>
-      <div className="flex gap-[8px]">
-        {[1, 2, 3].map((n) => {
-          const id = `${row.key}${n}`;
-          const isActive = activeSection === id;
-          return (
-            <button
-              key={id}
-              onClick={() => selectSection(id)}
-              className={`flex-1 flex items-center justify-center gap-[8px] rounded-[12px] py-[10px] border-[1px] cursor-pointer transition-all duration-300 ${
-                isActive ? "bg-[#E9A60F] border-[#E9A60F] text-[#141210]" : "bg-[#0000004D] border-[#E9A60F40] text-white"
-              }`}
-            >
-              <span style={{ backgroundColor: panels[id].color }} className="w-[14px] h-[14px] rounded-[4px] border border-white" />
-              <span className="font-inter text-[13px] font-bold">{id}</span>
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  ))}
-
-  <div className="flex gap-[8px]">
-    {EXTRA.map(({ id, label }) => (
-      <button
-        key={id}
-        onClick={() => selectSection(id)}
-        className={`flex-1 rounded-[12px] py-[10px] border-[1px] text-[13px] font-bold cursor-pointer transition-all duration-300 ${
-          activeSection === id ? "bg-[#E9A60F] border-[#E9A60F] text-[#141210]" : "bg-[#0000004D] border-[#E9A60F40] text-white"
-        }`}
-      >
-        {label}
-      </button>
-    ))}
-  </div>
-</div>
-
-
-    <p className="mt-[10px] text-[#E9A60F] font-inter text-[11px] font-bold " >REFERENCE RENDER</p>
-
-    <img
-    className="mt-[10px] h-[160px] w-full rounded-[10px] object-cover"
-    src={images?.BlogImg1}
-    alt="Elevator cabin design reference"
-    title="Elevator cabin design reference"
-    width="1000"
-    height="160"
-    loading="lazy"
-    decoding="async"
-/>
-  </div>
-
-<div className="h-[min(90vw,700px)] w-full shrink-0 self-center rounded-[20px] border-[2px] border-[#E9A60F80] px-[12px] py-[12px] sm:h-[600px] sm:px-[20px] sm:py-[20px] lg:min-w-0 lg:flex-1 xl:h-[700px] xl:w-auto xl:max-w-[700px]">
-
-   <div className="border-[2px] border-[#D9A526] rounded-[10px] h-[100%] relative">
-       <div className="absolute inset-0 rounded-[8px] overflow-hidden">
-    {/* <ElevatorViewer
-      panels={panels}
-      selectedId={activeSection}
-      onSelect={selectSection}
-      view={activeSide}
-    /> */}
-    <ElevatorViewer  panels={panels}
-      selectedId={activeSection}
-      onSelect={selectSection}
-      view={activeSide}/>
-  </div>
-  
-  
-  <div className="scrollbar-hide absolute bottom-[20px] left-1/2 flex w-[90%] -translate-x-1/2 items-center justify-between gap-2 overflow-x-auto rounded-full border-[1px] border-[#E9A60F66] bg-[#0000008C] px-[10px] py-[5px]">
-    {sidesButton?.map((btn, index) => {
-      const isActive = activeSide === btn;
-
-      return (
-        <button
-          key={index}
-          onClick={() => setActiveSide(btn)}
-          className={`shrink-0 text-[11px] font-inter font-[700] cursor-pointer transition-colors duration-300 ${
-            isActive ? "text-[#E9A60F]" : "text-white"
-          }`}
-        >
-          {btn}
+        <button type="button" disabled={!isWall} className={`${chip(false)} mt-4 w-full`}
+          onClick={() => setPanels((p) => ({ ...p, ...Object.fromEntries(row.map((id) => [id, { ...p[active] }])) }))}>
+          {isWall ? `Apply to ${row.join(", ")}` : "Select a wall panel to copy"}
         </button>
-      );
-    })}
-  </div>
-</div>
-
-    
-
-</div>
-
-       <div className="w-full shrink-0 rounded-[20px] border-[2px] border-[#E9A60F80] bg-[linear-gradient(180deg,#25201A_0%,#120F0B_100%)] p-[20px] lg:w-[280px] xl:w-[320px]">
-  <p className="text-[#E9A60F] font-inter font-[600]  text-[20px] ">
-    SPECIFICATION OPTIONS
-  </p>
-
-  <div className="flex gap-[20px] items-center">
-    <p className="text-[#D8D2C6] font-inter text-[13px] ">Editing</p>
-    <p className="text-[#E9A60F] font-inter font-700 text-[13px] ">Panel A Left Wall </p>
-  </div>
-
-   <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
-   {types.map((type) => {
-    const isActive = activeType === type?.type;
-
-    return (
-      <button
-        key={type.type}
-        // onClick={() => setActiveType(type.type)}
-        onClick={() => { setActiveType(type.type); updateActive({ type: type.type, surface: selectedSurface[type.type] || "" }); }}
-        className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
-          ${
-            isActive
-              ? "bg-[#E9A60F] text-[#141210]"
-              : "bg-[#00000059] text-white"
-          }`}
-      >
-        {type?.type}
-      </button>
-    );
-  })}
-  </div>
-
-  {activeType === "Color" && (
-   <div className="flex items-center gap-[10px] flex-wrap mt-[20px]">
-   {colorTypes.map((type) => {
-    const isActive = colorType === type;
-
-    return (
-      <button
-        key={type}
-        onClick={() => SetColorType(type)}
-        className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
-          ${
-            isActive
-              ? "bg-[#E9A60F] text-[#141210]"
-              : "bg-[#00000059] text-white"
-          }`}
-      >
-        {type}
-      </button>
-    );
-  })}
-  </div>
-  )}
-  {activeType === "Color" ? (
-    <div className="mt-[20px] flex gap-[10px] flex-wrap">
-
-    {
-        types[0]?.colors?.map((col,index)=>(
-            <button
-              key={index}
-              type="button"
-              aria-label={`Select color ${col}`}
-              aria-pressed={selectedColor === col}
-            //   onClick={() => setSelectedColor(col)}
-            onClick={() => { setSelectedColor(col); updateActive({ color: col }); }}
-              style={{ backgroundColor: col }}
-              className={`border-[1px] border-[#FFFFFF] rounded-[10px] w-[40px] h-[40px] cursor-pointer ${
-                selectedColor === col ? "ring-2 ring-[#E9A60F] ring-offset-2 ring-offset-[#18130E]" : ""
-              }`}
-            />
-        ))
-    }
-  </div>
-  ) : (
-    <div className="mt-[20px] flex gap-[10px] flex-wrap">
-      {surfaceOptions[activeType]?.map((option) => (
-        <button
-          key={option}
-          type="button"
-          className={`rounded-[10px] text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300 ${
-            selectedSurface[activeType] === option
-              ? "bg-[#E9A60F] text-[#141210]"
-              : "bg-[#00000059] text-white"
-          }`}
-          aria-pressed={selectedSurface[activeType] === option}
-       
-        onClick={() => {
-  setSelectedSurface((c) => ({ ...c, [activeType]: option }));
-  updateActive({ surface: option });
-}}
-        >
-          {option}
-        </button>
-      ))}
-    </div>
-  )}
-
-  <p className="text-[#D8D2C6] font-inter text-[12px] mt-[10px]">
-    {colors.find((color) => color.color === selectedColor)?.name} · {selectedSurface[activeType === "Color" ? "Texture" : activeType]} · {finish} · {materialType}
-  </p>
-
-<p className="text-[#E9A60F] text-[10px] font-bold font-inter mt-[20px]">FINISH</p>
- 
-
-<div className="flex items-center gap-[10px] flex-wrap mt-[5px]">
-   {finishTypes.map((type) => {
-    const isActive = finish === type;
-
-    return (
-      <button
-        key={type}
-        // onClick={() => SetFinish(type)}
-        onClick={() => { SetFinish(type); updateActive({ finish: type }); }}
-        className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
-          ${
-            isActive
-              ? "bg-[#E9A60F] text-[#141210]"
-              : "bg-[#00000059] text-white"
-          }`}
-      >
-        {type}
-      </button>
-    );
-  })}
-  </div>
-
-
-
-  <p className="text-[#E9A60F] text-[10px] font-bold font-inter mt-[20px]">MATERIAL</p>
- 
-
-<div className="flex items-center gap-[10px] flex-wrap mt-[5px]">
-   {material.map((type) => {
-    const isActive = materialType === type;
-
-    return (
-      <button
-        key={type}
-        // onClick={() => SetMaterial(type)}
-        onClick={() => { SetMaterial(type); updateActive({ material: type }); }}
-        className={`rounded-full text-[11px] border-[1px] border-[#E9A60F4D] font-bold px-[15px] py-[8px] cursor-pointer transition-all duration-300
-          ${
-            isActive
-              ? "bg-[#E9A60F] text-[#141210]"
-              : "bg-[#00000059] text-white"
-          }`}
-      >
-        {type}
-      </button>
-    );
-  })}
-  </div>
-
-
- <button
-  onClick={applyToRow}
-  disabled={!isWallSection}
-  className="border-[2px] px-[20px] py-[10px] w-[100%] text-center mt-[10px] rounded-full text-[15px] font-bold text-white disabled:opacity-40 cursor-pointer"
->
-  {isWallSection ? `Apply to ${["A","B","C"].map((r) => r + activeSection.slice(1)).join(", ")}` : "Select a wall section"}
-</button>
-
-<button
-  type="button"
-  onClick={clearAll}
-  className="border-[2px] border-[#E9A60F] px-[20px] py-[10px] w-[100%] text-center mt-[10px] rounded-full text-[15px] font-bold text-[#E9A60F] hover:bg-[#E9A60F] hover:text-[#141210] transition-all duration-300 cursor-pointer"
->
-  Clear All
-</button>
-
-   
-  </div>
-
-
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <button type="button" className={chip(false)} onClick={() => update(clean()[active])}>Reset panel</button>
+          <button type="button" className={chip(false)} onClick={() => { setPanels(clean()); setActive("A1"); show("Front"); }}>Reset all</button>
         </div>
-
-       
-      </div>
-   
+      </aside>
+    </div>
   );
-};
-
-export default Studio;
+}
