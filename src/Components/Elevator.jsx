@@ -157,25 +157,76 @@ const VIEWS = {
   Floor: { pos: [0, 2.2, 2.5], target: [0, 0, -0.2] },
 };
 
-function CameraRig({ view, nonce }) {
+
+
+const FIT_MARGIN = 1.1; // increase for more empty space around the panel
+
+function CameraRig({ view, nonce, focus }) {
   const { camera, controls, size } = useThree();
   const goal = useRef(null);
+  const fovGoal = useRef(null);
+
+  const aspect = size.width / size.height;
+  const baseFov = aspect < 1 ? 52 : 40; // fit narrow screens
+
   useEffect(() => {
-    camera.fov = size.width < size.height ? 52 : 40; // fit narrow screens
+    camera.fov = baseFov;
     camera.updateProjectionMatrix();
-  }, [camera, size]);
+  }, [camera, baseFov]);
+
   useEffect(() => {
     const v = VIEWS[view];
-    if (v) goal.current = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+    if (!v) return;
+    goal.current = { pos: new THREE.Vector3(...v.pos), target: new THREE.Vector3(...v.target) };
+    fovGoal.current = baseFov;
   }, [view, nonce]);
+
+  // zoom so the whole clicked panel is visible
+  useEffect(() => {
+    const s = focus && SECTIONS.find((x) => x.id === focus.id);
+    if (!s) return;
+
+    const flat = s.id === "CEIL" || s.id === "FLOOR";
+    const width = flat ? s.size[0] : Math.max(s.size[0], s.size[2]);
+    const height = flat ? s.size[2] : s.size[1];
+
+    // side walls have less room, because the opposite wall is in the way
+    const distance = flat ? 2.3 : s.id[0] === "B" ? 3.6 : 1.85;
+
+    const normal =
+      s.id === "CEIL" ? [0, -1, 0.01] :
+      s.id === "FLOOR" ? [0, 1, 0.01] :
+      s.id[0] === "A" ? [1, 0, 0] :
+      s.id[0] === "B" ? [0, 0, 1] : [-1, 0, 0];
+
+    const target = new THREE.Vector3(...s.position);
+    const pos = target.clone().addScaledVector(new THREE.Vector3(...normal).normalize(), distance);
+    goal.current = { pos, target };
+
+    // choose the lens angle that fits both height and width
+    const tan = (Math.max(height, width / aspect) / 2 / distance) * FIT_MARGIN;
+    fovGoal.current = THREE.MathUtils.radToDeg(2 * Math.atan(tan));
+  }, [focus, aspect]);
+
   useEffect(() => {
     const stop = () => { goal.current = null; };
     controls?.addEventListener("start", stop);
     return () => controls?.removeEventListener("start", stop);
   }, [controls]);
+
   useFrame((_, dt) => {
-    if (!goal.current || !controls) return;
     const k = 1 - Math.exp(-6 * dt);
+
+    if (fovGoal.current !== null) {
+      camera.fov = THREE.MathUtils.lerp(camera.fov, fovGoal.current, k);
+      if (Math.abs(camera.fov - fovGoal.current) < 0.05) {
+        camera.fov = fovGoal.current;
+        fovGoal.current = null;
+      }
+      camera.updateProjectionMatrix();
+    }
+
+    if (!goal.current || !controls) return;
     camera.position.lerp(goal.current.pos, k);
     controls.target.lerp(goal.current.target, k);
     controls.update();
@@ -183,6 +234,7 @@ function CameraRig({ view, nonce }) {
   });
   return null;
 }
+
 
 class ViewerBoundary extends Component {
   state = { failed: false };
@@ -198,13 +250,23 @@ class ViewerBoundary extends Component {
   }
 }
 
-function ElevatorViewer({ view, nonce, ...cabin }) {
+function ElevatorViewer({ view, nonce, onSelect, ...cabin }) {
+  const [focus, setFocus] = useState(null);
+
+  // choosing a view button cancels the panel zoom
+  useEffect(() => setFocus(null), [view, nonce]);
+
+  const handleSelect = (id) => {
+    onSelect(id);
+    setFocus({ id }); // new object, so re-clicking zooms again
+  };
+
   return (
     <ViewerBoundary>
       <Canvas shadows dpr={[1, 1.75]} camera={{ position: FRONT.pos, fov: 40 }}>
         <color attach="background" args={["#0d0b08"]} />
         <ambientLight intensity={0.4} />
-        <Cabin {...cabin} />
+        <Cabin {...cabin} onSelect={handleSelect} />
         <Environment resolution={256} frames={1}>
           <Lightformer intensity={2} position={[0, 4, 0]} rotation-x={Math.PI / 2} scale={[8, 8, 1]} />
           <Lightformer intensity={1.5} position={[0, 1.5, 5]} scale={[6, 3, 1]} />
@@ -213,10 +275,13 @@ function ElevatorViewer({ view, nonce, ...cabin }) {
         </Environment>
         <ContactShadows position={[0, -0.07, 0]} opacity={0.5} scale={8} blur={2.5} frames={1} />
         <OrbitControls makeDefault enablePan={false} target={FRONT.target} minDistance={0.5} maxDistance={8}
-          autoRotate={view === "Auto-rotate"} autoRotateSpeed={1.2} />
-        <CameraRig view={view} nonce={nonce} />
+          autoRotate={view === "Auto-rotate" && !focus} autoRotateSpeed={1.2} />
+        <CameraRig view={view} nonce={nonce} focus={focus} />
       </Canvas>
     </ViewerBoundary>
   );
 }
+
+
+
 export default memo(ElevatorViewer);

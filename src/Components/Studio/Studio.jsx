@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import ElevatorViewer from "../Elevator";
-import { CATEGORIES, fetchCatalog } from "./catalog";
+import { fetchCatalog } from "./catalog";
 
 const IDS = ["A1", "A2", "A3", "B1", "B2", "B3", "C1", "C2", "C3", "CEIL", "FLOOR"];
 const LABEL = { CEIL: "Ceiling", FLOOR: "Floor" };
@@ -40,26 +40,42 @@ function Swatch({ item, active, onPick }) {
   );
 }
 
-export default function Studio({ initialConfiguration, onConfigurationChange }) {
-  const list = useMemo(fetchCatalog, []);
+function StudioView({ list, initialConfiguration, onConfigurationChange }) {
   const catalog = useMemo(() => new Map(list.map((m) => [m.id, m])), [list]);
+  const categories = useMemo(() => [...new Set(list.map((m) => m.category))], [list]);
 
-  // unknown or old saved values fall back to the default
+  // unknown or old saved values fall back to a material that exists
   const clean = (saved) => Object.fromEntries(IDS.map((id) => {
     const c = { ...defaultFor(id), ...saved?.[id] };
     if (!catalog.has(c.materialId)) c.materialId = defaultFor(id).materialId;
-    if (!catalog.has(c.materialId)) c.materialId = "brushed-steel";
+    if (!catalog.has(c.materialId)) {
+      const glass = id[1] === "2" && list.find((m) => m.kind === "glass");
+      c.materialId = (glass || list[0]).id;
+    }
     return [id, c];
   }));
 
   const [panels, setPanels] = useState(() => clean(initialConfiguration?.panels));
   const [active, setActive] = useState(() => (IDS.includes(initialConfiguration?.activeSection) ? initialConfiguration.activeSection : "A1"));
   const [view, setView] = useState({ name: "Front", nonce: 0 });
-  const [category, setCategory] = useState("Colours");
+  const [category, setCategory] = useState(categories[0]);
   const [query, setQuery] = useState("");
   const [limit, setLimit] = useState(PAGE);
 
-  useEffect(() => { onConfigurationChange?.({ panels, activeSection: active }); }, [panels, active, onConfigurationChange]);
+  // send readable details to the page (used by the PDF, quote and save)
+  useEffect(() => {
+    const detailed = Object.fromEntries(Object.entries(panels).map(([id, p]) => {
+      const m = catalog.get(p.materialId);
+      return [id, {
+        ...p,
+        material: p.substrate,
+        type: m.kind === "color" ? "Color" : m.category,
+        surface: m.name,
+        color: m.color,
+      }];
+    }));
+    onConfigurationChange?.({ panels: detailed, activeSection: active });
+  }, [panels, active, catalog, onConfigurationChange]);
 
   const show = (name) => setView((v) => ({ name, nonce: v.nonce + 1 }));
   const select = useCallback((id) => {
@@ -105,11 +121,11 @@ export default function Studio({ initialConfiguration, onConfigurationChange }) 
       </main>
 
       <aside className={`${panelBox} order-3 lg:w-[320px]`}>
-        <p className="text-[13px] font-bold text-[#E9A60F]">{WALL[active[0]] && isWall ? `${WALL[active[0]]}, panel ${active}` : LABEL[active]}</p>
+        <p className="text-[13px] font-bold text-[#E9A60F]">{isWall ? `${WALL[active[0]]}, panel ${active}` : LABEL[active]}</p>
         <p className="text-[12px] text-[#D8D2C6]">{current?.name}</p>
 
         <div className="mt-3 flex flex-wrap gap-2">
-          {CATEGORIES.map((c) => (
+          {categories.map((c) => (
             <button key={c} type="button" className={chip(category === c)} onClick={() => { setCategory(c); setQuery(""); setLimit(PAGE); }}>{c}</button>
           ))}
         </div>
@@ -144,6 +160,32 @@ export default function Studio({ initialConfiguration, onConfigurationChange }) 
           <button type="button" className={chip(false)} onClick={() => { setPanels(clean()); setActive("A1"); show("Front"); }}>Reset all</button>
         </div>
       </aside>
+    </div>
+  );
+}
+
+// loads the materials from the API, then shows the studio
+export default function Studio(props) {
+  const [list, setList] = useState(null);
+  const [error, setError] = useState("");
+  const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    let alive = true;
+    setError("");
+    fetchCatalog().then(
+      (items) => alive && setList(items),
+      (e) => alive && setError(e.message),
+    );
+    return () => { alive = false; };
+  }, [attempt]);
+
+  if (list) return <StudioView {...props} list={list} />;
+
+  return (
+    <div className={`${panelBox} mt-5 flex min-h-[50vh] flex-col items-center justify-center gap-3 text-white`} role="status">
+      <p>{error ? `Could not load materials: ${error}` : "Loading materials..."}</p>
+      {error && <button type="button" className={chip(false)} onClick={() => setAttempt(attempt + 1)}>Try again</button>}
     </div>
   );
 }
