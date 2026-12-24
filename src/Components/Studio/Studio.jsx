@@ -43,7 +43,9 @@ function Swatch({ item, active, onPick }) {
 function StudioView({ list, initialConfiguration, onConfigurationChange }) {
   const catalog = useMemo(() => new Map(list.map((m) => [m.id, m])), [list]);
   const categories = useMemo(() => [...new Set(list.map((m) => m.category))], [list]);
+  
 
+  const [focus, setFocus] = useState(null);
   // unknown or old saved values fall back to a material that exists
   const clean = (saved) => Object.fromEntries(IDS.map((id) => {
     const c = { ...defaultFor(id), ...saved?.[id] };
@@ -77,11 +79,21 @@ function StudioView({ list, initialConfiguration, onConfigurationChange }) {
     onConfigurationChange?.({ panels: detailed, activeSection: active });
   }, [panels, active, catalog, onConfigurationChange]);
 
-  const show = (name) => setView((v) => ({ name, nonce: v.nonce + 1 }));
-  const select = useCallback((id) => {
-    setActive(id);
-    if (id === "CEIL" || id === "FLOOR") setView((v) => ({ name: LABEL[id], nonce: v.nonce + 1 }));
-  }, []);
+const show = (name) => {
+  setFocus(null); // a view button cancels the panel zoom
+  setView((v) => ({ name, nonce: v.nonce + 1 }));
+};
+
+const select = useCallback((id) => {
+  setActive(id);
+  if (id === "CEIL" || id === "FLOOR") {
+    setFocus(null);
+    setView((v) => ({ name: LABEL[id], nonce: v.nonce + 1 }));
+  } else {
+    setFocus({ id }); // new object, so clicking again zooms again
+  }
+}, []);
+
   const update = (patch) => setPanels((p) => ({ ...p, [active]: { ...p[active], ...patch } }));
 
   const config = panels[active];
@@ -112,7 +124,7 @@ function StudioView({ list, initialConfiguration, onConfigurationChange }) {
       </aside>
 
       <main className="relative order-1 h-[62vh] min-h-[360px] overflow-hidden rounded-[20px] border-2 border-[#D9A526] lg:order-2 lg:h-[700px] lg:flex-1">
-        <ElevatorViewer panels={panels} catalog={catalog} selectedId={active} onSelect={select} view={view.name} nonce={view.nonce} />
+        <ElevatorViewer panels={panels} catalog={catalog} selectedId={active} onSelect={select} view={view.name} nonce={view.nonce} focus={focus} />
         <nav aria-label="Camera views" className="absolute bottom-4 left-1/2 flex w-max max-w-[95%] -translate-x-1/2 gap-2 overflow-x-auto rounded-full bg-black/60 p-2">
           {VIEW_BUTTONS.map((b) => (
             <button key={b} type="button" onClick={() => show(b)} aria-pressed={view.name === b} className={`${chip(view.name === b)} shrink-0`}>{b}</button>

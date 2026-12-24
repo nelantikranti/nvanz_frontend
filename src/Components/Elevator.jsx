@@ -250,23 +250,13 @@ class ViewerBoundary extends Component {
   }
 }
 
-function ElevatorViewer({ view, nonce, onSelect, ...cabin }) {
-  const [focus, setFocus] = useState(null);
-
-  // choosing a view button cancels the panel zoom
-  useEffect(() => setFocus(null), [view, nonce]);
-
-  const handleSelect = (id) => {
-    onSelect(id);
-    setFocus({ id }); // new object, so re-clicking zooms again
-  };
-
+function ElevatorViewer({ view, nonce, focus, ...cabin }) {
   return (
     <ViewerBoundary>
       <Canvas shadows dpr={[1, 1.75]} camera={{ position: FRONT.pos, fov: 40 }}>
         <color attach="background" args={["#0d0b08"]} />
         <ambientLight intensity={0.4} />
-        <Cabin {...cabin} onSelect={handleSelect} />
+        <Cabin {...cabin} />
         <Environment resolution={256} frames={1}>
           <Lightformer intensity={2} position={[0, 4, 0]} rotation-x={Math.PI / 2} scale={[8, 8, 1]} />
           <Lightformer intensity={1.5} position={[0, 1.5, 5]} scale={[6, 3, 1]} />
